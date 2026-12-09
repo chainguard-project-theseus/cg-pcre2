@@ -1,0 +1,3 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+semgrep    # the prebuilt CLI and osemgrep, linked against libpcre2-8.so.0
+binutils   # readelf

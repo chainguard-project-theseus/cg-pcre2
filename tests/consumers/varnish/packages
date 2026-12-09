@@ -1,0 +1,8 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md),
+# from the build environment of Wolfi's varnish.yaml.
+pkgconf             # configure finds libpcre2-8, libedit and libssl with pkg-config
+python-3.13         # varnish's code generators (VCC, VSC and VMOD tooling)
+py3.13-docutils-bin # rst2man and rst2html, which configure requires
+libedit-dev         # varnishadm
+ncurses-dev         # varnishstat, varnishtop and varnishhist
+openssl-dev         # varnishd's TLS support (configure requires libssl)

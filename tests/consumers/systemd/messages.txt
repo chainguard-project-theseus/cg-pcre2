@@ -1,0 +1,40 @@
+# The journal run.sh builds: one entry per line, PRIORITY<TAB>MESSAGE.
+# MESSAGE goes through printf %b (so \n, \t and \0NNN octal bytes work)
+# and is stored in the binary export form, so any byte can appear.
+# Priorities 3 (err) and 5 (notice) are the ones journalctl highlights
+# the match in, from pcre2_get_ovector_pointer.
+3	error: disk /dev/sda1 is full
+3	Error: Connection refused (port 8080)
+3	ERROR: segfault at 0000000000000000 ip 00007f0a
+3	kernel: usb 1-1: new high-speed USB device number 2
+5	hello world
+5	Hello World
+5	started session 42 of user root
+5	sshd[1234]: Accepted publickey for alice from 192.0.2.10 port 52211
+5	sshd[1235]: Failed password for invalid user bob from 198.51.100.7
+5	systemd[1]: Started foo.service - Foo Daemon.
+5	systemd[1]: foo.service: Main process exited, code=exited, status=1/FAILURE
+5	cron: (root) CMD (run-parts /etc/cron.hourly)
+5	Café crème at the café
+5	CAFÉ CRÈME
+5	Straße und STRASSE
+5	İstanbul ıi Iİ
+5	Ärger über Öl
+5	ελληνικά Ελληνικά ΕΛΛΗΝΙΚΑ
+5	кириллица Кириллица
+5	日本語のメッセージ
+5	emoji: 😀 done
+5	tab\there
+5	multi\nline\nmessage
+5	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab
+5	foo=1 bar=22 baz=333
+5	path=/usr/lib/systemd/systemd-journald
+5	ends with done
+5	
+5	   leading spaces
+5	2026-10-23T12:34:56Z timestamped
+# Last: invalid UTF-8, where a (*UTF) pattern's match fails and journalctl
+# stops, so the entries above it are all searched first.
+5	invalid utf-8: \0377\0376 bytes
+5	lone continuation \0200 byte
+5	latin-1 caf\0351

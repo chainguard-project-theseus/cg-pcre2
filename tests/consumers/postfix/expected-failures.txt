@@ -1,0 +1,19 @@
+# Test ids from run.sh that fail today, one per line, each with its reason.
+# ci/consumers.sh fails on a failure not listed here and prints a NOTICE
+# for a listed one that passed: remove its line then.
+#
+# A postmap id carries both answers, postmap:ID:SYSTEM>CG-PCRE2, each
+# output's cksum CRC (warnings and the "exit N" line included, the work
+# directory as WORK), so each line pins the pair (#1452, as rspamd's,
+# #1416): cg-pcre2 printing anything else is an unlisted id, and a pinned
+# line whose id does not appear fails the instance. postfix does not use
+# libpcre2's JIT, so the pairs are the same on both architectures. The
+# util: ids are postfix's own tests, which check the answer themselves
+# (none listed).
+#
+# Documented deviations. /^(a+)+$/ (table.pcre) is regular, so cg-pcre2 runs
+# it on the linear-time engine: on 29 a's and a b it answers "no match",
+# where libpcre2 backtracks into postfix's match limit (libpcre2's
+# default) and postmap warns "match limit exceeded". The lookup result
+# is the same on both.
+postmap:catastrophic:3956507182>1742893646   # libpcre2's "match limit exceeded" warning, not on cg-pcre2 (ABI-013)

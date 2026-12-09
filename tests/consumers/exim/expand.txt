@@ -1,0 +1,90 @@
+# The differential script for `exim -be` (README.md): one expansion per
+# line, `ID<TAB>EXPANSION`. run.sh expands each with the system
+# libpcre2-8 and with cg-pcre2's and reports ID when the outputs differ.
+# @WORK@ is the scratch directory. Regexes sit inside \N...\N, which
+# exim does not expand; \$1 in an ${sg} replacement is a capture.
+match-basic	${if match{abc}{\N^a(b)c$\N}{[$0][$1]}{no}}
+match-nomatch	${if match{abd}{\N^a(b)c$\N}{yes}{no}}
+match-empty-subject	${if match{}{\N^$\N}{yes}{no}}
+match-caseless	${if match{HeLLo World}{\N(?i)^hello\s+(\w+)$\N}{[$1]}{no}}
+match-digits	${if match{order 12345 shipped}{\N\b(\d{3,})\b\N}{[$1]}{no}}
+match-nine-captures	${if match{abcdefghi}{\N(a)(b)(c)(d)(e)(f)(g)(h)(i)\N}{$9$8$7$6$5$4$3$2$1}{no}}
+match-unset-capture	${if match{ac}{\N^a(x)?(c)$\N}{[$1][$2]}{no}}
+match-alternation	${if match{the quick fox}{\N\b(cat|dog|fox|quick)\b\N}{[$1]}{no}}
+match-lazy	${if match{<a><b>}{\N<(.+?)>\N}{[$1]}{no}}
+match-greedy	${if match{<a><b>}{\N<(.+)>\N}{[$1]}{no}}
+match-bounded-repeat	${if match{aaaaaa}{\N^(a{2,4})(a*)$\N}{[$1][$2]}{no}}
+match-possessive	${if match{aaab}{\N^a++ab\N}{yes}{no}}
+match-atomic	${if match{aaab}{\N^(?>a+)b\N}{[$0]}{no}}
+match-lookahead	${if match{price: 100 USD}{\N(\d+)(?= USD)\N}{[$1]}{no}}
+match-neg-lookahead	${if match{foobar foobaz}{\Nfoo(?!bar)(\w+)\N}{[$1]}{no}}
+match-lookbehind	${if match{cost \$42, tax \$7}{\N(?<=\$)(\d+)\N}{[$1]}{no}}
+match-neg-lookbehind	${if match{x1 y2 z3}{\N(?<!x)(\d)\N}{[$1]}{no}}
+match-backref	${if match{say hello hello there}{\N\b(\w+)\s+\1\b\N}{[$1]}{no}}
+match-named	${if match{2026-10-23}{\N(?<y>\d{4})-(?<m>\d\d)-(?<d>\d\d)\N}{[$3/$2/$1]}{no}}
+match-named-backref	${if match{abcabc}{\N^(?<w>abc)\k<w>$\N}{yes}{no}}
+match-dupnames	${if match{b2}{\N(?J)(?:(?<n>a)1|(?<n>b)2)\N}{[$1][$2]}{no}}
+match-recursion	${if match{(a(b)c)}{\N^(\((?:[^()]|(?1))*\))$\N}{[$1]}{no}}
+match-conditional	${if match{<x>}{\N^(<)?x(?(1)>)$\N}{yes}{no}}
+match-conditional-no	${if match{<x}{\N^(<)?x(?(1)>)$\N}{yes}{no}}
+match-multiline	${if match{one\ntwo\nthree}{\N(?m)^two$\N}{yes}{no}}
+match-dollar-newline	${if match{abc\n}{\Nabc$\N}{yes}{no}}
+match-dotall	${if match{a\nb}{\N(?s)a.b\N}{yes}{no}}
+match-no-dotall	${if match{a\nb}{\Na.b\N}{yes}{no}}
+match-extended	${if match{ab12}{\N(?x) ^ [a-z]+ (\d+) $ # letters, digits\N}{[$1]}{no}}
+match-posix-class	${if match{abc123}{\N^[[:alpha:]]+([[:digit:]]+)$\N}{[$1]}{no}}
+match-class-escapes	${if match{a-b_c d}{\N^([\w-]+)\s(\S)$\N}{[$1][$2]}{no}}
+match-k	${if match{foobar}{\Nfoo\Kbar\N}{[$0]}{no}}
+match-verb-skip	${if match{aaabaaac}{\Na+(*SKIP)(*FAIL)|c\N}{[$0]}{no}}
+match-verb-prune	${if match{aaab}{\Na+(*PRUNE)b|ab\N}{[$0]}{no}}
+match-verb-commit	${if match{abc}{\Na(*COMMIT)x|abc\N}{yes}{no}}
+match-utf	${if match{caf\xc3\xa9 au lait}{\N(*UTF)^caf(.) \N}{[$1]}{no}}
+match-utf-codepoint	${if match{\xe2\x98\xba smile}{\N(*UTF)^\x{263a}\s(\w+)\N}{[$1]}{no}}
+match-utf-ucp	${if match{na\xc3\xafve}{\N(*UTF)(*UCP)^\w+$\N}{yes}{no}}
+match-utf-property	${if match{\xce\xb1\xce\xb2\xce\xb3 abc}{\N(*UTF)^(\p{Greek}+)\s(\p{Latin}+)$\N}{[$1][$2]}{no}}
+match-utf-caseless	${if match{\xc3\x89T\xc3\x89}{\N(*UTF)(?i)^\x{e9}t\x{e9}$\N}{yes}{no}}
+match-bytes	${if match{\xff\xfe}{\N^\xff.$\N}{yes}{no}}
+match-catastrophic	${if match{${sg{${sg{aaaaaaaaaa}{a}{aaaaaaaaaa}}}{a}{aa}}b}{\N^(a|aa)+$\N}{yes}{no}}
+match-long	${if match{${sg{${sg{${sg{aaaaaaaaaa}{a}{aaaaaaaaaa}}}{a}{aaaaaaaaaa}}}{a}{ab}}c}{\N^(?:ab)+(c)$\N}{[$1]}{no}}
+match-error-paren	${if match{abc}{\N(abc\N}{yes}{no}}
+match-error-quantifier	${if match{abc}{\N*abc\N}{yes}{no}}
+match-error-range	${if match{abc}{\N[z-a]\N}{yes}{no}}
+match-error-lookbehind	${if match{abc}{\N(?<=a+)b\N}{yes}{no}}
+match-error-backref	${if match{abc}{\N(a)\2\N}{yes}{no}}
+match-error-escape	${if match{abc}{\N\ca\c\N}{yes}{no}}
+match-bad-utf-subject	${if match{a\xffb}{\N(*UTF)a.b\N}{yes}{no}}
+sg-basic	${sg{abcabc}{b}{X}}
+sg-captures	${sg{2026-10-23}{\N(\d+)-(\d+)-(\d+)\N}{\$3.\$2.\$1}}
+sg-empty-match	${sg{abc}{x*}{-}}
+sg-empty-alternative	${sg{abc}{\N|b\N}{-}}
+sg-anchor	${sg{aaa}{^a}{b}}
+sg-multiline-dollar	${sg{line1\nline2}{\N(?m)$\N}{;}}
+sg-multiline-caret	${sg{a\r\nb\r\nc}{\N(?m)^\N}{> }}
+sg-word-boundary	${sg{the cat sat}{\N\b\N}{|}}
+sg-lookbehind	${sg{aaaa}{\N(?<=a)a\N}{b}}
+sg-caseless	${sg{Foo FOO foo}{\N(?i)foo\N}{bar}}
+sg-k	${sg{foobar foobaz}{\Nfoo\Kba\N}{BA}}
+sg-utf-empty	${sg{\xc3\xa9t\xc3\xa9}{\N(*UTF)\N}{.}}
+sg-utf-chars	${sg{\xc3\xa9t\xc3\xa9}{\N(*UTF).\N}{[\$0]}}
+sg-bytes-empty	${sg{\xc3\xa9}{}{.}}
+sg-header-fold	${sg{Subject: one\n two\n\tthree}{\N\n[ \t]+\N}{ }}
+sg-error	${sg{abc}{\N(\N}{x}}
+extract-sg	${extract{2}{:}{${sg{a1b22c333}{\N[a-z]\N}{:}}}}
+extract-match	${if match{key=val; other=x}{\N(\w+)=(\w+)\N}{${extract{1}{=}{$0}}}{no}}
+map-sg	${map{a.b : c.d : e}{${sg{$item}{\N\.\N}{_}}}}
+filter-match	${filter{abc:123:d4e:567}{match{$item}{\N^\d+$\N}}}
+forany-match	${if forany{alpha:beta:gamma}{match{$item}{\N^b\N}}{yes}{no}}
+forall-match	${if forall{alpha:beta:gamma}{match{$item}{\Na$\N}}{yes}{no}}
+match-domain-list	${if match_domain{mx3.example.com}{+regex_domains}{yes}{no}}
+match-domain-list-no	${if match_domain{mx.example.net}{+regex_domains}{yes}{no}}
+match-domain-inline	${if match_domain{host.test}{\N^.*\.test$\N}{yes}{no}}
+match-domain-caseless	${if match_domain{MX1.Example.ORG}{+regex_domains}{yes}{no}}
+match-address-list	${if match_address{john.smith@example.org}{+regex_addresses}{yes}{no}}
+match-address-list-no	${if match_address{john@example.org}{+regex_addresses}{yes}{no}}
+match-address-inline	${if match_address{user+tag@x.org}{\N^[^+@]+\+(\w+)@x\.org$\N}{yes}{no}}
+match-local-part-list	${if match_local_part{Admin-42}{+regex_locals}{yes}{no}}
+match-local-part-list-no	${if match_local_part{admin-x}{+regex_locals}{yes}{no}}
+lookup-wild-capture	${lookup{mail42.example.com}nwildlsearch{@WORK@/wild.lsearch}{[$value]}{none}}
+lookup-wild-alternation	${lookup{www.example.net}nwildlsearch{@WORK@/wild.lsearch}{[$value]}{none}}
+lookup-wild-caseless	${lookup{WEB.Example.NET}nwildlsearch{@WORK@/wild.lsearch}{[$value]}{none}}
+lookup-wild-none	${lookup{nothing.here}nwildlsearch{@WORK@/wild.lsearch}{[$value]}{none}}

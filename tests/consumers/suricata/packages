@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils        # readelf
+yaml-dev        # libyaml, required
+jansson-dev     # libjansson, required
+libpcap-dev     # libpcap, required
+zlib-dev
+lz4-dev
+libcap-ng-dev
+libmagic-dev

@@ -1,0 +1,7 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils          # readelf
+libapr-dev        # httpd's APR
+apr-util-dev      # and APR-util
+perl              # the Apache perl test framework
+perl-libwww       # LWP, its HTTP client (need_lwp)
+perl-datetime     # t/modules/include.t

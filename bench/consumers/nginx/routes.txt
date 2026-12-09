@@ -1,0 +1,54 @@
+# bench/consumers/nginx/routes.txt: the nginx workload's regex locations,
+# in order (nginx tries them in order; the first match wins). One per line:
+# the modifier (~ or ~* for caseless), a tab, the regex. Route N answers
+# "route=N"; a URI no regex matches gets "route=none" from `location /`.
+~	^/healthz$
+~	^/readyz$
+~	^/metrics$
+~	^/api/v1/users$
+~	^/api/v1/users/(\d+)$
+~	^/api/v1/users/(\d+)/posts$
+~	^/api/v1/users/(\d+)/posts/(\d+)$
+~	^/api/v1/users/(?<uid>\d+)/settings$
+~	^/api/v1/orders/(\d+)$
+~	^/api/v1/orders/(\d+)/items/(\d+)$
+~	^/api/v1/orders/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
+~	^/api/v2/(users|accounts)/(\d+)$
+~	^/api/v2/search$
+~	^/api/v2/search/(?<index>[a-z]+)$
+~	^/api/(v1|v2)/items/(\d+)/reviews$
+~	^/api/(v1|v2)/tags/([\w-]+)$
+~	^/graphql/?$
+~	^/auth/(login|logout|refresh)$
+~	^/auth/oauth2/(?<provider>google|github|gitlab)/callback$
+~	^/admin(/.*)?$
+~	^/blog/(\d{4})/(\d{2})/([\w-]+)/?$
+~	^/blog/tag/([\w-]+)/?$
+~	^/blog/?$
+~	^/docs/v(\d+)\.(\d+)/(.+)$
+~	^/docs/latest/(.+)$
+~	^/download/([\w.-]+)-(\d+\.\d+\.\d+)\.(tar\.gz|zip)$
+~	^/files/(?<bucket>[a-z0-9-]+)/(?<key>.+)$
+~	^/u/([a-zA-Z0-9_]{3,20})$
+~	^/p/([A-Za-z0-9]{6,10})$
+~*	^/shop/products/([a-z0-9-]+)-(\d+)\.html$
+~*	^/shop/category/([a-z-]+)(?:/page/(\d+))?$
+~	^/shop/cart$
+~	^/shop/checkout/(shipping|payment|review)$
+~	^/ws/(chat|notifications)$
+~	^/events/(\d+)/(tickets|attendees)$
+~	^/reports/(daily|weekly|monthly)/(\d{4}-\d{2}-\d{2})\.(csv|pdf)$
+~	^/i18n/([a-z]{2})(?:-([A-Z]{2}))?/messages\.json$
+~	^/sitemap(-\d+)?\.xml$
+~	^/robots\.txt$
+~	^/favicon\.ico$
+~	/\.(?:git|env|svn|htaccess)
+~	^/wp-(?:admin|login|content)
+~*	\.(?:php|asp|aspx|jsp|cgi)$
+~*	\.(?:css|js)$
+~*	\.(?:png|jpe?g|gif|webp|svg)$
+~*	\.(?:woff2?|ttf|eot)$
+~	^/\.well-known/(acme-challenge/[\w-]+|security\.txt)$
+~	^/legacy/(.*)$
+~	^/(?:[a-z]{2}/)?(?:about|contact|careers)(?:/|$)
+~	^/v/(?<video>[\w-]{11})$

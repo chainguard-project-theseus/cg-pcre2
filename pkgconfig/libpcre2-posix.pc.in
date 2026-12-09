@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=@prefix@
+exec_prefix=${prefix}
+libdir=@libdir@
+includedir=@includedir@
+
+Name: libpcre2-posix
+Description: cg-pcre2 - memory-safe Posix compatible interface to libpcre2-8
+Version: @version@
+License: Apache-2.0 AND BSD-3-Clause WITH PCRE2-exception AND Unicode-3.0
+Libs: -L${libdir} -lpcre2-posix
+Cflags: -I${includedir} -DPCRE2POSIX_SHARED
+Requires.private: libpcre2-8

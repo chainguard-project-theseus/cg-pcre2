@@ -1,0 +1,4 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+cmake       # libyang's build system, as in Wolfi's build
+cmocka-dev  # the unit test framework (ENABLE_TESTS)
+binutils    # readelf

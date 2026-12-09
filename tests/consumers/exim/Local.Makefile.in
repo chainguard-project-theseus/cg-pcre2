@@ -1,0 +1,32 @@
+# exim's Local/Makefile for tests/consumers/exim (README.md). run.sh
+# replaces @WORK@ with the scratch directory. The regex-relevant parts of
+# Wolfi's exim.Makefile (wolfi-dev/os exim/exim.Makefile): PCRE2 through
+# pcre2-config, tdb hints databases, content scanning (the `regex` and
+# `mime_regex` ACL conditions), the redirect router (Exim and Sieve
+# filters, compiled in by default) and lsearch lookups. TLS, the SQL and
+# LDAP lookups, SPF, IDN and the authenticators are off: nothing here uses
+# them, and they would need more packages.
+BIN_DIRECTORY=@WORK@/bin
+CONFIGURE_FILE=@WORK@/configure
+EXIM_USER=65534
+EXIM_GROUP=65534
+SPOOL_DIRECTORY=@WORK@/spool
+LOG_FILE_PATH=@WORK@/log/%slog
+PID_FILE_PATH=@WORK@/exim.pid
+TMPDIR="/tmp"
+FIXED_NEVER_USERS=root
+HEADERS_CHARSET="ISO-8859-1"
+SYSTEM_ALIASES_FILE=/etc/aliases
+NO_SYMLINK=yes
+
+PCRE2_CONFIG=yes
+USE_TDB=yes
+DBMLIB=-ltdb
+WITH_CONTENT_SCAN=yes
+DISABLE_TLS=yes
+
+ROUTER_ACCEPT=yes
+ROUTER_REDIRECT=yes
+TRANSPORT_APPENDFILE=yes
+TRANSPORT_SMTP=yes
+LOOKUP_LSEARCH=yes

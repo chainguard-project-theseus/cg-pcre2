@@ -1,0 +1,70 @@
+rebar:     463d00f31887e84c38467805b9e3122c314b9521 (https://github.com/BurntSushi/rebar/archive/463d00f31887e84c38467805b9e3122c314b9521.tar.gz)
+date:      2026-10-23T18:50:53Z
+machine:   x86_64, nproc 32
+pcre2:     10.49 2026-09-28
+cg-pcre2:  10.49 2026-09-28 (cg-pcre2 0.1.0)
+args:      -e ^(pcre2|pcre2/jit|cg-pcre2|rust/regex)$ -f ^curated/
+
+== rebar rank
+Engine      Version                            Geometric mean of speed ratios  Benchmark count
+------      -------                            ------------------------------  ---------------
+rust/regex  1.12.4                             2.16                            52
+pcre2/jit   10.49 2026-09-28                   3.65                            45
+cg-pcre2    10.49 2026-09-28 (cg-pcre2 0.1.0)  20.78                           43
+pcre2       10.49 2026-09-28                   25.64                           43
+
+== rebar cmp
+benchmark                                       pcre2                    pcre2/jit                cg-pcre2                 rust/regex
+---------                                       -----                    ---------                --------                 ----------
+curated/01-literal/sherlock-en                  5.8 GB/s (4.98x)         17.6 GB/s (1.64x)        12.8 GB/s (2.25x)        28.8 GB/s (1.00x)
+curated/01-literal/sherlock-casei-en            824.6 MB/s (16.37x)      13.2 GB/s (1.00x)        4.9 GB/s (2.67x)         8.6 GB/s (1.54x)
+curated/01-literal/sherlock-ru                  1533.7 KB/s (19080.33x)  24.4 GB/s (1.14x)        1826.1 KB/s (16025.38x)  27.9 GB/s (1.00x)
+curated/01-literal/sherlock-casei-ru            1489.1 KB/s (10052.70x)  14.3 GB/s (1.00x)        1757.1 KB/s (8519.42x)   6.7 GB/s (2.14x)
+curated/01-literal/sherlock-zh                  47.0 MB/s (746.84x)      34.1 GB/s (1.00x)        40.9 MB/s (856.69x)      34.3 GB/s (1.00x)
+curated/02-literal-alternate/sherlock-en        739.3 MB/s (13.40x)      1292.3 MB/s (7.67x)      6.2 GB/s (1.56x)         9.7 GB/s (1.00x)
+curated/02-literal-alternate/sherlock-casei-en  137.0 MB/s (17.19x)      549.7 MB/s (4.28x)       1805.6 MB/s (1.30x)      2.3 GB/s (1.00x)
+curated/02-literal-alternate/sherlock-ru        1267.6 KB/s (4422.03x)   913.3 MB/s (5.99x)       1474.8 KB/s (3800.75x)   5.3 GB/s (1.00x)
+curated/02-literal-alternate/sherlock-casei-ru  1170.8 KB/s (1129.31x)   204.6 MB/s (6.31x)       1345.4 KB/s (982.76x)    1291.2 MB/s (1.00x)
+curated/02-literal-alternate/sherlock-zh        6.7 MB/s (1683.54x)      2.0 GB/s (5.47x)         5.9 MB/s (1905.44x)      11.0 GB/s (1.00x)
+curated/03-date/ascii                           885.4 KB/s (138.54x)     18.0 MB/s (6.67x)        6.6 MB/s (18.08x)        119.8 MB/s (1.00x)
+curated/03-date/unicode                         138.2 KB/s (879.63x)     11.6 MB/s (10.20x)       293.4 KB/s (414.25x)     118.7 MB/s (1.00x)
+curated/03-date/compile-ascii                   152.44us (1.00x)         901.67us (5.91x)         6.12ms (40.15x)          1.52ms (9.97x)
+curated/03-date/compile-unicode                 199.49us (1.00x)         1.29ms (6.47x)           2.63ms (13.18x)          6.30ms (31.58x)
+curated/04-ruff-noqa/real                       102.2 MB/s (12.40x)      430.3 MB/s (2.94x)       372.9 MB/s (3.40x)       1266.7 MB/s (1.00x)
+curated/04-ruff-noqa/tweaked                    979.7 MB/s (1.21x)       1052.2 MB/s (1.12x)      376.4 MB/s (3.14x)       1182.6 MB/s (1.00x)
+curated/04-ruff-noqa/compile-real               1.53us (1.00x)           16.61us (10.86x)         36.24us (23.69x)         59.41us (38.83x)
+curated/05-lexer-veryl/single                   2028.8 KB/s (5.16x)      10.2 MB/s (1.00x)        4.6 MB/s (2.21x)         7.5 MB/s (1.35x)
+curated/05-lexer-veryl/compile-single           31.73us (1.00x)          160.23us (5.05x)         531.66us (16.76x)        280.94us (8.85x)
+curated/05-lexer-veryl/multi                    -                        -                        -                        60.1 MB/s (1.00x)
+curated/06-cloud-flare-redos/original           2.2 MB/s (199.12x)       38.1 MB/s (11.75x)       34.1 MB/s (13.11x)       447.6 MB/s (1.00x)
+curated/06-cloud-flare-redos/simplified-short   2.2 MB/s (605.21x)       36.7 MB/s (36.30x)       190.7 MB/s (6.99x)       1332.5 MB/s (1.00x)
+curated/06-cloud-flare-redos/simplified-long    24.3 KB/s (2846312.06x)  543.5 KB/s (127446.81x)  306.0 MB/s (221.06x)     66.1 GB/s (1.00x)
+curated/07-unicode-character-data/parse-line    156.7 MB/s (2.83x)       443.0 MB/s (1.00x)       70.5 MB/s (6.28x)        292.9 MB/s (1.51x)
+curated/07-unicode-character-data/compile       2.81us (1.00x)           20.18us (7.18x)          52.31us (18.62x)         29.92us (10.65x)
+curated/08-words/all-english                    71.4 MB/s (1.95x)        139.1 MB/s (1.00x)       38.3 MB/s (3.63x)        94.4 MB/s (1.47x)
+curated/08-words/all-russian                    94.6 KB/s (2005.48x)     185.2 MB/s (1.00x)       124.8 KB/s (1519.78x)    17.7 MB/s (10.48x)
+curated/08-words/long-english                   59.7 MB/s (10.84x)       195.2 MB/s (3.32x)       618.4 MB/s (1.05x)       647.3 MB/s (1.00x)
+curated/08-words/long-russian                   4.6 MB/s (36.59x)        166.9 MB/s (1.00x)       5.3 MB/s (31.59x)        31.7 MB/s (5.27x)
+curated/09-aws-keys/full                        716.6 MB/s (2.08x)       865.2 MB/s (1.72x)       404.0 MB/s (3.69x)       1490.8 MB/s (1.00x)
+curated/09-aws-keys/quick                       1024.7 MB/s (1.45x)      722.6 MB/s (2.05x)       398.9 MB/s (3.71x)       1481.5 MB/s (1.00x)
+curated/09-aws-keys/compile-full                4.56us (1.00x)           33.04us (7.25x)          69.93us (15.34x)         98.83us (21.67x)
+curated/09-aws-keys/compile-quick               1.07us (1.00x)           12.40us (11.59x)         10.36us (9.68x)          14.73us (13.77x)
+curated/10-bounded-repeat/letters-en            61.0 MB/s (9.60x)        235.8 MB/s (2.48x)       319.5 MB/s (1.83x)       585.5 MB/s (1.00x)
+curated/10-bounded-repeat/letters-ru            300.8 KB/s (1785.11x)    206.4 MB/s (2.54x)       375.0 KB/s (1431.95x)    524.4 MB/s (1.00x)
+curated/10-bounded-repeat/context               66.0 MB/s (4.43x)        292.6 MB/s (1.00x)       74.1 MB/s (3.95x)        83.3 MB/s (3.51x)
+curated/10-bounded-repeat/capitals              489.4 MB/s (2.70x)       1323.8 MB/s (1.00x)      665.0 MB/s (1.99x)       665.0 MB/s (1.99x)
+curated/10-bounded-repeat/compile-context       1.25us (1.00x)           6.06us (4.85x)           23.71us (18.97x)         61.28us (49.02x)
+curated/10-bounded-repeat/compile-capitals      35.45us (2.23x)          50.58us (3.19x)          15.88us (1.00x)          62.16us (3.91x)
+curated/11-unstructured-to-json/extract         129.6 MB/s (8.83x)       1145.0 MB/s (1.00x)      70.8 MB/s (16.17x)       89.0 MB/s (12.87x)
+curated/11-unstructured-to-json/compile         1.74us (1.00x)           15.80us (9.08x)          32.36us (18.60x)         20.37us (11.71x)
+curated/12-dictionary/single                    -                        -                        -                        571.3 MB/s (1.00x)
+curated/12-dictionary/multi                     -                        -                        -                        157.1 MB/s (1.00x)
+curated/12-dictionary/compile-single            -                        -                        -                        8.89ms (1.00x)
+curated/12-dictionary/compile-multi             -                        -                        -                        15.43ms (1.00x)
+curated/13-noseyparker/single                   -                        11.0 MB/s (8.99x)        -                        98.9 MB/s (1.00x)
+curated/13-noseyparker/multi                    -                        -                        -                        80.6 MB/s (1.00x)
+curated/13-noseyparker/compile-single           -                        737.19us (1.00x)         -                        2.36ms (3.20x)
+curated/13-noseyparker/compile-multi            -                        -                        -                        2.82ms (1.00x)
+curated/14-quadratic/1x                         1803.1 KB/s (8.16x)      13.3 MB/s (1.08x)        5.6 MB/s (2.57x)         14.4 MB/s (1.00x)
+curated/14-quadratic/2x                         937.6 KB/s (9.54x)       8.7 MB/s (1.00x)         4.0 MB/s (2.20x)         6.9 MB/s (1.26x)
+curated/14-quadratic/10x                        196.5 KB/s (12.56x)      2.4 MB/s (1.00x)         1203.1 KB/s (2.05x)      1377.8 KB/s (1.79x)

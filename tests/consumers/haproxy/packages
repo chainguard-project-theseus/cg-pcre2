@@ -1,0 +1,5 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+openssl-dev   # haproxy's USE_OPENSSL=1 and VTest2 (-lssl -lcrypto)
+zlib-dev      # VTest2 (-lz)
+linux-headers # haproxy's Linux target (as in Wolfi's haproxy-3.4.yaml)
+python-3.13   # VTest2 generates its HPACK table with python3

@@ -1,0 +1,48 @@
+# The searches regex-test runs in tig's main view of tig's repo-one test
+# repository (50 commits "Commit N X" by five authors, one of them 作者,
+# and a v1.0 tag): ID<TAB>IGNORE-CASE<TAB>PATTERN, IGNORE-CASE being tig's
+# ignore-case option (no, yes, smart-case: REG_ICASE unless the pattern
+# has an uppercase letter). tig compiles each with
+# regcomp(REG_EXTENDED [| REG_ICASE]), so PCRE syntax works too. The
+# pattern is the rest of the line after `:/`; tig splits it at blanks and
+# joins the words with one space, so it has no runs of blanks and no
+# quotes. tig's script reads <Key> names, so `<` is spelled <LT> (in a
+# pattern without ^: regex-test binds those to a key instead).
+literal	no	Commit 7 C
+literal-none	no	Commit 11 A
+anchor	no	^René
+anchor-end	no	E$
+dot-star	no	Thygesen.*Brahe
+alternation	no	Max|Thor
+class	no	Commit [5-7] [AE]
+negated-class	no	Commit [0-9]+ [^A-D]$
+interval	no	Commit [0-9]{2}
+group	no	(Commit|commit) (9|10) (B|D)
+backref	no	(m)\1
+escape-dot	no	v1\.0
+escape-dot-none	no	v1\.1
+digit	no	\d+ E
+word	no	\bThor\b
+lookahead	no	Commit (?=10)
+lookbehind	no	(?<LT>=U\. )Thor
+lazy	no	R.+?e
+inline-icase	no	(?i)max power
+# tig passes no REG_UTF, so patterns and subjects are bytes: [é] is a
+# class of two bytes, and L[é]vesque matches nothing on either library.
+utf8	no	作者
+utf8-latin	no	Jørgen
+utf8-class	no	L[é]vesque
+empty-match	no	x*
+icase	yes	max power
+icase-class	yes	commit [0-9]+ [a-c]
+icase-latin	yes	RENÉ
+smart-lower	smart-case	thor
+smart-upper	smart-case	THOR
+# Invalid patterns: regcomp fails and tig reports regerror's message.
+unclosed-group	no	(Commit
+unclosed-class	no	[Commit
+bad-range	no	[z-a]
+bad-interval	no	a{2,1}
+nothing-to-repeat	no	*Commit
+trailing-backslash	no	Commit\
+unmatched-paren	no	Commit)

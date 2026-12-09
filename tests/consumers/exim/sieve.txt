@@ -1,0 +1,33 @@
+# Sieve tests for `exim -bf` (README.md), one per line: `ID<TAB>TEST`.
+# run.sh wraps each in `if TEST { redirect "yes@..."; } else { redirect
+# "no@..."; }` and runs it on message.eml and on a generated message with
+# large parts. exim turns each `body` key into a regex and scans the
+# decoded body for it with pcre2_dfa_match in 4 KiB pieces
+# (PCRE2_PARTIAL_SOFT, PCRE2_DFA_SHORTEST, PCRE2_NOTBOL); `:content`
+# finds the MIME boundaries the same way, with PCRE2_DFA_RESTART.
+body-contains	body :contains "xyzzy"
+body-contains-caseless	body :contains "XYZZY"
+body-contains-octet	body :comparator "i;octet" :contains "XYZZY"
+body-contains-list	body :contains ["nothere", "Bob"]
+body-contains-none	body :contains "nothere"
+body-contains-regex-chars	body :contains "Order #4711 for"
+body-contains-dot	body :contains "xyzzy.(no)"
+body-matches	body :matches "*secret*word*"
+body-matches-qmark	body :matches "*x?zzy*"
+body-matches-none	body :matches "secret*"
+body-is	body :is "nothing"
+body-raw-boundary	body :raw :contains "--=_part_XYZ--"
+body-raw-base64	body :raw :contains "PHA+QnV5"
+body-raw-qp	body :raw :contains "caf=C3=A9"
+body-text-qp	body :text :contains "café supplies"
+body-content-html	body :content "text/html" :contains "watches"
+body-content-html-none	body :content "text/html" :contains "xyzzy"
+body-content-text	body :content "text" :contains "xyzzy"
+body-content-plain-qp	body :content "text/plain" :contains "café"
+body-content-multipart	body :content "multipart" :contains "multi-part message"
+body-content-all	body :content "" :contains "mallory"
+body-content-image	body :content "image" :contains "x"
+body-content-tail	body :content "text/html" :contains "Order #99"
+header-contains	header :contains "from" "alice"
+header-matches	header :matches "subject" "*SPAM*"
+address-matches	address :localpart :matches "to" "b*"

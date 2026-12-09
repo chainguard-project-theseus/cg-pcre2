@@ -1,0 +1,35 @@
+# Test ids from run.sh that fail today, one per line, each with its reason.
+# ci/consumers.sh fails on a failure not listed here and prints a NOTICE
+# for a listed one that passed: remove its line then. No rspamd-test-cxx
+# or Lua unit test fails, on either library.
+#
+# A limits id carries both answers, limits:ID:SYSTEM>CG-PCRE2 (#1416), so
+# each line pins the pair: cg-pcre2 answering anything else is an unlisted
+# id, and a pinned line (one with a `>`) whose id does not appear fails
+# the instance instead of a NOTICE, since these answers are documented
+# deviations that a change must not lose silently. The pairs are those
+# seen on x86_64, where the consumers check runs rspamd today; libpcre2's
+# JIT stack use per iteration differs by architecture, so when rspamd runs
+# on arm64 (#952) a pair seen only there needs its own line, and a pair
+# that agrees there fails until the list states the architecture.
+#
+# Documented deviations: limits.lua. rspamd's PCRE2 build compiles with
+# options 0 (PCRE2_UTF for a /u pattern) and a compile context whose
+# newline is PCRE2_NEWLINE_ANY (src/libutil/regexp.c @50bde752, line 1298;
+# the NEWLINE_ANYCRLF it ORs into its flags at line 544 is inside
+# #ifndef WITH_PCRE2, PCRE1 only). Since #1295 cg-pcre2's linear-time
+# engine takes a pattern under a newline of more than one unit when
+# nothing in it reads the newline, so rspamd's regular patterns run there
+# and return the real result where libpcre2 returns a limit error
+# (ABI-013). Patterns with a backreference run on the backtracking
+# matcher, whose limits trip at cg-pcre2's counts (ABI-004); where
+# libpcre2 runs JIT code, only rspamd's 1 MiB JIT stack bounds its depth
+# (ABI-008).
+limits:group-repeat-46000:false>true   # ^(?:a|b)*c: libpcre2's JIT stack runs out, cg-pcre2's linear engine answers (ABI-013)
+limits:group-repeat-60000:false>true   # ^(?:a|b)*c: the same (ABI-013)
+limits:group-backref-30000:false>true  # ^(?:(a)|b)*c\1: libpcre2's JIT stack runs out, cg-pcre2's backtracking matcher stays under the depth limit (ABI-008, ABI-004)
+limits:nested-25000:false>true         # ^(?:(?:a|b)+,)*c: libpcre2's JIT stack runs out, cg-pcre2's linear engine answers (ABI-013)
+limits:nested-40000:false>true         # ^(?:(?:a|b)+,)*c: the same (ABI-013)
+limits:heap-30000:false>true           # 131 captures, so no JIT: libpcre2's frames reach the 64 MiB heap limit; the pattern's cache bound passes it, so cg-pcre2's backtracking matcher answers, its frames still under the limit (ABI-013, ABI-004)
+limits:lazy-dot-999999:true>false      # ^.*?c: libpcre2 matches just under the 1000000 match limit, cg-pcre2 counts one call more and trips it (ABI-004)
+limits:catastrophic-25:false>true      # (?:a+)+c|x: libpcre2 trips the 1000000 match limit, cg-pcre2's linear engine finds the x (ABI-013)

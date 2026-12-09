@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md),
+# from Wolfi's syslog-ng build environment.
+glib-dev         # GLib, a hard dependency
+openssl-4.0-dev  # OpenSSL, a hard dependency (Wolfi's openssl-version)
+ivykis-dev       # --with-ivykis=system, as Wolfi builds it
+json-c-dev       # --with-jsonc=system, as Wolfi builds it (configure requires json-c)
+pkgconf          # configure finds its dependencies with pkg-config
+libpcre2-8-0     # the system libpcre2-8 the differential compares with
+binutils         # readelf

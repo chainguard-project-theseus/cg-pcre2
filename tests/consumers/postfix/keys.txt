@@ -1,0 +1,31 @@
+# The postmap differential (README.md): `ID<TAB>KEY` per line. run.sh
+# looks each key up in table.pcre with `postmap -q` on the system
+# libpcre2-8 and on cg-pcre2's, and reports ID when the output, warnings
+# or exit status differ.
+postmaster	postmaster@example.org
+plus-address	bob+lists@example.net
+local	alice@example.com
+local-caseless	ALICE@EXAMPLE.COM
+backref	john.john@example.org
+lookbehind	relay@mx12.example.org
+lowercase	onlylower
+lowercase-mixed	OnlyLowerCase
+extended	hello   world
+subject	Subject: [SPAM]  Buy watches now
+subject-caseless	subject: [spam] lower case
+optional-both	xyz
+optional-none	y
+ungreedy	aXbYb
+catastrophic	aaaaaaaaaaaaaaaaaaaaaaaaaaaaab
+catastrophic-match	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+anchored	ababc7
+cafe-bytes	café
+phone	555-1234
+nine	abcdefghi
+tld	someone@example.museum
+user-number	user-42
+user-name	user-bob
+user-other	user-X_1
+short	ab7
+fallback	who@example.test
+nothing	this does not match a rule.test

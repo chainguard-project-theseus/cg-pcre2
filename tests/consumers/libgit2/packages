@@ -1,0 +1,6 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+cmake     # libgit2's build system
+python3   # clar's generate.py, which writes the test list
+zlib-dev  # Wolfi builds with the system zlib (USE_BUNDLED_ZLIB=OFF)
+pkgconf   # as in Wolfi's build environment
+binutils  # readelf

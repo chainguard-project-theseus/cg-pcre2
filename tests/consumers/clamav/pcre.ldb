@@ -1,0 +1,23 @@
+CgPcre2.CaseLess;Engine:81-255,Target:0;0&1;756e696f6e;0/union\s+all\s+select/i
+CgPcre2.DotAll;Engine:81-255,Target:0;0&1;424547494e;0/BEGIN.+?END/s
+CgPcre2.NoDotAll;Engine:81-255,Target:0;0&1;424547494e;0/BEGIN.+?END/
+CgPcre2.Multiline;Engine:81-255,Target:0;0&1;6b65793d;0/^key=\d+$/m
+CgPcre2.Extended;Engine:81-255,Target:0;0&1;6576616c;0/eval \s* \( \s* base64_decode/x
+CgPcre2.Backref;Engine:81-255,Target:0;0&1;71756f7465;0/quote([\"'])[a-z]+\1/
+CgPcre2.Lookahead;Engine:81-255,Target:0;0&1;70617373;0/pass(?=word)/
+CgPcre2.Lookbehind;Engine:81-255,Target:0;0&1;657865;0/(?<=\.)exe\b/
+CgPcre2.NegLookbehind;Engine:81-255,Target:0;0&1;636d64;0/(?<!\w)cmd\.exe/
+CgPcre2.Named;Engine:81-255,Target:0;0&1;69643d;0/id=(?<num>\d{3,5})&k=\k<num>/
+CgPcre2.Atomic;Engine:81-255,Target:0;0&1;616161;0/(?>a+)b/
+CgPcre2.Possessive;Engine:81-255,Target:0;0&1;7878;0/x++y/
+CgPcre2.Recursion;Engine:81-255,Target:0;0&1;2828;0/\((?:[^()]|(?R))*\)/
+CgPcre2.Conditional;Engine:81-255,Target:0;0&1;746167;0/tag(<)?\w+(?(1)>|\b)/
+CgPcre2.HexBytes;Engine:81-255,Target:0;0&1;4d5a;0/MZ[\x00-\xff]{2}\x90\x00/
+CgPcre2.Global;Engine:81-255,Target:0;0&1>2;69703d;0/ip=\d+\.\d+\.\d+\.\d+/g
+CgPcre2.Anchored;Engine:81-255,Target:0;0&1;47494638;0/GIF8[79]a/A
+CgPcre2.Encompass;Engine:81-255,Target:0;0&1;68656164;0,20:0/head\d/e
+CgPcre2.Class;Engine:81-255,Target:0;0&1;746f6b656e;0/token=[A-Za-z0-9+\/]{16,}={0,2}/
+CgPcre2.Alternation;Engine:81-255,Target:0;0&1;68747470;0/https?:\/\/(?:[a-z0-9-]+\.)+(?:ru|cn|tk)\/[a-z]+\.php/i
+CgPcre2.WordBoundary;Engine:81-255,Target:0;0&1;636174;0/\bcat\b/
+CgPcre2.Lazy;Engine:81-255,Target:0;0&1;3c7363726970743e;0/<script>.*?<\/script>/is
+CgPcre2.Backtrack;Engine:81-255,Target:0;0&1;61616161;0/(a+)+$/

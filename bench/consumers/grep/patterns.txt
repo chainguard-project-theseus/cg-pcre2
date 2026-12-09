@@ -1,0 +1,8 @@
+# bench/consumers/grep/patterns.txt: the grep workload's cases, one per
+# line: NAME, a tab, then the grep -P pattern. Each runs as
+# `LC_ALL=C grep -P -c PATTERN log` over the generated log (grep/genlog.awk).
+literal	upstream timed out
+alternation	timed out|refused|unreachable|reset by peer
+words	\b(?:fail|failed|failure)\b
+backref	\b(\w+) \1\b
+lookbehind	(?<=status=)5\d\d\b

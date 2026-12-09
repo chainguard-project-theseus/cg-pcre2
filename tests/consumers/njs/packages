@@ -1,0 +1,3 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md): none.
+# build-base, pcre2-dev and busybox (the check's environment) build njs
+# with its optional modules off.

@@ -1,0 +1,69 @@
+# The POSIX target's pattern seeds (fuzz/abi/README.md, "The POSIX
+# target"): CFLAGS<TAB>EFLAGS<TAB>NMATCH<TAB>PATTERN<TAB>SUBJECT, the flags
+# REG_* names joined by | (or -), and \n in SUBJECT a newline. posix.c
+# writes one input per line.
+#
+# frr: as-path access lists, REG_EXTENDED|REG_NOSUB, on as-path strings
+# with frr's _ for a boundary.
+REG_EXTENDED|REG_NOSUB	-	0	^65000_	65000 65001 65010
+REG_EXTENDED|REG_NOSUB	-	0	(^|[,{}() ]|$)65010($|[,{}() ]|^)	65000 65010
+REG_EXTENDED|REG_NOSUB	-	0	^(65000 )+65010$	65000 65000 65010
+REG_EXTENDED|REG_NOSUB	-	0	^[0-9]+ [0-9]+$	64512 64513
+REG_EXTENDED	-	0	^65000_[	65000 65001
+# xterm: charClass and selection regexes.
+REG_EXTENDED	-	1	[[:alnum:]_.-]+@[[:alnum:].-]+	mail user@example.org now
+REG_EXTENDED	-	1	(https?|ftp)://[^ ]+	see http://example.org/a?b=c
+REG_EXTENDED	REG_NOTBOL	2	^([[:alpha:]]+)	word list
+# mariadb: REGEXP through the wrapper's REG_DOTALL and REG_ICASE.
+REG_EXTENDED|REG_ICASE	-	3	^(a+)(b*)	AaaBBb
+REG_EXTENDED|REG_DOTALL	-	1	a.b	a\nb
+REG_EXTENDED	-	1	a.b	a\nb
+REG_EXTENDED|REG_NEWLINE	REG_NOTEOL	2	^(x+)$	xx\nab
+REG_EXTENDED	REG_NOTEOL	2	^(x+)$	xx\nab
+REG_EXTENDED|REG_UTF|REG_UCP	-	2	(\w+) (\w+)	Jørgen René
+REG_EXTENDED|REG_UNGREEDY	-	2	a(.+)c	abcbc
+REG_NOSPEC	-	1	a.*(b)	xa.*(b)y
+REG_PEND	-	2	(a)|b	ab
+REG_EXTENDED	REG_STARTEND	3	(b)(c)?	abcabc
+REG_EXTENDED	REG_STARTEND	0	(b)	abcabc
+REG_EXTENDED	REG_NOTEMPTY	1	x*	ax
+REG_EXTENDED	-	1	(	(
+REG_EXTENDED	-	1	a{2,1}	aa
+REG_EXTENDED	-	1	[[:bogus:]]	b
+# tig: tests/consumers/tig/cases.txt, under REG_EXTENDED (and REG_ICASE
+# for the ignore-case cases), on a log line.
+REG_EXTENDED	-	4	Commit 7 C	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit 11 A	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	^René	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	E$	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Thygesen.*Brahe	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Max|Thor	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit [5-7] [AE]	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit [0-9]+ [^A-D]$	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit [0-9]{2}	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	(Commit|commit) (9|10) (B|D)	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	(m)\1	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	v1\.0	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	v1\.1	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	\d+ E	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	\bThor\b	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit (?=10)	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	(?<=U\. )Thor	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	R.+?e	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	(?i)max power	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	作者	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Jørgen	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	L[é]vesque	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	x*	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED|REG_ICASE	-	4	max power	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED|REG_ICASE	-	4	commit [0-9]+ [a-c]	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED|REG_ICASE	-	4	RENÉ	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	thor	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	THOR	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	(Commit	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	[Commit	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	[z-a]	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	a{2,1}	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	*Commit	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit\	Commit 10 E Thor René Max Power v1.0 作者
+REG_EXTENDED	-	4	Commit)	Commit 10 E Thor René Max Power v1.0 作者

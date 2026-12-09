@@ -1,0 +1,991 @@
+pcre2test: use only the public API (cg-pcre2)
+
+Applied by ci/conformance.sh to a copy of tests/upstream/src before building
+pcre2test against cg-pcre2's libpcre2-8.so.0 (architecture.md 4.1). cg-pcre2's
+objects are opaque and laid out differently from libpcre2's, so every read or
+write of pcre2_real_code, pcre2_real_match_data and the context structures is
+replaced (helpers in tests/upstream/cg-pcre2-shim.h):
+
+- compile and match contexts become shadow structures that the modifier table
+  writes; P3_CC()/P3_MC() copy them into library contexts with the
+  pcre2_set_* functions before each call;
+- overall_options, flags and optimization_flags come from
+  pcre2_pattern_info() and the shim's code facts; executable_jit from
+  PCRE2_INFO_JITSIZE; the POSIX magic/top_bracket check from CAPTURECOUNT;
+- match data: pcre2_get_ovector_pointer() and pcre2_get_mark(); a smaller
+  ovector count gets a fresh match data block; the private heap-frame,
+  copied-subject and matched-by checks are dropped; leftchar/rightchar
+  and the FIRSTCASELESS/LASTCASELESS flags come from cg-pcre2's own accessors
+  (cg_pcre2_get_leftchar/rightchar, cg_pcre2_pattern_flags);
+- /B prints a fixed "bytecode not available" line, and pcre2_printint_inc.h is
+  no longer included;
+- -unittest prints SKIP (it pokes libpcre2's serialized layout).
+- pcre2test_inc.h maps the shim's helper names to its width's (_8, _16 or
+  _32, like its own globals), so the same patch serves the 16- and 32-bit
+  builds of the wide conformance runs.
+
+Regenerate with `diff -ruN` from pristine to edited copies of
+tests/upstream/src (README.md).
+
+diff --git a/pcre2test.c b/pcre2test.c
+--- a/pcre2test.c
++++ b/pcre2test.c
+@@ -369,7 +369,7 @@
+ #define  PCRE2_CODE_UNIT_WIDTH 8
+ #define  PCRE2_SUFFIX(a) G(a,8)
+ #include "pcre2_intmodedep.h"
+-#include "pcre2_printint_inc.h"
++/* cg-pcre2: no pcre2_printint_inc.h; /B prints a fixed line. */
+ #undef   PCRE2_CODE_UNIT_WIDTH
+ #undef   PCRE2_SUFFIX
+ #endif   /* SUPPORT_PCRE2_8 */
+@@ -378,7 +378,7 @@
+ #define  PCRE2_CODE_UNIT_WIDTH 16
+ #define  PCRE2_SUFFIX(a) G(a,16)
+ #include "pcre2_intmodedep.h"
+-#include "pcre2_printint_inc.h"
++/* cg-pcre2: no pcre2_printint_inc.h; /B prints a fixed line. */
+ #undef   PCRE2_CODE_UNIT_WIDTH
+ #undef   PCRE2_SUFFIX
+ #endif   /* SUPPORT_PCRE2_16 */
+@@ -387,7 +387,7 @@
+ #define  PCRE2_CODE_UNIT_WIDTH 32
+ #define  PCRE2_SUFFIX(a) G(a,32)
+ #include "pcre2_intmodedep.h"
+-#include "pcre2_printint_inc.h"
++/* cg-pcre2: no pcre2_printint_inc.h; /B prints a fixed line. */
+ #undef   PCRE2_CODE_UNIT_WIDTH
+ #undef   PCRE2_SUFFIX
+ #endif   /* SUPPORT_PCRE2_32 */
+@@ -398,6 +398,11 @@
+ 
+ #define PCRE2_SUFFIX(a) a
+ 
++/* cg-pcre2: public-API replacements for the internal structures (shadow
++contexts, code facts). See tests/upstream/cg-pcre2-shim.h. */
++
++#include "cg-pcre2-shim.h"
++
+ /* We need to be able to check input text for UTF-8 validity, whatever code
+ widths are actually available, because the input to pcre2test is always in
+ 8-bit code units. So we include the UTF validity checking function for 8-bit
+@@ -429,8 +434,8 @@
+ 
+ #if defined SUPPORT_PCRE2_8
+ #define DEFAULT_TEST_MODE PCRE2TEST_MODE_8
+-#define PCRE2_REAL_COMPILE_CONTEXT pcre2_real_compile_context_8
+-#define PCRE2_REAL_MATCH_CONTEXT pcre2_real_match_context_8
++#define PCRE2_REAL_COMPILE_CONTEXT p3_compile_context  /* cg-pcre2: shadow */
++#define PCRE2_REAL_MATCH_CONTEXT p3_match_context_8    /* cg-pcre2: shadow */
+ 
+ #elif defined SUPPORT_PCRE2_16
+ #define DEFAULT_TEST_MODE PCRE2TEST_MODE_16
+@@ -3009,7 +3014,10 @@
+ 
+ static void unittest(void)
+ {
+-DISPATCH(, unittest_, ());
++/* cg-pcre2: the unit tests corrupt serialized data at libpcre2's internal
++offsets, which do not apply to cg-pcre2's format (ABI-002). */
++printf("SKIP unittest: it depends on libpcre2's internal layout\n");
++if (0) DISPATCH(, unittest_, ());
+ }
+ 
+ #undef DISPATCH
+diff --git a/pcre2test_inc.h b/pcre2test_inc.h
+--- a/pcre2test_inc.h
++++ b/pcre2test_inc.h
+@@ -63,6 +63,25 @@
+ #define default_con_context   PCRE2_SUFFIX(default_con_context_)
+ #define dat_context           PCRE2_SUFFIX(dat_context_)
+ #define default_dat_context   PCRE2_SUFFIX(default_dat_context_)
++#define lib_pat_context       PCRE2_SUFFIX(lib_pat_context_)
++#define lib_dat_context       PCRE2_SUFFIX(lib_dat_context_)
++/* cg-pcre2: the shim's helpers for this width (cg-pcre2-shim.h). */
++#define p3_match_context      PCRE2_SUFFIX(p3_match_context_)
++#define p3_mc_new             PCRE2_SUFFIX(p3_mc_new_)
++#define p3_cc_apply           PCRE2_SUFFIX(p3_cc_apply_)
++#define p3_mc_apply           PCRE2_SUFFIX(p3_mc_apply_)
++#define p3_code_options       PCRE2_SUFFIX(p3_code_options_)
++#define p3_code_utf           PCRE2_SUFFIX(p3_code_utf_)
++#define p3_code_capture_count PCRE2_SUFFIX(p3_code_capture_count_)
++#define p3_code_jit_compiled  PCRE2_SUFFIX(p3_code_jit_compiled_)
++#define p3_match_leftchar     PCRE2_SUFFIX(p3_match_leftchar_)
++#define p3_match_rightchar    PCRE2_SUFFIX(p3_match_rightchar_)
++#define p3_facts_set          PCRE2_SUFFIX(p3_facts_set_)
++#define p3_facts_reset        PCRE2_SUFFIX(p3_facts_reset_)
++#define p3_facts_copy         PCRE2_SUFFIX(p3_facts_copy_)
++#define p3_code_flags         PCRE2_SUFFIX(p3_code_flags_)
++#define p3_code_optim         PCRE2_SUFFIX(p3_code_optim_)
++#define p3_pattern_start_flags PCRE2_SUFFIX(p3_pattern_start_flags_)
+ #define match_data            PCRE2_SUFFIX(match_data_)
+ #define jit_stack             PCRE2_SUFFIX(jit_stack_)
+ #define jit_stack_size        PCRE2_SUFFIX(jit_stack_size_)
+@@ -112,9 +131,18 @@
+ 
+ static pcre2_code             *compiled_code = NULL;
+ static pcre2_general_context  *general_context = NULL, *general_context_copy = NULL;
+-static pcre2_compile_context  *pat_context = NULL, *default_pat_context = NULL;
++static p3_compile_context     *pat_context = NULL, *default_pat_context = NULL;
+ static pcre2_convert_context  *con_context = NULL, *default_con_context = NULL;
+-static pcre2_match_context    *dat_context = NULL, *default_dat_context = NULL;
++static p3_match_context       *dat_context = NULL, *default_dat_context = NULL;
++
++/* cg-pcre2: pat_context and dat_context are shadows (cg-pcre2-shim.h). These are the
++library contexts that P3_CC() and P3_MC() fill from a shadow before each call
++that takes a context. A NULL shadow stays NULL (the null_context modifier). */
++
++static pcre2_compile_context  *lib_pat_context = NULL;
++static pcre2_match_context    *lib_dat_context = NULL;
++#define P3_CC(c) (((c) == NULL)? NULL : p3_cc_apply(lib_pat_context, (c)))
++#define P3_MC(c) (((c) == NULL)? NULL : p3_mc_apply(lib_dat_context, (c)))
+ static pcre2_match_data       *match_data = NULL;
+ 
+ static pcre2_jit_stack *jit_stack = NULL;
+@@ -872,7 +900,7 @@
+     break;
+ 
+     case MOD_OPTMZ:
+-    pcre2_set_optimize(field, m->value);
++    p3_cc_set_optimize(field, m->value);
+     break;
+ 
+     case MOD_BSR:
+@@ -986,13 +1014,13 @@
+     if (i >= sizeof(newlines)/sizeof(char *)) goto INVALID_VALUE;
+     if (i == 0)
+       {
+-      pcre2_set_newline(field, NEWLINE_DEFAULT);
++      p3_cc_set_newline(field, NEWLINE_DEFAULT);
+       if (ctx == CTX_PAT || ctx == CTX_DEFPAT) pctl->control2 &= ~CTL2_NL_SET;
+         else dctl->control2 &= ~CTL2_NL_SET;
+       }
+     else
+       {
+-      pcre2_set_newline(field, i);
++      p3_cc_set_newline(field, i);
+       if (ctx == CTX_PAT || ctx == CTX_DEFPAT) pctl->control2 |= CTL2_NL_SET;
+         else dctl->control2 |= CTL2_NL_SET;
+       }
+@@ -1253,7 +1281,7 @@
+ {
+ uint32_t i;
+ PCRE2_SPTR pattern_string = pbuffer;
+-BOOL utf = (compiled_code->overall_options & PCRE2_UTF) != 0;
++BOOL utf = p3_code_utf(compiled_code);
+ PCRE2_SIZE next_item_length = cb->next_item_length;
+ 
+ (void)callout_data;  /* Not currently displayed */
+@@ -1318,7 +1346,7 @@
+ {
+ int rc;
+ uint32_t compile_options, overall_options, extra_options;
+-BOOL utf = (compiled_code->overall_options & PCRE2_UTF) != 0;
++BOOL utf = p3_code_utf(compiled_code);
+ 
+ if ((pat_patctl.control & CTL_MEMORY) != 0)
+   show_memory_info();
+@@ -1328,9 +1356,11 @@
+ 
+ if ((pat_patctl.control & (CTL_BINCODE|CTL_FULLBINCODE)) != 0)
+   {
++  /* cg-pcre2: there is no bytecode to print (design 2); the conformance
++  normalizer turns upstream's listing into the same three lines. */
+   fprintf(outfile, "------------------------------------------------------------------\n");
+-  pcre2_printint(compiled_code, outfile,
+-    (pat_patctl.control & CTL_FULLBINCODE) != 0);
++  fprintf(outfile, "bytecode not available\n");
++  fprintf(outfile, "------------------------------------------------------------------\n");
+   }
+ 
+ if ((pat_patctl.control & CTL_INFO) != 0)
+@@ -1519,17 +1549,17 @@
+   if (extra_options != 0)
+     show_compile_extra_options(clr_none, extra_options, "Extra options:", "\n");
+ 
+-  if (compiled_code->optimization_flags != PCRE2_OPTIMIZATION_ALL)
+-    show_optimize_flags(clr_none, compiled_code->optimization_flags, "Optimizations: ", "\n");
++  if (p3_code_optim(compiled_code) != PCRE2_OPTIMIZATION_ALL)
++    show_optimize_flags(clr_none, p3_code_optim(compiled_code), "Optimizations: ", "\n");
+ 
+   if (jchanged) fprintf(outfile, "Duplicate name status changes\n");
+ 
+   if ((pat_patctl.control2 & CTL2_BSR_SET) != 0 ||
+-      (compiled_code->flags & PCRE2_BSR_SET) != 0)
++      (p3_code_flags(compiled_code) & PCRE2_BSR_SET) != 0)
+     fprintf(outfile, "\\R matches %s\n", (bsr_convention == PCRE2_BSR_UNICODE)?
+       "any Unicode newline" : "CR, LF, or CRLF");
+ 
+-  if ((compiled_code->flags & PCRE2_NL_SET) != 0)
++  if ((p3_code_flags(compiled_code) & PCRE2_NL_SET) != 0)
+     {
+     switch (newline_convention)
+       {
+@@ -1569,7 +1599,7 @@
+   else if (first_ctype == 1)
+     {
+     const char *caseless =
+-      ((compiled_code->flags & PCRE2_FIRSTCASELESS) == 0)?
++      ((p3_code_flags(compiled_code) & PCRE2_FIRSTCASELESS) == 0)?
+       "" : " (caseless)";
+     if (first_cunit != 0xff && PRINTABLE(first_cunit))
+       fprintf(outfile, "First code unit = \'%c\'%s\n", CHAR_OUTPUT(first_cunit),
+@@ -1617,7 +1647,7 @@
+   if (last_ctype != 0)
+     {
+     const char *caseless =
+-      ((compiled_code->flags & PCRE2_LASTCASELESS) == 0)?
++      ((p3_code_flags(compiled_code) & PCRE2_LASTCASELESS) == 0)?
+       "" : " (caseless)";
+     if (PRINTABLE(last_cunit))
+       fprintf(outfile, "Last code unit = \'%c\'%s\n", CHAR_OUTPUT(last_cunit),
+@@ -1630,13 +1660,13 @@
+       }
+     }
+ 
+-  if ((compiled_code->optimization_flags & PCRE2_OPTIM_START_OPTIMIZE) != 0)
++  if ((p3_code_optim(compiled_code) & PCRE2_OPTIM_START_OPTIMIZE) != 0)
+     fprintf(outfile, "Subject length lower bound = %d\n", minlength);
+ 
+   if (pat_patctl.jit != 0 && (pat_patctl.control & CTL_JITVERIFY) != 0)
+     {
+ #ifdef SUPPORT_JIT
+-    if (compiled_code->executable_jit != NULL)
++    if (p3_code_jit_compiled(compiled_code))
+       fprintf(outfile, "JIT compilation was successful\n");
+     else
+       {
+@@ -1822,6 +1852,7 @@
+   else
+     {
+     compiled_code = pcre2_code_copy(patstack[patstacknext - 1]);
++    p3_facts_copy(compiled_code, patstack[patstacknext - 1]);
+     }
+ 
+   if (pat_patctl.jit != 0)
+@@ -1927,7 +1958,12 @@
+         {
+         if (!serial_error(rc, "Deserialization")) yield = PR_ABEND;
+         }
+-      else patstacknext += rc;
++      else
++        {
++        int k;
++        for (k = 0; k < rc; k++) p3_facts_reset(patstack[patstacknext + k]);
++        patstacknext += rc;
++        }
+       }
+     }
+ 
+@@ -2052,7 +2088,7 @@
+ uint8_t *p = buffer;
+ unsigned int delimiter = *p++;
+ int rc, errorcode;
+-pcre2_compile_context *use_pat_context;
++p3_compile_context *use_pat_context;
+ PCRE2_SPTR use_pbuffer;
+ uint32_t use_forbid_utf = forbid_utf;
+ PCRE2_SIZE patlen, full_patlen;
+@@ -2073,7 +2109,7 @@
+ /* Initialize the context and pattern/data controls for this test from the
+ defaults. */
+ 
+-memcpy(pat_context, default_pat_context, sizeof(pcre2_compile_context));
++memcpy(pat_context, default_pat_context, sizeof(*pat_context));
+ memcpy(&pat_patctl, &def_patctl, sizeof(patctl));
+ 
+ /* Find the end of the pattern, reading more lines if necessary. */
+@@ -2369,13 +2405,14 @@
+   return PR_SKIP;
+   }
+ 
+-pcre2_set_character_tables(pat_context, use_tables);
++pat_context->tables = use_tables;
+ 
+ /* Set up for the stackguard test. */
+ 
+ if (pat_patctl.stackguard_test != 0)
+   {
+-  pcre2_set_compile_recursion_guard(pat_context, stack_guard, NULL);
++  pat_context->stack_guard = stack_guard;
++  pat_context->stack_guard_data = NULL;
+   }
+ 
+ /* Handle compiling via the POSIX interface, which doesn't support the
+@@ -2511,8 +2548,7 @@
+   calling of regfree() on exit. */
+ 
+   if (preg.re_pcre2_code == NULL ||
+-      ((pcre2_real_code_8 *)preg.re_pcre2_code)->magic_number != MAGIC_NUMBER ||
+-      ((pcre2_real_code_8 *)preg.re_pcre2_code)->top_bracket != preg.re_nsub ||
++      p3_code_capture_count(preg.re_pcre2_code) != preg.re_nsub ||
+       preg.re_match_data == NULL ||
+       preg.re_cflags != cflags)
+     {
+@@ -2624,7 +2660,8 @@
+   if ((pat_patctl.options & PCRE2_NO_UTF_CHECK) != 0)
+     convert_options |= PCRE2_CONVERT_NO_UTF_CHECK;
+ 
+-  memcpy(con_context, default_con_context, sizeof(pcre2_convert_context));
++  pcre2_convert_context_free(con_context);
++  con_context = pcre2_convert_context_copy(default_con_context);
+ 
+   if (pat_patctl.convert_glob_escape != 0)
+     {
+@@ -2740,7 +2777,7 @@
+ 
+ if ((pat_patctl.control2 & CTL2_NL_SET) == 0 && local_newline_default != 0)
+   {
+-  pcre2_set_newline(pat_context, local_newline_default);
++  p3_cc_set_newline(pat_context, local_newline_default);
+   }
+ 
+ /* The null_context modifier is used to test calling pcre2_compile() with a
+@@ -2769,7 +2806,7 @@
+     clock_t start_time = clock();
+     compiled_code = pcre2_compile(use_pbuffer, patlen,
+       pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset,
+-        use_pat_context);
++        P3_CC(use_pat_context));
+     time_taken += clock() - start_time;
+     if (compiled_code != NULL)
+       pcre2_code_free(compiled_code);
+@@ -2783,7 +2820,7 @@
+ 
+ mallocs_called = 0;
+ compiled_code = pcre2_compile(use_pbuffer, patlen,
+-  pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset, use_pat_context);
++  pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset, P3_CC(use_pat_context));
+ 
+ /* For malloc testing, we repeat the compilation. */
+ 
+@@ -2798,7 +2835,7 @@
+     erroroffset = 0;
+     mallocs_until_failure = i;
+     compiled_code = pcre2_compile(use_pbuffer, patlen,
+-      pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset, use_pat_context);
++      pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset, P3_CC(use_pat_context));
+     mallocs_until_failure = INT_MAX;
+ 
+     if (i < target_mallocs &&
+@@ -2840,7 +2877,7 @@
+       pcre2_code_free(compiled_code);
+       compiled_code = pcre2_compile(use_pbuffer, patlen,
+         pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset,
+-        use_pat_context);
++        P3_CC(use_pat_context));
+       if (compiled_code == NULL)
+         {
+         cfprintf(clr_test_error, outfile, "** Unexpected - pattern compilation not successful\n");
+@@ -2872,7 +2909,7 @@
+       pcre2_code_free(compiled_code);
+       compiled_code = pcre2_compile(use_pbuffer, patlen,
+         pat_patctl.options|use_forbid_utf, &errorcode, &erroroffset,
+-        use_pat_context);
++        P3_CC(use_pat_context));
+       if (compiled_code == NULL)
+         {
+         cfprintf(clr_test_error, outfile, "** Unexpected - pattern compilation not successful\n");
+@@ -2971,19 +3008,17 @@
+   return PR_SKIP;
+   }
+ 
+-/* If forbid_utf is non-zero, we are running a non-UTF test. UTF and UCP are
+-locked out at compile time, but we must also check for occurrences of \P, \p,
+-and \X, which are only supported when Unicode is supported. */
++/* cg-pcre2: record the facts that pcre2_pattern_info() does not report
++(cg-pcre2-shim.h): the newline and \R conventions the pattern or an explicit
++newline modifier forced, and the optimization flags. Upstream's check for \P,
++\p and \X after #forbid_utf reads a private flag and is left out; it only
++guards the test files themselves. */
+ 
+-if (forbid_utf != 0)
+-  {
+-  if ((compiled_code->flags & PCRE2_HASBKPORX) != 0)
+-    {
+-    cfprintf(clr_test_error, outfile, "** \\P, \\p, and \\X are not allowed after the "
+-      "#forbid_utf command\n");
+-    return PR_SKIP;
+-    }
+-  }
++p3_facts_set(compiled_code,
++  p3_pattern_start_flags(use_pbuffer, patlen, pat_patctl.options) |
++    (((pat_patctl.control2 & CTL2_NL_SET) != 0)? PCRE2_NL_SET : 0),
++  p3_optim_from_options((use_pat_context == NULL)? PCRE2_OPTIMIZATION_ALL :
++    use_pat_context->optimization_flags, p3_code_options(compiled_code)));
+ 
+ /* Remember the maximum lookbehind, for partial matching. */
+ 
+@@ -2995,14 +3030,6 @@
+ if (pattern_info(PCRE2_INFO_CAPTURECOUNT, &maxcapcount, FALSE) < 0)
+   return PR_ABEND;
+ 
+-/* If an explicit newline modifier was given, set the information flag in the
+-pattern so that it is preserved over push/pop. */
+-
+-if ((pat_patctl.control2 & CTL2_NL_SET) != 0)
+-  {
+-  compiled_code->flags |= PCRE2_NL_SET;
+-  }
+-
+ /* Output code size and other information if requested. */
+ 
+ rc = show_pattern_info();
+@@ -3058,10 +3085,12 @@
+   if ((pat_patctl.control & CTL_PUSHCOPY) != 0)
+     {
+     patstack[patstacknext++] = pcre2_code_copy(compiled_code);
++    p3_facts_copy(patstack[patstacknext - 1], compiled_code);
+     }
+   else
+     {
+     patstack[patstacknext++] = pcre2_code_copy_with_tables(compiled_code);
++    p3_facts_copy(patstack[patstacknext - 1], compiled_code);
+     }
+   }
+ 
+@@ -3116,36 +3145,32 @@
+ uint32_t max = UINT32_MAX;
+ FILE *saved_outfile = outfile;
+ 
+-pcre2_set_match_limit(dat_context, max);
+-pcre2_set_depth_limit(dat_context, max);
+-pcre2_set_heap_limit(dat_context, max);
++dat_context->match_limit = max;
++dat_context->depth_limit = max;
++dat_context->heap_limit = max;
+ 
+ for (;;)
+   {
+   uint32_t stack_start = 0;
+ 
+-  /* If we are checking the heap limit, free any frames vector that is cached
+-  in the match_data so we always start without one. */
++  /* cg-pcre2: upstream also frees the frames vector cached in the match data
++  here; there is no public call for that, and the minimum limits are not
++  compared (design 2). */
+ 
+   if (errnumber == PCRE2_ERROR_HEAPLIMIT)
+     {
+-    pcre2_set_heap_limit(dat_context, mid);
+-
+-    match_data->memctl.free(match_data->heapframes,
+-      match_data->memctl.memory_data);
+-    match_data->heapframes = NULL;
+-    match_data->heapframes_size = 0;
++    dat_context->heap_limit = mid;
+     }
+ 
+   /* No need to mess with the frames vector for match or depth limits. */
+ 
+   else if (errnumber == PCRE2_ERROR_MATCHLIMIT)
+     {
+-    pcre2_set_match_limit(dat_context, mid);
++    dat_context->match_limit = mid;
+     }
+   else
+     {
+-    pcre2_set_depth_limit(dat_context, mid);
++    dat_context->depth_limit = mid;
+     }
+ 
+   /* Do the appropriate match */
+@@ -3162,18 +3187,18 @@
+       dfa_workspace[0] = -1;  /* To catch bad restart */
+     capcount = pcre2_dfa_match(compiled_code, pp, ulen, dat_datctl.offset,
+       dat_datctl.options, match_data,
+-      dat_context, dfa_workspace, DFA_WS_DIMENSION);
++      P3_MC(dat_context), dfa_workspace, DFA_WS_DIMENSION);
+     }
+ 
+   else if ((pat_patctl.control & CTL_JITFAST) != 0 &&
+            (dat_datctl.options & PCRE2_NO_JIT) == 0)
+     capcount = pcre2_jit_match(compiled_code, pp, ulen, dat_datctl.offset,
+-      dat_datctl.options, match_data, dat_context);
++      dat_datctl.options, match_data, P3_MC(dat_context));
+ 
+   else
+     {
+     capcount = pcre2_match(compiled_code, pp, ulen, dat_datctl.offset,
+-      dat_datctl.options, match_data, dat_context);
++      dat_datctl.options, match_data, P3_MC(dat_context));
+     }
+ 
+   outfile = saved_outfile;
+@@ -3240,7 +3265,7 @@
+   void *data_ptr)
+ {
+ int yield = 0;
+-BOOL utf = (compiled_code->overall_options & PCRE2_UTF) != 0;
++BOOL utf = p3_code_utf(compiled_code);
+ (void)data_ptr;   /* Not used */
+ 
+ if (outfile == NULL) goto YIELD;
+@@ -3388,7 +3413,7 @@
+ FILE *f, *fdefault;
+ uint32_t i, pre_start, post_start, subject_length;
+ PCRE2_SIZE current_position;
+-BOOL utf = (compiled_code->overall_options & PCRE2_UTF) != 0;
++BOOL utf = p3_code_utf(compiled_code);
+ BOOL callout_capture = (dat_datctl.control & CTL_CALLOUT_CAPTURE) != 0;
+ BOOL callout_where = (dat_datctl.control2 & CTL2_CALLOUT_NO_WHERE) == 0;
+ 
+@@ -3905,7 +3930,7 @@
+ uint8_t *p; /* Position within buffer (raw input line) */
+ size_t len;
+ size_t needlen;  /* Bytes, for sizing dbuffer */
+-pcre2_match_context *use_dat_context;
++p3_match_context *use_dat_context;
+ BOOL utf;
+ BOOL subject_literal;
+ 
+@@ -3925,7 +3950,7 @@
+ options because those that are common apply separately to compiling and
+ matching. */
+ 
+-memcpy(dat_context, default_dat_context, sizeof(pcre2_match_context));
++memcpy(dat_context, default_dat_context, sizeof(*dat_context));
+ memcpy(&dat_datctl, &def_datctl, sizeof(datctl));
+ dat_datctl.control |= (pat_patctl.control & CTL_ALLPD);
+ dat_datctl.control2 |= (pat_patctl.control2 & CTL2_ALLPD);
+@@ -3943,11 +3968,10 @@
+ /* Initialize for scanning the data line. */
+ 
+ #if PCRE2_CODE_UNIT_WIDTH == 8
+-utf = ((((pat_patctl.control & CTL_POSIX) != 0)?
+-  ((pcre2_real_code *)preg.re_pcre2_code)->overall_options :
+-  compiled_code->overall_options) & PCRE2_UTF) != 0;
++utf = p3_code_utf(((pat_patctl.control & CTL_POSIX) != 0)?
++  (pcre2_code *)preg.re_pcre2_code : compiled_code);
+ #else
+-utf = (compiled_code->overall_options & PCRE2_UTF) != 0;
++utf = p3_code_utf(compiled_code);
+ #endif
+ 
+ start_rep = NULL;
+@@ -4575,7 +4599,7 @@
+ matching, even if the JIT compiler was used. */
+ 
+ if ((dat_datctl.control & (CTL_ALLUSEDTEXT|CTL_DFA)) == CTL_ALLUSEDTEXT &&
+-    compiled_code->executable_jit != NULL)
++    p3_code_jit_compiled(compiled_code))
+   {
+   cfprintf(clr_test_error, outfile, "** Showing all consulted text is not supported by JIT: ignored\n");
+   dat_datctl.control &= ~CTL_ALLUSEDTEXT;
+@@ -4612,14 +4636,16 @@
+     jit_stack = pcre2_jit_stack_create(1, dat_datctl.jitstack * 1024, NULL);
+     jit_stack_size = dat_datctl.jitstack;
+     }
+-  pcre2_jit_stack_assign(dat_context, jit_callback, jit_stack);
++  dat_context->jit_cb = jit_callback;
++  dat_context->jit_cb_data = jit_stack;
+   }
+ 
+ /* Or de-assign */
+ 
+ else if (jit_stack != NULL)
+   {
+-  pcre2_jit_stack_assign(dat_context, NULL, NULL);
++  dat_context->jit_cb = NULL;
++  dat_context->jit_cb_data = NULL;
+   pcre2_jit_stack_free(jit_stack);
+   jit_stack = NULL;
+   jit_stack_size = 0;
+@@ -4630,7 +4656,8 @@
+ 
+ if ((pat_patctl.control & CTL_JITVERIFY) != 0 && jit_stack == NULL)
+    {
+-   pcre2_jit_stack_assign(dat_context, jit_callback, NULL);
++   dat_context->jit_cb = jit_callback;
++   dat_context->jit_cb_data = NULL;
+    }
+ 
+ /* Set up the match callout. The pattern remains in pbuffer8/16/32 after
+@@ -4638,12 +4665,13 @@
+ 
+ if ((dat_datctl.control & CTL_CALLOUT_NONE) == 0)
+   {
+-  pcre2_set_callout(dat_context, callout_function,
+-    (void *)(&dat_datctl.callout_data));
++  dat_context->callout = callout_function;
++  dat_context->callout_data = (void *)(&dat_datctl.callout_data);
+   }
+ else
+   {
+-  pcre2_set_callout(dat_context, NULL, NULL);  /* No callout */
++  dat_context->callout = NULL;  /* No callout */
++  dat_context->callout_data = NULL;
+   }
+ 
+ /* Adjust match_data according to size of offsets required. A size of zero
+@@ -4658,7 +4686,11 @@
+   }
+ else if (dat_datctl.oveccount <= max_oveccount)
+   {
+-  match_data->oveccount = dat_datctl.oveccount;
++  /* cg-pcre2: upstream shrinks the ovector count in place; a fresh match data
++  block of the requested size is the public equivalent. */
++  max_oveccount = dat_datctl.oveccount;
++  pcre2_match_data_free(match_data);
++  match_data = pcre2_match_data_create(max_oveccount, general_context);
+   }
+ else
+   {
+@@ -4675,21 +4707,16 @@
+   return PR_ABEND;
+   }
+ 
+-ovector = match_data->ovector;
++ovector = pcre2_get_ovector_pointer(match_data);
+ oveccount = pcre2_get_ovector_count(match_data);
+ 
+ /* Helper to clear any cached heap frames from the match_data. */
+ 
+-#define CLEAR_HEAP_FRAMES() \
+-  do { \
+-     void *heapframes = (void *)(match_data->heapframes); \
+-     void *memory_data = match_data->memctl.memory_data; \
+-     match_data->memctl.free(heapframes, memory_data); \
+-     match_data->heapframes = NULL; \
+-     match_data->heapframes_size = 0; \
+-     } \
+-  while (0)
++/* cg-pcre2: there is no public call to drop the cached frames; this only
++matters for -malloc testing, which the conformance run does not use. */
+ 
++#define CLEAR_HEAP_FRAMES() do { } while (0)
++
+ /* Replacement processing is ignored for DFA matching. Allow this for
+ replacements with PCRE2_SUBSTITUTE_MATCHED, even though it won't work, in order
+ to exercise the error condition. */
+@@ -4746,18 +4773,18 @@
+       dfa_workspace[0] = -1;
+       (void)pcre2_dfa_match(compiled_code, pp, arg_ulen,
+         dat_datctl.offset, dat_datctl.options, match_data,
+-        use_dat_context, dfa_workspace, DFA_WS_DIMENSION);
++        P3_MC(use_dat_context), dfa_workspace, DFA_WS_DIMENSION);
+       }
+     else if ((pat_patctl.control & CTL_JITFAST) != 0 &&
+              (dat_datctl.options & PCRE2_NO_JIT) == 0)
+       {
+       (void)pcre2_jit_match(compiled_code, pp, arg_ulen, dat_datctl.offset,
+-        dat_datctl.options, match_data, use_dat_context);
++        dat_datctl.options, match_data, P3_MC(use_dat_context));
+       }
+     else
+       {
+       (void)pcre2_match(compiled_code, pp, arg_ulen, dat_datctl.offset,
+-        dat_datctl.options, match_data, use_dat_context);
++        dat_datctl.options, match_data, P3_MC(use_dat_context));
+       }
+     }
+ 
+@@ -4878,27 +4905,31 @@
+ 
+   if ((dat_datctl.control2 & CTL2_SUBSTITUTE_CALLOUT) != 0)
+     {
+-    pcre2_set_substitute_callout(dat_context, substitute_callout_function, NULL);
++    dat_context->substitute_callout = substitute_callout_function;
++    dat_context->substitute_callout_data = NULL;
+     }
+   else
+     {
+-    pcre2_set_substitute_callout(dat_context, NULL, NULL);  /* No callout */
++    dat_context->substitute_callout = NULL;  /* No callout */
++    dat_context->substitute_callout_data = NULL;
+     }
+ 
+   if ((dat_datctl.control2 & CTL2_SUBSTITUTE_CASE_CALLOUT) != 0)
+     {
+-    pcre2_set_substitute_case_callout(dat_context, substitute_case_callout_function, NULL);
++    dat_context->substitute_case_callout = substitute_case_callout_function;
++    dat_context->substitute_case_callout_data = NULL;
+     }
+   else
+     {
+-    pcre2_set_substitute_case_callout(dat_context, NULL, NULL);  /* No callout */
++    dat_context->substitute_case_callout = NULL;  /* No callout */
++    dat_context->substitute_case_callout_data = NULL;
+     }
+ 
+   if (malloc_testing) CLEAR_HEAP_FRAMES();
+   reset_callout_state();
+   nsize_input = nsize;
+   rc = pcre2_substitute(compiled_code, sbptr, slen, dat_datctl.offset,
+-    dat_datctl.options|xoptions, smatch_data, use_dat_context,
++    dat_datctl.options|xoptions, smatch_data, P3_MC(use_dat_context),
+     rbptr, rlen, rep_out_buffer, &nsize);
+ 
+   /* For malloc testing, we repeat the substitution. */
+@@ -4914,7 +4945,7 @@
+       outfile = NULL;  /* Suppress callout output during the malloc repetitions */
+       nsize = nsize_input;
+       rc = pcre2_substitute(compiled_code, sbptr, slen, dat_datctl.offset,
+-        dat_datctl.options|xoptions, smatch_data, use_dat_context,
++        dat_datctl.options|xoptions, smatch_data, P3_MC(use_dat_context),
+         rbptr, rlen, rep_out_buffer, &nsize);
+       mallocs_until_failure = INT_MAX;
+       outfile = saved_outfile;
+@@ -5019,7 +5050,7 @@
+         {
+         (void)pcre2_dfa_match(compiled_code, pp, arg_ulen,
+           dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-          use_dat_context, dfa_workspace, DFA_WS_DIMENSION);
++          P3_MC(use_dat_context), dfa_workspace, DFA_WS_DIMENSION);
+         }
+       }
+ 
+@@ -5031,7 +5062,7 @@
+         {
+         (void)pcre2_jit_match(compiled_code, pp, arg_ulen,
+           dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-          use_dat_context);
++          P3_MC(use_dat_context));
+         }
+       }
+ 
+@@ -5042,7 +5073,7 @@
+         {
+         (void)pcre2_match(compiled_code, pp, arg_ulen,
+           dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-          use_dat_context);
++          P3_MC(use_dat_context));
+         }
+       }
+     total_match_time += (time_taken = clock() - start_time);
+@@ -5059,7 +5090,7 @@
+   if ((dat_datctl.control & (CTL_FINDLIMITS|CTL_FINDLIMITS_NOHEAP)) != 0)
+     {
+     if ((dat_datctl.control & CTL_FINDLIMITS_NOHEAP) == 0 &&
+-        (compiled_code->executable_jit == NULL ||
++        (!p3_code_jit_compiled(compiled_code) ||
+           (dat_datctl.options & PCRE2_NO_JIT) != 0))
+       {
+       (void)check_match_limit(pp, arg_ulen, PCRE2_ERROR_HEAPLIMIT, "heap");
+@@ -5068,7 +5099,7 @@
+     capcount = check_match_limit(pp, arg_ulen, PCRE2_ERROR_MATCHLIMIT,
+       "match");
+ 
+-    if (compiled_code->executable_jit == NULL ||
++    if (!p3_code_jit_compiled(compiled_code) ||
+         (dat_datctl.options & PCRE2_NO_JIT) != 0 ||
+         (dat_datctl.control & CTL_DFA) != 0)
+       {
+@@ -5099,7 +5130,7 @@
+         dfa_workspace[0] = -1;  /* To catch bad restart */
+       capcount = pcre2_dfa_match(compiled_code, pp, arg_ulen,
+         dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-        use_dat_context, dfa_workspace, DFA_WS_DIMENSION);
++        P3_MC(use_dat_context), dfa_workspace, DFA_WS_DIMENSION);
+       if (capcount == 0)
+         {
+         cfprintf(clr_api_error, outfile, "Matched, but offsets vector is too small to show all matches\n");
+@@ -5112,10 +5143,10 @@
+           (dat_datctl.options & PCRE2_NO_JIT) == 0)
+         capcount = pcre2_jit_match(compiled_code, pp, arg_ulen,
+           dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-          use_dat_context);
++          P3_MC(use_dat_context));
+       else
+         capcount = pcre2_match(compiled_code, pp, arg_ulen, dat_datctl.offset,
+-          dat_datctl.options | g_notempty, match_data, use_dat_context);
++          dat_datctl.options | g_notempty, match_data, P3_MC(use_dat_context));
+       if (capcount == 0)
+         {
+         cfprintf(clr_api_error, outfile, "Matched, but too many substrings\n");
+@@ -5143,7 +5174,7 @@
+             dfa_workspace[0] = -1;  /* To catch bad restart */
+           capcount = pcre2_dfa_match(compiled_code, pp, arg_ulen,
+             dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-            use_dat_context, dfa_workspace, DFA_WS_DIMENSION);
++            P3_MC(use_dat_context), dfa_workspace, DFA_WS_DIMENSION);
+           }
+         else
+           {
+@@ -5151,11 +5182,11 @@
+               (dat_datctl.options & PCRE2_NO_JIT) == 0)
+             capcount = pcre2_jit_match(compiled_code, pp, arg_ulen,
+               dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-              use_dat_context);
++              P3_MC(use_dat_context));
+           else
+             capcount = pcre2_match(compiled_code, pp, arg_ulen,
+               dat_datctl.offset, dat_datctl.options | g_notempty, match_data,
+-              use_dat_context);
++              P3_MC(use_dat_context));
+           }
+ 
+         mallocs_until_failure = INT_MAX;
+@@ -5220,36 +5251,14 @@
+ 
+     if ((dat_datctl.control & CTL_NULLCONTEXT) != 0 &&
+         (pat_patctl.control & CTL_JITVERIFY) != 0)
+-      jit_was_used = match_data->matchedby == PCRE2_MATCHEDBY_JIT;
++      jit_was_used = FALSE;  /* cg-pcre2: no public "matched by" field */
+ 
+     /* If PCRE2_COPY_MATCHED_SUBJECT was set, check that things are as they
+     should be, but not for fast JIT, where it isn't supported. */
+ 
+-    if ((dat_datctl.options & PCRE2_COPY_MATCHED_SUBJECT) != 0)
+-      {
+-      if ((pat_patctl.control & CTL_JITFAST) != 0 &&
+-          (dat_datctl.options & PCRE2_NO_JIT) == 0)
+-        {
+-        if ((match_data->flags & PCRE2_MD_COPIED_SUBJECT) != 0)
+-          cfprintf(clr_test_error, outfile,
+-            "** PCRE2 error: flag set after unsupported copy_matched_subject\n");
+-        }
+-      else
+-        {
+-        if ((match_data->flags & PCRE2_MD_COPIED_SUBJECT) == 0)
+-          cfprintf(clr_test_error, outfile,
+-            "** PCRE2 error: flag not set after copy_matched_subject\n");
++    /* cg-pcre2: upstream checks the match data's private copied-subject flag
++    and subject pointer here; the public API exposes neither. */
+ 
+-        if (match_data->subject == pp)
+-          cfprintf(clr_test_error, outfile,
+-            "** PCRE2 error: copy_matched_subject has not copied\n");
+-
+-        if (memcmp(match_data->subject, pp, ulen) != 0)
+-          cfprintf(clr_test_error, outfile,
+-            "** PCRE2 error: copy_matched_subject mismatch\n");
+-        }
+-      }
+-
+     /* If this is not the first time round a global loop, check that the
+     returned string has advanced.
+ 
+@@ -5370,8 +5379,9 @@
+ 
+         if ((dat_datctl.control & CTL_ALLUSEDTEXT) != 0)
+           {
+-          leftchar = match_data->leftchar;
+-          rightchar = match_data->rightchar;
++          /* cg-pcre2: the consulted-text bounds are private (cg-pcre2-shim.h). */
++          leftchar = p3_match_leftchar(match_data, start);
++          rightchar = p3_match_rightchar(match_data, end);
+           showallused = i == 0 && (leftchar < start || rightchar > end);
+           }
+         else showallused = FALSE;
+@@ -5442,10 +5452,10 @@
+     /* Output (*MARK) data if requested */
+ 
+     if ((dat_datctl.control & CTL_MARK) != 0 &&
+-         match_data->mark != NULL)
++         pcre2_get_mark(match_data) != NULL)
+       {
+       fprintf(outfile, "MK: ");
+-      pchars(clr_none, match_data->mark - 1, -1, utf, outfile);
++      pchars(clr_none, pcre2_get_mark(match_data) - 1, -1, utf, outfile);
+       fprintf(outfile, "\n");
+       }
+ 
+@@ -5468,16 +5478,16 @@
+ 
+     if ((dat_datctl.control & CTL_ALLUSEDTEXT) != 0)
+       {
+-      leftchar = match_data->leftchar;
++      leftchar = p3_match_leftchar(match_data, ovector[0]);
+       }
+     else leftchar = ovector[0];
+ 
+     cfprintf(clr_api_error, outfile, "Partial match");
+     if ((dat_datctl.control & CTL_MARK) != 0 &&
+-         match_data->mark != NULL)
++         pcre2_get_mark(match_data) != NULL)
+       {
+       fprintf(outfile, ", mark=");
+-      rubriclength = pchars(clr_none, match_data->mark - 1, -1, utf, outfile);
++      rubriclength = pchars(clr_none, pcre2_get_mark(match_data) - 1, -1, utf, outfile);
+       rubriclength += 7;
+       }
+     fprintf(outfile, ": ");
+@@ -5525,10 +5535,10 @@
+         {
+         cfprintf(clr_api_error, outfile, "No match");
+         if ((dat_datctl.control & CTL_MARK) != 0 &&
+-             match_data->mark != NULL)
++             pcre2_get_mark(match_data) != NULL)
+           {
+           fprintf(outfile, ", mark = ");
+-          pchars(clr_none, match_data->mark - 1, -1, utf, outfile);
++          pchars(clr_none, pcre2_get_mark(match_data) - 1, -1, utf, outfile);
+           }
+         if ((pat_patctl.control & CTL_JITVERIFY) != 0 && jit_was_used)
+           fprintf(outfile, " (JIT)");
+@@ -5627,10 +5637,18 @@
+ {
+ general_context = pcre2_general_context_create(&my_malloc, &my_free, NULL);
+ general_context_copy = pcre2_general_context_copy(general_context);
+-default_pat_context = pcre2_compile_context_create(general_context);
+-pat_context = pcre2_compile_context_copy(default_pat_context);
+-default_dat_context = pcre2_match_context_create(general_context);
+-dat_context = pcre2_match_context_copy(default_dat_context);
++default_pat_context = p3_cc_new();
++pat_context = p3_cc_new();
++default_dat_context = p3_mc_new();
++dat_context = p3_mc_new();
++if (default_pat_context == NULL || pat_context == NULL ||
++    default_dat_context == NULL || dat_context == NULL)
++  {
++  fprintf(stderr, "pcre2test: failed to allocate the shadow contexts\n");
++  exit(1);
++  }
++lib_pat_context = pcre2_compile_context_create(general_context);
++lib_dat_context = pcre2_match_context_create(general_context);
+ default_con_context = pcre2_convert_context_create(general_context);
+ con_context = pcre2_convert_context_copy(default_con_context);
+ match_data = pcre2_match_data_create(max_oveccount, general_context);
+@@ -5640,7 +5658,7 @@
+ /* Set a default parentheses nest limit that is large enough to run the
+ standard tests (this also exercises the function). */
+ 
+-pcre2_set_parens_nest_limit(default_pat_context, PARENS_NEST_DEFAULT);
++default_pat_context->parens_nest_limit = PARENS_NEST_DEFAULT;
+ }
+ 
+ /* Frees the global variables used for the current test mode. */
+@@ -5666,10 +5684,13 @@
+ 
+ pcre2_general_context_free(general_context);
+ pcre2_general_context_free(general_context_copy);
+-pcre2_compile_context_free(pat_context);
+-pcre2_compile_context_free(default_pat_context);
+-pcre2_match_context_free(dat_context);
+-pcre2_match_context_free(default_dat_context);
++free(pat_context);
++free(default_pat_context);
++free(dat_context);
++free(default_dat_context);
++pcre2_compile_context_free(lib_pat_context);
++pcre2_match_context_free(lib_dat_context);
++p3_facts_free();
+ pcre2_convert_context_free(default_con_context);
+ pcre2_convert_context_free(con_context);
+ free(rep_in_buffer);
+@@ -6548,6 +6569,24 @@
+ #undef default_con_context
+ #undef dat_context
+ #undef default_dat_context
++#undef lib_pat_context
++#undef lib_dat_context
++#undef p3_match_context
++#undef p3_mc_new
++#undef p3_cc_apply
++#undef p3_mc_apply
++#undef p3_code_options
++#undef p3_code_utf
++#undef p3_code_capture_count
++#undef p3_code_jit_compiled
++#undef p3_match_leftchar
++#undef p3_match_rightchar
++#undef p3_facts_set
++#undef p3_facts_reset
++#undef p3_facts_copy
++#undef p3_code_flags
++#undef p3_code_optim
++#undef p3_pattern_start_flags
+ #undef match_data
+ #undef jit_stack
+ #undef jit_stack_size

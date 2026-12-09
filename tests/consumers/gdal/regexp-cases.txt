@@ -1,0 +1,133 @@
+# tests/consumers/gdal/regexp-cases.txt: the fixed script of the
+# differential (regexp-diff.py, README.md). One case per line:
+# SUBJECT<TAB>PATTERN, run as `SELECT 'SUBJECT' REGEXP 'PATTERN'` (SQLite
+# passes the pattern first, then the subject, to GDAL's regexp()). Lines
+# starting with # and blank lines are skipped. A case's id is its line
+# number, so add new cases at the end.
+# literals, anchors, classes
+abc	abc
+abc	^abc$
+xabcx	^abc
+abc	b
+abc	B
+ABC	(?i)abc
+abc	[a-c]+
+abc	^[^a-c]
+a.c	a\.c
+abc	a\.c
+a1b2c3	\d\w\d
+a b	a\sb
+a_b	\W
+	^$
+	a?
+hello world	\bworld\b
+helloworld	\bworld\b
+# quantifiers
+aaa	^a{3}$
+aaaa	^a{3}$
+aaa	^a{2,}$
+a	^a{2,}$
+aaa	^a{1,2}$
+aaa	^a{1,2}?a$
+aaab	a++b
+aaa	a++a
+abab	^(ab)+$
+abcabc	^(abc){2}$
+xy	x*y*z*
+# alternation and groups
+cat	^(cat|dog)$
+bird	^(cat|dog)$
+abc	(?:a|ab)c
+abcd	^(?<first>a)(?<rest>.*)$
+abab	^(ab)\1$
+abac	^(ab)\1$
+aBAb	(?i)^(ab)\1$
+abba	^(a)(b)\2\1$
+abc	(?<n>b)\k<n>
+abbc	(?<n>b)\k<n>
+# lookaround
+foobar	foo(?=bar)
+foobaz	foo(?=bar)
+foobaz	foo(?!bar)
+barfoo	(?<=bar)foo
+bazfoo	(?<=bar)foo
+bazfoo	(?<!bar)foo
+price: 100	(?<=: )\d+
+# inline options
+b	^b
+AB	(?i:a)B
+Ab	(?i:a)B
+a b	(?x) a \  b
+a.b	(?s)a.b
+abc	(?m)^b
+# atomic, recursion, conditionals, verbs
+aaab	(?>a+)b
+aaa	(?>a+)a
+(a(b)c)	^(\((?:[^()]|(?1))*\))$
+(a(b c)	^(\((?:[^()]|(?1))*\))$
+racecar	^((.)(?1)\2|.?)$
+abcde	^((.)(?1)\2|.?)$
+ab	^(a)?(?(1)b|c)$
+c	^(a)?(?(1)b|c)$
+ac	^(a)?(?(1)b|c)$
+foobar	foo\Kbar
+aaab	a+(*COMMIT)b
+aaac	a+(*COMMIT)b
+abc	a(*SKIP)(*FAIL)|b
+abc	(*MARK:x)abc
+xyz	a(*PRUNE)b|x
+# escapes and properties (no PCRE2_UTF: bytes)
+A	\x41
+A	\101
+A	\N{U+41}
+a1	\p{L}\p{N}
+a1	\p{Lu}
+tab	\t
+x	[[:alpha:]]
+1	[[:alpha:]]
+-	[\w-]
+]	[]]
+a^	[a^]+$
+é	^..$
+é	^.$
+é	\xc3
+# unicode under (*UTF), (*UCP)
+é	(*UTF)^.$
+é	(*UTF)\x{e9}
+É	(*UTF)(?i)é
+é	(*UTF)(*UCP)^\w$
+é	^\w$
+# errors: GDAL reports pcre2_compile's message
+a	[
+a	(
+a	)
+a	a{2,1}
+a	*a
+a	a**
+a	\
+a	(?<=a+)b
+a	(?<n>a)(?<n>b)
+a	\k<nope>
+a	(?P<1>a)
+a	[z-a]
+a	[[:foo:]]
+a	\p{Nope}
+a	(?z)
+a	(*FOO)
+a	\c
+a	(?(2)a|b)
+a	a(?#comment
+a	(*UTF)\xff
+a	\x{110000}
+a	(?1)
+a	(?<=a|bc)x
+# long subjects and patterns
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz	^a*z$
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz	(a|aa)*y
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	(x+x+)+y
+2024-10-23	^\d{4}-\d{2}-\d{2}$
+user@example.com	^[\w.+-]+@[\w-]+(\.[\w-]+)+$
+user@example	^[\w.+-]+@[\w-]+(\.[\w-]+)+$
+192.168.0.1	^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$
+256.1.1.1	^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$
+it's	it's

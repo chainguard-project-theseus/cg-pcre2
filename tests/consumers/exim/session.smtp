@@ -1,0 +1,14 @@
+HELO client.example
+MAIL FROM:<alice@example.org>
+RCPT TO:<a|b@test.example>
+RCPT TO:<.dot@test.example>
+RCPT TO:<x@192.0.2.1>
+RCPT TO:<postmaster@test.example>
+RCPT TO:<ADMIN-7@test.example>
+RCPT TO:<john.doe@test.example>
+RCPT TO:<bob+mail2@test.example>
+RCPT TO:<bob@test.example>
+DATA
+@MESSAGE@
+.
+QUIT

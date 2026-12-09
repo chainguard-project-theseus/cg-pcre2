@@ -1,0 +1,2 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+ingress-nginx-controller-1.15  # its prebuilt /usr/bin/nginx, linked against libpcre2-8.so.0

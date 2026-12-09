@@ -1,0 +1,17 @@
+# cg-pcre2-capi tests that hit an open, Miri-confirmed bug (ci/miri.sh).
+# Each row: the test's full name as `cargo test -- --list` prints it, the
+# issue, and what Miri flags. ci/miri.sh leaves these out of the runs,
+# then requires each to fail still under Stacked Borrows, with undefined
+# behaviour; the fix that makes one pass deletes its row, and a test that
+# fails another way fails the check until its row is updated. A test that
+# fails under Miri for any other reason (an operation Miri does not
+# support, a C call) is not a row: it says so with cfg(miri), or its file
+# goes in ci/miri.sh's `nomiri`.
+#
+# A report only Tree Borrows makes (the test passes under Stacked
+# Borrows) has `tree-borrows` as its row's third word, before what Miri
+# flags: `TEST #ISSUE tree-borrows REASON`. ci/miri.sh runs that test
+# under Stacked Borrows, leaves it out of the Tree Borrows pass, and
+# requires it to fail still there.
+#
+# No test of cg-pcre2-capi hits an open Miri bug, so there are no rows.

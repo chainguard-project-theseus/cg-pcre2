@@ -1,0 +1,3 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+tdb-dev   # exim's hints databases (USE_TDB, as Wolfi builds it)
+perl      # the build checks its Perl utilities (exigrep, eximstats, exipick)

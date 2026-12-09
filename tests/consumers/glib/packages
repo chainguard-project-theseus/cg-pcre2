@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+meson        # glib's build system
+python3-as-3.13  # `python3` for glib's build scripts (Wolfi's glib builds with 3.13)
+ninja-build  # meson's backend
+pkgconf      # meson finds Wolfi's libpcre2-8 (pcre2-dev) through pkg-config
+libffi-dev   # gobject's hard build dependency, checked at setup
+zlib-dev     # gio's hard build dependency, checked at setup
+xz           # unpacks the glib-*.tar.xz release
+binutils     # readelf

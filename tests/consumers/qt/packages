@@ -1,0 +1,4 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+cmake            # qtbase's build system
+samurai          # `ninja` for CMake's Ninja generator (as Wolfi's qt6-qtbase build)
+libpcre2-16-0    # the system libpcre2-16 of the baseline and the negative check

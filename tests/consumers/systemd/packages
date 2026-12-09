@@ -1,0 +1,5 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+systemd                 # journalctl and libsystemd-shared, which dlopens libpcre2-8
+systemd-journal-remote  # builds the journal file from export format
+libpcre2-8-0            # the system libpcre2-8 the differential compares with
+binutils                # readelf

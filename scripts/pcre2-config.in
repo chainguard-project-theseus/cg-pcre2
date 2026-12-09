@@ -1,0 +1,93 @@
+#!/bin/sh
+# pcre2-config for cg-pcre2: the script PCRE2 10.49 installs (pcre2-config.in),
+# as configured with all three widths and the POSIX wrapper, as Wolfi's
+# pcre2-dev is: --libs8, --libs16, --libs32 and --libs-posix.
+# scripts/install.sh fills in the prefix, libdir and version (design 5.4).
+
+prefix=@prefix@
+exec_prefix=${prefix}
+libdir=@libdir@
+exec_prefix_set=no
+
+cflags="[--cflags] [--cflags-posix]"
+# Upstream builds this list width by width: 16, then 32, then 8 in front.
+libs="[--libs8] [--libs-posix] [--libs32] [--libs16] "
+
+usage="Usage: pcre2-config [--prefix] [--exec-prefix] [--version] $libs $cflags"
+
+if test $# -eq 0; then
+  echo "${usage}" 1>&2
+  exit 1
+fi
+
+libS=
+case $libdir in
+  # system locations on Linux, no -L needed
+  /usr/lib|/usr/lib32|/usr/lib64|/usr/lib/*-gnu*)
+  ;;
+  /lib|/lib32|/lib64|/lib/*-gnu*)
+  ;;
+  *)
+  libS="-L$libdir "
+  ;;
+esac
+
+while test $# -gt 0; do
+  case "$1" in
+  -*=*) optarg=$(echo "$1" | sed 's/[-_a-zA-Z0-9]*=//') ;;
+  *) optarg= ;;
+  esac
+
+  case $1 in
+    --prefix=*)
+      prefix=$optarg
+      if test $exec_prefix_set = no ; then
+        exec_prefix=$optarg
+      fi
+      ;;
+    --prefix)
+      echo "$prefix"
+      ;;
+    --exec-prefix=*)
+      exec_prefix=$optarg
+      exec_prefix_set=yes
+      ;;
+    --exec-prefix)
+      echo "$exec_prefix"
+      ;;
+    --version)
+      echo @version@
+      ;;
+    --cflags)
+      includes=
+      if test "${prefix}/include" != /usr/include ; then
+        includes=-I${prefix}/include
+      fi
+      echo "$includes"
+      ;;
+    --cflags-posix)
+      includes=
+      if test "${prefix}/include" != /usr/include ; then
+        includes="-I${prefix}/include "
+      fi
+      echo "${includes}-DPCRE2POSIX_SHARED"
+      ;;
+    --libs-posix)
+      echo "${libS}-lpcre2-posix -lpcre2-8"
+      ;;
+    --libs8)
+      echo "${libS}-lpcre2-8"
+      ;;
+    --libs16)
+      echo "${libS}-lpcre2-16"
+      ;;
+    --libs32)
+      echo "${libS}-lpcre2-32"
+      ;;
+    *)
+      echo "${usage}" 1>&2
+      exit 1
+      ;;
+  esac
+  shift
+done

@@ -1,0 +1,63 @@
+# tests/consumers/lighttpd/differential.txt: the requests of the
+# differential (README.md), one per line: ID HOST TARGET [X-AGENT]. HOST
+# "-" is localhost. run.sh sends each to lighttpd with differential.conf,
+# once on the system libpcre2-8 and once on cg-pcre2, and reports ID when the
+# two answers differ. Targets go out as written (curl --path-as-is).
+redirect-num          -  /r/42/abc
+redirect-num-no       -  /r/42/a-c
+redirect-case         -  /r/case/mixed
+redirect-case-exact   -  /r/case/MiXeD
+redirect-alt          -  /r/alt/foobarfoo
+redirect-alt-no       -  /r/alt/foobaz
+redirect-look         -  /r/look/hello
+redirect-look-z       -  /r/look/helloz
+redirect-look-n       -  /r/look/nope
+redirect-lazy         -  /r/lazy/a/b/c
+redirect-back         -  /r/back/abc-abc
+redirect-back-no      -  /r/back/abc-abd
+redirect-named        -  /r/named/2026-10
+redirect-pct          -  /r/pct/%C3%A9%C3%A9
+redirect-pct-no       -  /r/pct/%C3%A9t
+redirect-opt          -  /r/opt/y
+redirect-opt-both     -  /r/opt/xy
+redirect-atomic       -  /r/atomic/aaab
+redirect-atomic-no    -  /r/atomic/aaa
+redirect-posix        -  /r/posix/abc123
+redirect-rep          -  /r/rep/abababcc
+redirect-rep-few      -  /r/rep/abc
+redirect-query        -  /r/q?a=1&id=77&b=2
+redirect-query-first  -  /r/q?id=5
+redirect-query-no     -  /r/q?xid=5
+redirect-image        -  /r/anchor/pic.jpeg
+redirect-quoted       -  /r/esc/.*+?
+redirect-quoted-no    -  /r/esc/abcd
+redirect-fallback     -  /r/zz/top
+rewrite-file          -  /w/a.txt
+rewrite-file-missing  -  /w/zzz.txt
+rewrite-num           -  /w/n/123
+rewrite-num-no        -  /w/n/12
+rewrite-query         -  /w/q/b?x=1
+rewrite-if-not-file   -  /f/whatever
+rewrite-if-file       -  /f.txt
+rewrite-repeat        -  /rr/xxx
+cond-redirect         -  /c/abc/123
+cond-header-only      -  /c/abc/x
+cond-nested           -  /c/abc/deep/leaf
+cond-else             -  /c/123
+cond-none             -  /c/
+cond-many             -  /many/abcdefghi
+cond-many-no          -  /many/abcdefgh
+cond-not              -  /a.txt
+cond-upper            -  /u/Hello
+cond-upper-utf8       -  /u/%C3%89t%C3%A9
+cond-upper-no         -  /u/hello
+cond-bad-utf8         -  /u/%FF%FE
+cond-deny             -  /deny/x.BAK
+cond-deny-no          -  /deny/x.txt
+host-www-org          www.example.org  /h/p/q
+host-www-com-port     www.example.com:8080  /h/z
+host-other            ftp.example.org  /h/p
+query-debug           -  /a.txt?x=1&debug=on
+query-debug-no        -  /a.txt?debugx=on
+agent-curl            -  /a.txt  curl/8.0
+agent-other           -  /a.txt  Mozilla/5.0

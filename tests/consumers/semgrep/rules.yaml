@@ -1,0 +1,135 @@
+# The differential's fixed rule set (README.md): pattern-regex and
+# metavariable-regex rules, each run over fixtures/ on the system
+# libpcre2-8 and on cg-pcre2. Each rule id is a test id.
+rules:
+  # ---- pattern-regex (languages: regex scans any file as text)
+  - id: pr-literal
+    pattern-regex: 'TODO'
+    message: literal
+    languages: [regex]
+    severity: INFO
+  - id: pr-hardcoded-secret
+    pattern-regex: '(?i)(pass(word|wd)?|secret|api_?key)\s*[:=]\s*["''][^"'']{4,}["'']'
+    message: caseless alternation, classes, bounded repeat
+    languages: [regex]
+    severity: WARNING
+  - id: pr-anchored-multiline
+    pattern-regex: '(?m)^\s*#\s*(FIXME|XXX)\b.*$'
+    message: multiline anchors and word boundary
+    languages: [regex]
+    severity: INFO
+  - id: pr-ipv4
+    pattern-regex: '\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b'
+    message: nested groups and alternation
+    languages: [regex]
+    severity: INFO
+  - id: pr-named-groups
+    pattern-regex: '(?P<KEY>[A-Z_]{3,})=(?P<VALUE>\d+)'
+    message: $KEY is $VALUE
+    languages: [regex]
+    severity: INFO
+  - id: pr-backref
+    pattern-regex: '\b(\w+)\s+\1\b'
+    message: repeated word
+    languages: [regex]
+    severity: INFO
+  - id: pr-lookaround
+    pattern-regex: '(?<=http://)[\w.-]+(?!\.example\.com)\b'
+    message: lookbehind and negative lookahead
+    languages: [regex]
+    severity: INFO
+  - id: pr-dotall-lazy
+    pattern-regex: '(?s)/\*.*?\*/'
+    message: dotall and a lazy quantifier across lines
+    languages: [regex]
+    severity: INFO
+  - id: pr-unicode
+    pattern-regex: '\p{Greek}+|\p{Han}+'
+    message: Unicode properties
+    languages: [regex]
+    severity: INFO
+  - id: pr-unicode-caseless
+    pattern-regex: '(?i)straße|ΣΟΦΊΑ'
+    message: Unicode caseless matching
+    languages: [regex]
+    severity: INFO
+  - id: pr-possessive-atomic
+    pattern-regex: '(?>\d+)px|\w++;'
+    message: atomic group and possessive quantifier
+    languages: [regex]
+    severity: INFO
+  - id: pr-keep-out
+    pattern-regex: 'version\s*=\s*\K"[\d.]+"'
+    message: \K resets the match start
+    languages: [regex]
+    severity: INFO
+  - id: pr-pcre2-only-nonatomic-lookahead
+    # (?*...) is PCRE2 10.34+ syntax that PCRE1 rejects: a result here
+    # shows semgrep's regexes go to libpcre2-8, not libpcre.so.1.
+    pattern-regex: 'def\s+(?*\w+\()\w+'
+    message: non-atomic lookahead
+    languages: [regex]
+    severity: INFO
+  - id: pr-not-regex
+    patterns:
+      - pattern-regex: 'https?://[^\s"'']+'
+      - pattern-not-regex: 'https://'
+    message: pattern-not-regex removes the https URLs
+    languages: [regex]
+    severity: INFO
+  - id: pr-in-python
+    pattern-regex: 'subprocess\.(call|run|Popen)\('
+    message: pattern-regex in a language rule
+    languages: [python]
+    severity: WARNING
+  # ---- metavariable-regex
+  - id: mv-function-name
+    patterns:
+      - pattern: $F(...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: '^(eval|exec|compile)$'
+    message: $F
+    languages: [python]
+    severity: ERROR
+  - id: mv-unanchored-prefix
+    # metavariable-regex is anchored at the start only (Python re.match).
+    patterns:
+      - pattern: $X = $Y
+      - metavariable-regex:
+          metavariable: $X
+          regex: 'tmp'
+    message: $X starts with tmp
+    languages: [python]
+    severity: INFO
+  - id: mv-string-content
+    patterns:
+      - pattern: |
+          $C.execute("$Q", ...)
+      - metavariable-regex:
+          metavariable: $Q
+          regex: '(?i)\s*(select|delete)\b.*\bwhere\b'
+    message: SQL in $Q
+    languages: [python]
+    severity: WARNING
+  - id: mv-js-member
+    patterns:
+      - pattern: $O.$M(...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: '^(innerHTML|outerHTML|write|writeln)$'
+      - metavariable-regex:
+          metavariable: $O
+          regex: '^document$'
+    message: document.$M
+    languages: [javascript]
+    severity: WARNING
+  - id: mv-number
+    patterns:
+      - pattern: sleep($N)
+      - metavariable-regex:
+          metavariable: $N
+          regex: '^[1-9]\d{2,}$'
+    message: long sleep $N
+    languages: [python]
+    severity: INFO

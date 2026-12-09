@@ -1,0 +1,18 @@
+# Code alignment is pinned so that a benchmark row does not move when
+# unrelated code changes size (bench/README.md, "Code alignment"). Without
+# it, adding or removing a few bytes of cg-pcre2 code shifts everything linked
+# after it, and the hot loops of unchanged code, memchr's among them, land
+# at a different offset within a 64-byte line. With every function and
+# every loop header 64-byte aligned, a function's code keeps its offsets
+# whatever is linked before it.
+#
+# Every cargo build in the repository reads this: `make build`, `make
+# install` (and so the Wolfi package), ci/bench.sh, ci/abi.sh and the
+# checks. RUSTFLAGS or CARGO_ENCODED_RUSTFLAGS in the environment replace
+# it rather than adding to it (ci/fuzz.sh's instrumented builds), so a
+# build that sets them and wants the pinned layout repeats these flags.
+[build]
+rustflags = [
+  "-C", "llvm-args=-align-all-functions=6",
+  "-C", "llvm-args=-align-loops=64",
+]

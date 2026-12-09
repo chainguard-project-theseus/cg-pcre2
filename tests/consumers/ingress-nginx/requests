@@ -1,0 +1,166 @@
+# tests/consumers/ingress-nginx/requests: the fixed request list of the
+# differential (README.md). One request per line: ID HOST PATH [HEADER],
+# where HEADER (the rest of the line) is one "Name: value" request header.
+# PATH is sent as is (curl --path-as-is --globoff). run.sh records each
+# response's status and body.
+#
+# default server
+d01 unknown.test /
+d02 unknown.test /healthz
+d03 unknown.test /.well-known/acme-challenge/AbC_123-xyz
+d04 unknown.test /.well-known/acme-challenge/bad.token
+d05 unknown.test /.WELL-KNOWN/ACME-CHALLENGE/upper
+d06 unknown.test /maps
+d07 unknown.test /maps User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)
+d08 unknown.test /maps User-Agent: curl/7.88.1
+d09 unknown.test /maps User-Agent: curl/8.5.0
+d10 unknown.test /maps User-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)
+d11 unknown.test /maps Referer: https://www.evil.example/page
+d12 unknown.test /maps Referer: http://a.b.spam.test/x
+d13 unknown.test /maps Referer: http://spam.test.example.com/
+d14 acme.tenants.example.com /maps
+d15 acme.tenants.example.com:18080 /maps
+d16 unknown.test /favicon.ico
+d17 unknown.test /metrics?x=1
+# use-regex
+a01 app.example.com /api/v1/users/42/posts/7
+a02 app.example.com /API/V2/USERS/42/POSTS/7
+a03 app.example.com /api/v1/users/42/posts/x
+a04 app.example.com /api/v3/users/alice
+a05 app.example.com /api/v3/users/alice/
+a06 app.example.com /api/v1/items/123e4567-e89b-12d3-a456-426614174000
+a07 app.example.com /api/v1/items/123E4567-E89B-12D3-A456-426614174000
+a08 app.example.com /api/v1/items/123e4567-e89b-12d3-a456-42661417400
+a09 app.example.com /static/app.min.js
+a10 app.example.com /static/css/site.CSS
+a11 app.example.com /static/app.js.map
+a12 app.example.com /static/.js
+a13 app.example.com /download/release-1.2.tar.gz
+a14 app.example.com /download/pkg.ZIP
+a15 app.example.com /download/pkg.rar
+a16 app.example.com /en/docs/getting-started/install
+a17 app.example.com /pt-BR/docs/
+a18 app.example.com /PT-br/docs/x
+a19 app.example.com /es/docs/x
+a20 app.example.com /en-US/shop/cart
+a21 app.example.com /enus/shop
+a22 app.example.com /graphql
+a23 app.example.com /graphql/
+a24 app.example.com /graphqlx
+a25 app.example.com /ws
+a26 app.example.com /ws/chat/room1
+a27 app.example.com /wss
+a28 app.example.com /index.php
+a29 app.example.com /wp/admin/setup.PHP
+a30 app.example.com /reports/2024-01-31
+a31 app.example.com /reports/2024-01-31/summary
+a32 app.example.com /reports/2024-1-31
+a33 app.example.com /search/rust
+a34 app.example.com /search/rust/page/3
+a35 app.example.com /search/rust/page/x
+a36 app.example.com /assets/logo.png
+a37 app.example.com /img/a/b/c.JPEG
+a38 app.example.com /media/x.bmp
+a39 app.example.com /users/alice_01
+a40 app.example.com /users/admin
+a41 app.example.com /users/administrator
+a42 app.example.com /users/Alice
+a43 app.example.com /legacy/a/b/c/123
+a44 app.example.com /legacy/a/b/
+a45 app.example.com /ip/192.168.0.1
+a46 app.example.com /ip/1.2.3
+a47 app.example.com /hex/DEADbeef
+a48 app.example.com /hex/xyz
+a49 app.example.com /opt/foobar
+a50 app.example.com /opt/bar
+a51 app.example.com /aaab
+a52 app.example.com /aaaaab
+a53 app.example.com /AAbbb
+a54 app.example.com /health
+a55 app.example.com /healthz
+a56 app.example.com /healthcheck
+a57 app.example.com /metrics
+a58 app.example.com /
+a59 app.example.com /anything/else
+a60 app-alias.example.com /api/v1/users/1/posts/2
+a61 app.example.com /graphql User-Agent: SomeCrawler/1.0
+a62 app.example.com /graphql Referer: https://evil.example/
+a63 app.example.com /graphql User-Agent: Mozilla/5.0 (X11; Linux x86_64)
+# another use-regex server
+s01 shop.example.com /api/v1/orders/ABC-123456
+s02 shop.example.com /api/v2/orders/abc-123456
+s03 shop.example.com /api/v3/orders/ABC-123456
+s04 shop.example.com /products/123
+s05 shop.example.com /products/123-blue-widget
+s06 shop.example.com /products/123-Blue_Widget
+s07 shop.example.com /category/shoes
+s08 shop.example.com /category/shoes/running/
+s09 shop.example.com /category/shoes/running/trail
+s10 shop.example.com /checkout/step3
+s11 shop.example.com /checkout/step5
+s12 shop.example.com /files/report.final.pdf
+s13 shop.example.com /files/dir/sub/letter.DOCX
+s14 shop.example.com /files/x.doc
+s15 shop.example.com /tags/c++
+s16 shop.example.com /tags/node.js
+s17 shop.example.com /u/@joe.smith
+s18 shop.example.com /u/@jo
+s19 shop.example.com /feed.json
+s20 shop.example.com /feed.rss
+s21 shop.example.com /sitemap.xml
+s22 shop.example.com /sitemap-12.xml
+s23 shop.example.com /a/b/c/deep
+s24 shop.example.com /a/b/deep
+s25 shop.example.com /abcd
+s26 shop.example.com /abcdd
+s27 shop.example.com /ac
+s28 shop.example.com /CaseSensitive/x
+s29 shop.example.com /casesensitive/x
+s30 shop.example.com /cart
+s31 shop.example.com /cart/
+s32 shop.example.com /12345
+s33 shop.example.com /12a45
+# rewrite-target
+r01 rw.example.com /something
+r02 rw.example.com /something/
+r03 rw.example.com /something/new/path?x=1
+r04 rw.example.com /SOMETHING/Upper
+r05 rw.example.com /somethingelse
+r06 rw.example.com /api/v1
+r07 rw.example.com /api/v1/users/7
+r08 rw.example.com /api/v10/users
+r09 rw.example.com /app/billing/invoices/2024
+r10 rw.example.com /app/Billing/x
+r11 rw.example.com /app/123/x
+r12 rw.example.com /old-blog/2019/07/hello-world.html
+r13 rw.example.com /old-blog/2019/7/hello.html
+r14 rw.example.com /payments-service/charge/99
+r15 rw.example.com /PAYMENTS-SERVICE/x
+r16 rw.example.com /v1/a/b/
+r17 rw.example.com /v2/a
+r18 rw.example.com /v3/a
+r19 rw.example.com /
+r20 rw.example.com /deep/nested/path
+# wildcard hosts
+w01 foo.wild.example.com /a/b
+w02 foo-bar_1.wild.example.com /
+w03 a.b.wild.example.com /x
+w04 wild.example.com /x
+w05 FOO.WILD.EXAMPLE.COM /upper
+w06 t1.tenants.example.com /
+w07 acme.tenants.example.com /
+# cors and auth-tls-match-cn
+c01 cors.example.com /api/x Origin: https://app.example.com
+c02 cors.example.com /api/x Origin: https://my-app.example.com
+c03 cors.example.com /api/x Origin: https://app.example.com.evil.test
+c04 cors.example.com /api/x Origin: http://localhost:3000
+c05 cors.example.com /api/x Origin: http://localhost:30000
+c06 cors.example.com /api/x Origin: https://APP.EXAMPLE.ORG
+c07 cors.example.com /api/x Origin: https://app_x.example.com
+c08 cors.example.com /api/x
+c09 cors.example.com /secure X-Client-DN: CN=alice,O=Example
+c10 cors.example.com /secure/data X-Client-DN: CN=bob
+c11 cors.example.com /secure X-Client-DN: CN=mallory,O=Example
+c12 cors.example.com /secure X-Client-DN: CN=alicex
+c13 cors.example.com /secure
+c14 cors.example.com /other

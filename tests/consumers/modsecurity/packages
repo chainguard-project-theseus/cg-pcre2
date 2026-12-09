@@ -1,0 +1,5 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils     # readelf
+yajl-dev     # the test programs read their JSON cases with YAJL
+libxml2-dev  # the XML request body processor, which some regression tests use
+py3-pyyaml   # crs.py reads the CRS test YAML

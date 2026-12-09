@@ -1,0 +1,4 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils          # readelf
+glibc-locale-de   # de_DE (ISO-8859-1), for ctype_back_to_c.phpt
+glibc-locale-pt   # pt_PT (ISO-8859-1), for locales.phpt

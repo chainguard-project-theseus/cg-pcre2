@@ -1,0 +1,13 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md): the build
+# environment of Wolfi's rspamd.yaml, plus cmake and ninja (samurai),
+# which its cmake/* pipelines bring.
+cmake
+samurai
+glib-dev
+icu-dev
+libarchive-dev
+libsodium-dev
+luajit-dev
+openssl-dev
+ragel-dev
+perl

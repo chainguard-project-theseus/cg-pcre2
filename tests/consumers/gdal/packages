@@ -1,0 +1,12 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+cmake
+samurai            # ninja (/usr/bin/ninja), cmake's generator here
+proj-dev           # GDAL's one required dependency
+sqlite-dev         # the SQLite driver, home of REGEXP
+swig               # the Python bindings
+python-3.13-dev
+py3.13-setuptools
+py3.13-numpy-2.5   # cmake's FindPython is asked for NumPy (a versioned stream: py3.13-numpy is a virtual)
+py3.13-pytest      # autotest
+py3.13-filelock    # autotest's conftest.py
+binutils           # readelf

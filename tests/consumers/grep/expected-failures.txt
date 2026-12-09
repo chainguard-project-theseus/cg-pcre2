@@ -1,0 +1,22 @@
+# Test ids from run.sh that fail today (grep's test names), one per line,
+# each with its reason. ci/consumers.sh fails on a failure not listed here
+# and prints a NOTICE for a listed one that passed: remove its line then.
+# A test that fails on an exit status or an output carries both answers,
+# NAME:WANT>GOT (#1459): what the test wants, which is libpcre2's answer,
+# and what grep gave on cg-pcre2: a Perl test's exit statuses ("exit
+# status mismatch:  expected 2, got 0"), or a shell test's expected and
+# printed lines as two cksum CRCs (run.sh's pair). So a listed line pins
+# the pair: another answer from cg-pcre2 is an unlisted id, and a pinned
+# line whose id does not appear fails the instance. pcre-abort's pair
+# pins its output, not its exit status, which its log does not show.
+# Pairs observed on x86_64 (the consumers check runs there); expected to
+# hold on arm64, WANT being the test's and GOT cg-pcre2's, but no arm64
+# run backs that yet (#939). euc-mb
+# keeps its bare id: it fails with the real libpcre2 too, and not always.
+euc-mb # fails with the real libpcre2 too (CG_PCRE2_BASELINE=1, PCRE2 10.49): in the ja_JP.EUC-JP locale localedef builds on Wolfi (glibc 2.44), grep reports "binary file matches" for valid EUC-JP input in its DFA/kwset cases; the test's one -P case (grep refuses -P in a non-UTF-8 multibyte locale) passes. It passes when another consumer's packages were installed in the same container first (make consumers with no NAME), so keep the line despite that NOTICE
+# Documented deviation: ((a+)*)+$ is regular, so cg-pcre2 runs it on the
+# linear-time engine (ABI-013) and finds the real match, the empty string
+# at the end of the line, where libpcre2 stops with "exceeded PCRE's
+# backtracking limit" (exit 2) before reaching it.
+pcre-abort:4294967295>1171757742 # want exit 2 and no output; grep prints the line (ABI-013)
+filename-lineno:2>0              # its backtracking-with-file case, the same pattern: want exit 2, gets 0 (ABI-013)

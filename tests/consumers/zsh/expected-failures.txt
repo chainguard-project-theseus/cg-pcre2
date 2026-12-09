@@ -1,0 +1,3 @@
+# Test ids from run.sh (V07pcre:<case>) that fail today, one per line,
+# each with its reason. ci/consumers.sh fails on a failure not listed here
+# and prints a NOTICE for a listed one that passed: remove its line then.

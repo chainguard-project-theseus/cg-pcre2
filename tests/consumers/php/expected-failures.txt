@@ -1,0 +1,34 @@
+# Test ids from run.sh (ext/pcre/tests/<id>.phpt) that fail today, one per
+# line, each with its reason. ci/consumers.sh fails on a failure not listed
+# here and prints a NOTICE for a listed one that passed: remove its line
+# then. None of these fail with Wolfi's libpcre2-8: run.sh runs the suite
+# on it first and prints "baseline failures" (empty).
+#
+# Each id carries both answers, ID:EXP>OUT (#1459): the cksum CRC of the
+# test's .exp (its EXPECT section, which is libpcre2's answer) and of its
+# .out (what php printed on cg-pcre2; the .diff in run.sh's log shows the
+# two). So a listed line pins the pair: another answer from cg-pcre2 is
+# an unlisted id, and a pinned line whose id does not appear fails the
+# instance. errors01's .out cannot tell a split from an error, so its OUT
+# also covers its preg_split()'s own result and preg_last_error() on
+# cg-pcre2 (run.sh). Pairs observed on x86_64 (the consumers check runs
+# there); expected to hold on arm64, WANT being the test's and GOT
+# cg-pcre2's, but no arm64 run backs that yet (#939).
+#
+# Documented deviations. libpcre2 refuses this pattern with error 120
+# "regular expression is too large" (its LINK_SIZE 2 bytecode copies the
+# group 300 times); cg-pcre2 has no link size, so it compiles and matches.
+bug74183:4027459103>1571931781          # wants PREG_INTERNAL_ERROR from error 120 (ABI-007)
+# Each of the rest is regular, so cg-pcre2 runs it on the linear-time engine
+# (ABI-013): the match completes and php gets the real result where
+# libpcre2 trips the limit the test sets. Its depth limit does not apply
+# there, and it charges the match limit one call per subject position, so
+# a limit of 1 or more never trips (#243).
+backtrack_limit:664236120>1938900043    # pcre.backtrack_limit=2: /.*\p{N}/ matches instead of PREG_BACKTRACK_LIMIT_ERROR (ABI-013)
+errors04:664236120>1938900043           # the same pattern as backtrack_limit: ABI-013
+recursion_limit:2955197203>3313347752   # pcre.recursion_limit=2: matches instead of PREG_RECURSION_LIMIT_ERROR (ABI-013)
+errors01:3997262534>2139667544          # pcre.recursion_limit=1: preg_split('/(\d*)/') splits (8 pieces, error 0) instead of PREG_RECURSION_LIMIT_ERROR (ABI-013)
+split2:236575779>90227591               # the same preg_split as errors01: ABI-013
+bug52732:1631261940>1428932986          # pcre.backtrack_limit=1: preg_match('/(?:\D+|<\d+>)*[!?]/') returns int(0) instead of false (ABI-013, #243)
+errors05:3074452036>1571931781          # want JIT stack limit on /^(foo)+$/ (24 MiB); no JIT stack (ABI-008), and the linear engine matches (ABI-013)
+preg_match_error3:3074452036>1571931781 # the same pattern as errors05: ABI-008, ABI-013

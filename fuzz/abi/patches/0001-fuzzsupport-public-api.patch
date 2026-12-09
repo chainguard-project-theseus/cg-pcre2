@@ -1,0 +1,45 @@
+pcre2_fuzzsupport.c: public API only (cg-pcre2)
+
+Applied by ci/fuzz-abi.sh. Replaces the include of libpcre2's private
+pcre2_internal.h with fuzz/abi/cg-pcre2-abi.h (pcre2.h, SUPPORT_JIT and the
+checking wrappers), and the JIT gate's read of code->blocksize with
+pcre2_pattern_info(PCRE2_INFO_SIZE). cg-pcre2's code object is opaque, with
+its own layout (design 3.3).
+
+Regenerate with `diff -ruN` from pristine to edited copies of
+fuzz/abi/pcre2_fuzzsupport.c (fuzz/abi/README.md).
+
+diff -ruN a/pcre2_fuzzsupport.c b/pcre2_fuzzsupport.c
+--- a/pcre2_fuzzsupport.c	2026-10-24 09:19:48
++++ b/pcre2_fuzzsupport.c	2026-10-24 09:19:58
+@@ -71,7 +71,9 @@
+ #define PCRE2_CODE_UNIT_WIDTH 8
+ #endif
+ 
+-#include "pcre2_internal.h"
++/* cg-pcre2: the public header, SUPPORT_JIT and the checks of
++fuzz/abi/cg-pcre2-abi.h, in place of libpcre2's private structures. */
++#include "cg-pcre2-abi.h"
+ 
+ #define MAX_MATCH_SIZE 1000
+ 
+@@ -523,7 +525,9 @@
+ 
+ #ifdef SUPPORT_JIT
+     int jit_ret = -1;
+-    if (((struct pcre2_real_code *)code)->blocksize <= JIT_SIZE_LIMIT)
++    size_t code_size = 0;  /* cg-pcre2: PCRE2_INFO_SIZE, not code->blocksize */
++    (void)pcre2_pattern_info(code, PCRE2_INFO_SIZE, &code_size);
++    if (code_size <= JIT_SIZE_LIMIT)
+       {
+ #ifdef STANDALONE
+       printf("Compile succeeded; calling JIT compile\n");
+@@ -538,7 +542,7 @@
+ #ifdef STANDALONE
+       printf("Not calling JIT: compiled pattern is too long "
+         "(%ld bytes; limit=%d)\n",
+-        ((struct pcre2_real_code *)code)->blocksize, JIT_SIZE_LIMIT);
++        (long)code_size, JIT_SIZE_LIMIT);
+ #endif
+       }
+ #endif  /* SUPPORT_JIT */

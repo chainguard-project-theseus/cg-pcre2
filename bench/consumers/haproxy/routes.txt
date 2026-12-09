@@ -1,0 +1,54 @@
+# bench/consumers/haproxy/routes.txt: the haproxy workload's 50 routes, in
+# order (the first match wins). One per line: the regex, a tab, and the
+# map_regm value (\N is the regex's Nth group). Route N answers "route=N"
+# in the acl case and its value in the map-regm case.
+^/healthz$	route=1
+^/readyz$	route=2
+^/metrics$	route=3
+^/api/v1/users$	route=4
+^/api/v1/users/(\d+)$	route=5 g1=\1
+^/api/v1/users/(\d+)/posts$	route=6 g1=\1
+^/api/v1/users/(\d+)/posts/(\d+)$	route=7 g1=\1 g2=\2
+^/api/v1/users/(?<uid>\d+)/settings$	route=8 g1=\1
+^/api/v1/orders/(\d+)$	route=9 g1=\1
+^/api/v1/orders/(\d+)/items/(\d+)$	route=10 g1=\1 g2=\2
+^/api/v1/orders/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$	route=11
+^/api/v2/(users|accounts)/(\d+)$	route=12 g1=\1 g2=\2
+^/api/v2/search$	route=13
+^/api/v2/search/(?<index>[a-z]+)$	route=14 g1=\1
+^/api/(v1|v2)/items/(\d+)/reviews$	route=15 g1=\1 g2=\2
+^/api/(v1|v2)/tags/([\w-]+)$	route=16 g1=\1 g2=\2
+^/graphql/?$	route=17
+^/auth/(login|logout|refresh)$	route=18 g1=\1
+^/auth/oauth2/(?<provider>google|github|gitlab)/callback$	route=19 g1=\1
+^/admin(/.*)?$	route=20 g1=\1
+^/blog/(\d{4})/(\d{2})/([\w-]+)/?$	route=21 g1=\1 g2=\2 g3=\3
+^/blog/tag/([\w-]+)/?$	route=22 g1=\1
+^/blog/?$	route=23
+^/docs/v(\d+)\.(\d+)/(.+)$	route=24 g1=\1 g2=\2 g3=\3
+^/docs/latest/(.+)$	route=25 g1=\1
+^/download/([\w.-]+)-(\d+\.\d+\.\d+)\.(tar\.gz|zip)$	route=26 g1=\1 g2=\2 g3=\3
+^/files/(?<bucket>[a-z0-9-]+)/(?<key>.+)$	route=27 g1=\1 g2=\2
+^/u/([a-zA-Z0-9_]{3,20})$	route=28 g1=\1
+^/p/([A-Za-z0-9]{6,10})$	route=29 g1=\1
+(?i)^/shop/products/([a-z0-9-]+)-(\d+)\.html$	route=30 g1=\1 g2=\2
+(?i)^/shop/category/([a-z-]+)(?:/page/(\d+))?$	route=31 g1=\1 g2=\2
+^/shop/cart$	route=32
+^/shop/checkout/(shipping|payment|review)$	route=33 g1=\1
+^/ws/(chat|notifications)$	route=34 g1=\1
+^/events/(\d+)/(tickets|attendees)$	route=35 g1=\1 g2=\2
+^/reports/(daily|weekly|monthly)/(\d{4}-\d{2}-\d{2})\.(csv|pdf)$	route=36 g1=\1 g2=\2 g3=\3
+^/i18n/([a-z]{2})(?:-([A-Z]{2}))?/messages\.json$	route=37 g1=\1 g2=\2
+^/sitemap(-\d+)?\.xml$	route=38 g1=\1
+^/robots\.txt$	route=39
+^/favicon\.ico$	route=40
+/\.(?:git|env|svn|htaccess)	route=41
+^/wp-(?:admin|login|content)	route=42
+(?i)\.(?:php|asp|aspx|jsp|cgi)$	route=43
+(?i)\.(?:css|js)$	route=44
+(?i)\.(?:png|jpe?g|gif|webp|svg)$	route=45
+(?i)\.(?:woff2?|ttf|eot)$	route=46
+^/\.well-known/(acme-challenge/[\w-]+|security\.txt)$	route=47 g1=\1
+^/legacy/(.*)$	route=48 g1=\1
+^/(?:[a-z]{2}/)?(?:about|contact|careers)(?:/|$)	route=49
+^/v/(?<video>[\w-]{11})$	route=50 g1=\1

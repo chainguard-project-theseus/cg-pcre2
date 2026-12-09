@@ -1,0 +1,18 @@
+# libpcre2-posix.so.3 symbol versions, from PCRE2 10.49
+# src/libpcre2-posix.sym.in. The four functions live in PCRE2_10.47; the
+# later nodes are empty and chained, as in libpcre2-8.map (design 4.8, 5.2).
+# `local: *` also hides the engine copy the cg-pcre2-capi archive brings along.
+PCRE2_10.47 {
+  global:
+    pcre2_regcomp;
+    pcre2_regerror;
+    pcre2_regexec;
+    pcre2_regfree;
+
+  local:
+    *;
+};
+
+PCRE2_10.48 { } PCRE2_10.47;
+
+PCRE2_10.49 { } PCRE2_10.48;

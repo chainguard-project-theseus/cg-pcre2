@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+perl                # OpenResty's configure, and Test::Nginx
+openssl-dev         # OpenResty enables nginx's ssl module by default
+zlib-dev            # nginx's gzip module, on by default
+linux-headers       # the bundled LuaJIT
+perl-uri            # Test::Nginx: URI::Escape
+perl-http-message   # Test::Nginx: HTTP::Response
+perl-text-diff      # Test::Base: Text::Diff
+perl-algorithm-diff # Text::Diff

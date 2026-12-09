@@ -1,0 +1,6 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+openssl-dev         # nginx's ssl modules (stream_server_name.t uses SNI)
+zlib-dev            # nginx's gzip module, on by default
+openssl             # the openssl tool, for the certificates of stream_server_name.t
+perl                # nginx-tests is a Perl suite
+perl-io-socket-ssl  # nginx-tests' TLS client, for stream_server_name.t

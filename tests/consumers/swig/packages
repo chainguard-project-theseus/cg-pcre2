@@ -1,0 +1,7 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+autoconf         # autogen.sh: the git tag has no configure, as in Wolfi's build
+automake         # autogen.sh
+bison            # swig's parser (Source/CParse/parser.y), as in Wolfi's build
+python-3.13-base-dev  # python3.13 and its headers: the target language of the cases
+                      # (not python-3.13-dev, whose python3 clashes with glib's python3-as-3.13)
+binutils         # readelf

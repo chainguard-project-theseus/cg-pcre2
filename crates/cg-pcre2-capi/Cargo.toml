@@ -1,0 +1,48 @@
+[package]
+name = "cg-pcre2-capi"
+description = "The PCRE2 C ABI (libpcre2-8.so.0) over the cg-pcre2 engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# No cdylib: rustc gives the linker its own anonymous version script, which
+# GNU ld refuses to combine with PCRE2's named nodes. scripts/link-so.sh
+# links libpcre2-8.so.0 from the staticlib instead (design 5.2).
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+cg-pcre2.workspace = true
+# `alloc`: vstd's `Vec` specifications, which its proofs will use.
+vstd = { workspace = true, features = ["alloc"] }
+
+[dev-dependencies]
+cg-pcre2 = { workspace = true, features = ["test-util"] }
+# The native code differential walks upstream's testinput files.
+cg-pcre2-testdata = { path = "../cg-pcre2-testdata" }
+
+[features]
+# Native code for one-pass tables after `pcre2_jit_compile` (design 4.7).
+default = ["jit", "x86-jit"]
+jit = []
+# x86-64 native code for linear and backtracking programs (docs/jit.md
+# section 2.5): with it, on x86-64 Linux with BMI1, `exec` maps the x86-64
+# placement `cg-pcre2` proves. On by default; `--no-default-features
+# --features jit` builds without it, and then x86-64 makes no native code.
+x86-jit = ["jit", "cg-pcre2/x86-jit"]
+# The hardened limits profile (design 7): `cargo build --release --features
+# cg-pcre2-capi/hardened && sh scripts/link-so.sh release`.
+hardened = ["cg-pcre2/hardened"]
+# For the differential harnesses only: the backtracking JIT's code on the
+# second match call that asks, without the make gate (cg-pcre2's
+# `bt-eager`, docs/jit.md 3.7).
+bt-eager = ["cg-pcre2/bt-eager"]
+
+[package.metadata.verus]
+verify = true
+
+[lints]
+workspace = true

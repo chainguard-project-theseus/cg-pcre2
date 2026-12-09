@@ -1,0 +1,12 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+# The compression libraries are the ones Wolfi's ugrep builds with; with
+# them verify.sh's archive checks (-z) run too.
+zlib-dev
+bzip2-dev
+xz-dev
+lz4-dev
+zstd-dev
+brotli-dev
+bash        # verify.sh is a bash script
+diffutils   # verify.sh compares with diff -U1
+binutils    # readelf

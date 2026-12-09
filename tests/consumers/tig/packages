@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+ncurses-dev        # tig's terminal library (ncursesw), as in Wolfi's build
+pkgconf            # configure finds ncursesw with pkg-config
+libpcre2-posix-3   # the system libpcre2-posix the baseline (CG_PCRE2_BASELINE=1) uses
+libpcre2-8-0       # the system libpcre2-8 under it
+git                # tig's tests build and read git repositories
+script             # script(1) from util-linux: tig's test harness needs a terminal
+glibc-locale-en    # en_US.UTF-8, which every tig test sets
+binutils           # readelf

@@ -1,0 +1,99 @@
+# The journalctl --grep patterns run.sh runs on the journal built from
+# messages.txt: ID<TAB>CASE<TAB>PATTERN. CASE is auto (no option:
+# journalctl matches caselessly unless the pattern has an upper-case
+# letter, which it finds with pcre2 itself), yes (--case-sensitive=yes) or
+# no (--case-sensitive=no). PATTERN is the rest of the line, as is; an ID
+# that starts with "bytes-" has it decoded with printf %b first. systemd
+# compiles without PCRE2_UTF, so non-ASCII letters are bytes unless the
+# pattern says (*UTF).
+#
+# Literals and smart case.
+literal	auto	hello
+literal-upper	auto	Hello
+literal-yes	yes	error
+literal-no	no	ERROR
+smart-case-digits	auto	8080
+no-match	auto	nothing matches this
+# Anchors and boundaries.
+anchor-start	auto	^error
+anchor-end	auto	done$
+anchor-both	auto	^hello world$
+anchor-empty	auto	^$
+anchor-A-z	auto	\Ahello\z
+word-boundary	auto	\bfoo\b
+non-boundary	auto	\Bello
+multiline-anchor	auto	^line$
+multiline-m	auto	(?m)^line$
+dotall	auto	(?s)multi.line
+newline-dot	auto	multi.line
+# Character classes, quantifiers, groups.
+digits	auto	\d{3,}
+posix-class	auto	[[:digit:]]+/[[:alpha:]]+
+ip-address	auto	\b\d{1,3}(\.\d{1,3}){3}\b
+alternation	auto	accepted|failed
+lazy	auto	a+?b
+possessive	auto	a++b
+atomic	auto	(?>a+)b
+backref	auto	(\w)\1
+named-backref	auto	(?<x>o)\k<x>
+lookahead	auto	foo(?==1)
+lookbehind	auto	(?<=bar=)\d+
+neg-lookbehind	auto	(?<!/)usr
+conditional	auto	^(\()?\w+(?(1)\))
+service-unit	auto	\w+\.service
+pid	auto	\[\d+\]:
+key-value	auto	(\w+)=(\d+)\s(\w+)=(\d+)
+tab-escape	auto	\t
+leading-space	auto	^\s+leading
+iso-date	auto	^\d{4}-\d\d-\d\dT
+hex	auto	0x[[:xdigit:]]+|[0-9a-f]{16}
+catastrophic	auto	^(a+)+$
+# Case folding (bytes, no PCRE2_UTF).
+ascii-fold	auto	connection refused
+inline-caseless	yes	(?i)HELLO WORLD
+inline-caseful	no	(?-i)Hello
+cafe-bytes	auto	café
+cafe-upper	auto	CAFÉ
+cafe-no	no	café
+sharp-s	auto	straße
+strasse-no	no	strasse
+dotless-i	auto	ı
+umlaut-no	no	ärger
+greek-no	no	ελληνικά
+cyrillic-no	no	кириллица
+# UTF-8.
+utf-dot	auto	caf.
+utf-dot-two	auto	caf..
+utf-verb	auto	(*UTF)caf.$
+utf-verb-fold	no	(*UTF)ελληνικά
+utf-verb-fold-cyrillic	no	(*UTF)КИРИЛЛИЦА
+utf-sharp-s	no	(*UTF)STRAßE
+utf-class	auto	(*UTF)[α-ω]+
+utf-property	auto	(*UTF)\p{Greek}+
+utf-ucp	auto	(*UTF)(*UCP)\w+ске
+utf-han	auto	(*UTF)\p{Han}{2}
+utf-emoji	auto	(*UTF)\x{1F600}
+utf-katakana	auto	(*UTF)\p{Katakana}+
+utf-invalid-subject	auto	(*UTF)bytes
+latin1-byte	auto	caf\xe9
+byte-class	auto	[\x80-\xff]{2}
+property-no-utf	auto	\p{Lu}
+ucp-no-utf	auto	(*UCP)\w+
+# Invalid patterns: journalctl prints pcre2_get_error_message text.
+bad-paren	auto	(
+bad-close	auto	)
+bad-class	auto	[a
+bad-repeat	auto	*
+bad-range	auto	a{2,1}
+bad-escape	auto	\
+bad-group	auto	(?<n>a)(?<n>b)
+bad-backref	auto	(a)\2
+bad-property	auto	\p{Foo}
+bad-lookbehind	auto	(?<=a+)b
+bad-verb	auto	(*FOO)
+bad-posix	auto	[[:foo:]]
+bad-class-range	auto	[z-a]
+bad-quantifier	auto	a**
+bad-utf-escape	auto	\x{110000}
+bad-recursion	auto	(?R
+bytes-bad-utf8	auto	(*UTF)caf\0351

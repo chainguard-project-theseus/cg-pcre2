@@ -1,0 +1,8 @@
+# bench/consumers/git-grep/patterns.txt: the git-grep workload's cases, one
+# per line: NAME, a tab, then the git grep -P pattern. Each runs as
+# `git grep --no-index -P -c PATTERN` in the Linux tree, in the C locale and
+# in C.UTF-8 (where git adds PCRE2_UTF and PCRE2_MATCH_INVALID_UTF).
+export-symbol	\bEXPORT_SYMBOL(?:_GPL)?\(\w+\)
+ops-struct	\bstruct\s+\w+_operations\s*\{
+include-lookbehind	(?<=#include <)linux/\w+\.h>
+non-ascii	[^\x00-\x7f]+

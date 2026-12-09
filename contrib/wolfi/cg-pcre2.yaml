@@ -1,0 +1,462 @@
+# cg-pcre2: Wolfi/melange package definition (design 5.4). Every package
+# sets provider-priority 200, so on a fresh install apk picks cg-pcre2
+# over Wolfi's pcre2 for libpcre2's so: names. The pc: and cmd: names
+# still resolve to Wolfi's pcre2-dev (see cg-pcre2-dev below).
+# Publishing it is #68's.
+#
+# One build, `make install NATIVE=1` (scripts/install.sh), split into the
+# file sets of Wolfi's pcre2 library packages:
+#
+#   cg-pcre2-libpcre2-8-0       /usr/lib/libpcre2-8.so.0.16.1 and its SONAME
+#                            link libpcre2-8.so.0: libpcre2-8-0's file set
+#   cg-pcre2-libpcre2-16-0      /usr/lib/libpcre2-16.so.0.16.1 and
+#                            libpcre2-16.so.0: libpcre2-16-0's
+#   cg-pcre2-libpcre2-32-0      /usr/lib/libpcre2-32.so.0.16.1 and
+#                            libpcre2-32.so.0: libpcre2-32-0's
+#   cg-pcre2-libpcre2-posix-3   /usr/lib/libpcre2-posix.so.3.0.9 and its SONAME
+#                            link libpcre2-posix.so.3: libpcre2-posix-3's
+#   cg-pcre2-dev                /usr/lib/libpcre2-{8,16,32,posix}.so,
+#                            /usr/include/pcre2.h, /usr/include/pcre2posix.h,
+#                            /usr/lib/pkgconfig/libpcre2-{8,16,32,posix}.pc,
+#                            /usr/bin/pcre2-config: pcre2-dev's file set
+#                            without its static archives
+#   cg-pcre2                    no files; depends on cg-pcre2-libpcre2-8-0
+#
+# A hardened subpackage (design 7's limits profile; not added here, #68
+# owns packaging) would be a second build in its own pipeline step:
+# `cargo build --locked --release --features cg-pcre2-capi/hardened && sh
+# scripts/link-so.sh release`, then scripts/install.sh into its own
+# destdir, giving the same file set and SONAME as cg-pcre2-libpcre2-8-0 (so the
+# two conflict) with lower MATCHLIMIT, DEPTHLIMIT and HEAPLIMIT defaults,
+# which pcre2_config reports.
+#
+# Local build, from the repository root, with the tree as the source:
+#
+#   melange keygen melange.rsa
+#   melange build contrib/wolfi/cg-pcre2.yaml --arch aarch64 \
+#     --source-dir . --build-option local-source \
+#     --pipeline-dir /path/to/wolfi-dev/os/pipelines \
+#     --signing-key melange.rsa --out-dir packages
+package:
+  name: cg-pcre2
+  version: "0.1.0"
+  epoch: 0
+  description: A memory-safe Rust reimplementation of PCRE2, ABI-compatible with libpcre2-8
+  copyright:
+    # The library is cg-pcre2's; the headers, error texts and symbol map are
+    # PCRE2's; the Unicode tables compiled into the library are generated
+    # from the UCD (NOTICE, and the License line of pkgconfig/*.pc.in).
+    - license: Apache-2.0
+    - license: BSD-3-Clause WITH PCRE2-exception
+    - license: Unicode-3.0
+  dependencies:
+    provider-priority: 200
+    runtime:
+      - cg-pcre2-libpcre2-8-0=${{package.full-version}}
+  resources:
+    cpu: "4"
+    memory: 8Gi
+
+vars:
+  rust-version: "1.99"
+  # The PCRE2 release cg-pcre2 tracks (design 3.1): PCRE2_MAJOR.PCRE2_MINOR in
+  # include/pcre2.h, the Version of libpcre2-8.pc and pcre2-config --version.
+  pcre2-version: "10.49"
+
+options:
+  # `--build-option local-source`: build the tree given with --source-dir
+  # instead of fetching it.
+  local-source: {}
+
+environment:
+  contents:
+    packages:
+      # build-base: cc for scripts/link-so.sh, make for `make install`.
+      - binutils
+      - build-base
+      - busybox
+      - ca-certificates-bundle
+      - rust-${{vars.rust-version}}
+      - wolfi-base
+
+pipeline:
+  - uses: git-checkout
+    if: ${{options.local-source.enabled}} == 'false'
+    with:
+      repository: https://github.com/chainguard-project-theseus/cg-pcre2
+      tag: v${{package.version}}
+      # There is no release tag yet: this is the main commit the definition
+      # was written against. The Wolfi PR that carries this file (#68) sets
+      # the tag's commit.
+      expected-commit: b9238fa42e9461f45a94a99c4ba632632719c325
+
+  - name: Check the tree matches the package version and the tracked release
+    runs: |
+      crate=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Cargo.toml | head -1)
+      [ "$crate" = "${{package.version}}" ] || {
+        echo "Cargo.toml version $crate != package.version ${{package.version}}"; exit 1; }
+      major=$(sed -n 's/^#define PCRE2_MAJOR  *\([0-9]*\)$/\1/p' include/pcre2.h)
+      minor=$(sed -n 's/^#define PCRE2_MINOR  *\([0-9]*\)$/\1/p' include/pcre2.h)
+      [ "$major.$minor" = "${{vars.pcre2-version}}" ] || {
+        echo "include/pcre2.h is $major.$minor != vars.pcre2-version ${{vars.pcre2-version}}"; exit 1; }
+      rustc --version; cargo --version
+
+  - name: Build, link and install at Wolfi's paths
+    runs: |
+      make install NATIVE=1 DESTDIR="${{targets.destdir}}" PREFIX=/usr
+      for w in 8 16 32; do
+        readelf -d "${{targets.destdir}}/usr/lib/libpcre2-$w.so.0.16.1" |
+          grep "Library soname: \[libpcre2-$w.so.0\]" >/dev/null
+      done
+      readelf -d "${{targets.destdir}}/usr/lib/libpcre2-posix.so.3.0.9" |
+        grep 'Library soname: \[libpcre2-posix.so.3\]' >/dev/null
+
+  - uses: strip
+
+subpackages:
+  - name: cg-pcre2-libpcre2-8-0
+    description: cg-pcre2 as libpcre2-8.so.0, the file set of libpcre2-8-0
+    # The preferred provider of so:libpcre2-8.so.0 (provider-priority).
+    # The versioned Wolfi name makes it and libpcre2-8-0 exclusive, its
+    # 0.x version keeps Wolfi's package the one installed when something
+    # asks for libpcre2-8-0 by name, and replaces lets apk hand the files
+    # over in either direction (tests/packaging/swap.sh).
+    dependencies:
+      provider-priority: 200
+      provides:
+        - libpcre2-8-0=0.${{package.version}}
+      replaces:
+        - libpcre2-8-0
+    pipeline:
+      - runs: |
+          mkdir -p "${{targets.subpkgdir}}/usr/lib"
+          mv "${{targets.destdir}}"/usr/lib/libpcre2-8.so.0* "${{targets.subpkgdir}}/usr/lib/"
+    test:
+      environment:
+        contents:
+          packages:
+            - binutils
+      pipeline:
+        - uses: test/tw/ldd-check
+        - name: SONAME, version nodes, no link name
+          runs: |
+            set -eux
+            so=/usr/lib/libpcre2-8.so.0
+            [ "$(readlink "$so")" = libpcre2-8.so.0.16.1 ]
+            readelf -d "$so" | grep 'Library soname: \[libpcre2-8.so.0\]' >/dev/null
+            # Every Wolfi binary linked against 10.47+ needs PCRE2_10.47
+            # (design 5.2).
+            for v in PCRE2_10.47 PCRE2_10.48 PCRE2_10.49; do
+              readelf -V -W "$so" | grep "Name: $v" >/dev/null
+            done
+            readelf --dyn-syms -W "$so" | grep ' pcre2_compile_8@@PCRE2_10.47$' >/dev/null
+            # The link name is cg-pcre2-dev's.
+            ! [ -e /usr/lib/libpcre2-8.so ]
+
+  - name: cg-pcre2-libpcre2-16-0
+    description: cg-pcre2 as libpcre2-16.so.0, the file set of libpcre2-16-0
+    # Swaps with libpcre2-16-0 as cg-pcre2-libpcre2-8-0 does with libpcre2-8-0.
+    dependencies:
+      provider-priority: 200
+      provides:
+        - libpcre2-16-0=0.${{package.version}}
+      replaces:
+        - libpcre2-16-0
+    pipeline:
+      - runs: |
+          mkdir -p "${{targets.subpkgdir}}/usr/lib"
+          mv "${{targets.destdir}}"/usr/lib/libpcre2-16.so.0* "${{targets.subpkgdir}}/usr/lib/"
+    test:
+      environment:
+        contents:
+          packages:
+            - binutils
+            - build-base
+            - cg-pcre2-dev
+            - pkgconf
+      pipeline:
+        - uses: test/tw/ldd-check
+        - name: SONAME, version nodes, only 16-bit names
+          runs: |
+            set -eux
+            so=/usr/lib/libpcre2-16.so.0
+            [ "$(readlink "$so")" = libpcre2-16.so.0.16.1 ]
+            readelf -d "$so" | grep 'Library soname: \[libpcre2-16.so.0\]' >/dev/null
+            for v in PCRE2_10.47 PCRE2_10.48 PCRE2_10.49; do
+              readelf -V -W "$so" | grep "Name: $v" >/dev/null
+            done
+            readelf --dyn-syms -W "$so" | grep ' pcre2_compile_16@@PCRE2_10.47$' >/dev/null
+            # One archive, three links (design 5.1): no other width leaks.
+            ! readelf --dyn-syms -W "$so" | grep -E ' pcre2_[a-z_]*_(8|32)@'
+        - name: A program built with pkg-config's flags matches 16-bit units
+          runs: |
+            set -eux
+            cat > wide.c <<'EOF'
+            #define PCRE2_CODE_UNIT_WIDTH 16
+            #include <pcre2.h>
+            int main(void) {
+                static const PCRE2_UCHAR pat[] = {'b', '+', 0};
+                static const PCRE2_UCHAR sub[] = {0x100, 'b', 'b', 0};
+                int err; PCRE2_SIZE off; uint32_t n = 0;
+                if (pcre2_config(PCRE2_CONFIG_COMPILED_WIDTHS, &n) != 0 || n != 7) return 2;
+                pcre2_code *re = pcre2_compile(pat, PCRE2_ZERO_TERMINATED, 0, &err, &off, NULL);
+                if (re == NULL) return 3;
+                pcre2_match_data *md = pcre2_match_data_create_from_pattern(re, NULL);
+                if (pcre2_match(re, sub, 3, 0, 0, md, NULL) != 1) return 4;
+                PCRE2_SIZE *ov = pcre2_get_ovector_pointer(md);
+                if (ov[0] != 1 || ov[1] != 3) return 5;
+                pcre2_match_data_free(md);
+                pcre2_code_free(re);
+                return 0;
+            }
+            EOF
+            cc -Wall -Wextra -Werror $(pkg-config --cflags libpcre2-16) wide.c -o wide $(pkg-config --libs libpcre2-16)
+            readelf -d wide | grep 'Shared library: \[libpcre2-16.so.0\]' >/dev/null
+            readelf -V -W wide | grep 'Name: PCRE2_10.47' >/dev/null
+            ./wide
+
+  - name: cg-pcre2-libpcre2-32-0
+    description: cg-pcre2 as libpcre2-32.so.0, the file set of libpcre2-32-0
+    # Swaps with libpcre2-32-0 as cg-pcre2-libpcre2-8-0 does with libpcre2-8-0.
+    dependencies:
+      provider-priority: 200
+      provides:
+        - libpcre2-32-0=0.${{package.version}}
+      replaces:
+        - libpcre2-32-0
+    pipeline:
+      - runs: |
+          mkdir -p "${{targets.subpkgdir}}/usr/lib"
+          mv "${{targets.destdir}}"/usr/lib/libpcre2-32.so.0* "${{targets.subpkgdir}}/usr/lib/"
+    test:
+      environment:
+        contents:
+          packages:
+            - binutils
+            - build-base
+            - cg-pcre2-dev
+            - pkgconf
+      pipeline:
+        - uses: test/tw/ldd-check
+        - name: SONAME, version nodes, only 32-bit names
+          runs: |
+            set -eux
+            so=/usr/lib/libpcre2-32.so.0
+            [ "$(readlink "$so")" = libpcre2-32.so.0.16.1 ]
+            readelf -d "$so" | grep 'Library soname: \[libpcre2-32.so.0\]' >/dev/null
+            for v in PCRE2_10.47 PCRE2_10.48 PCRE2_10.49; do
+              readelf -V -W "$so" | grep "Name: $v" >/dev/null
+            done
+            readelf --dyn-syms -W "$so" | grep ' pcre2_compile_32@@PCRE2_10.47$' >/dev/null
+            # One archive, three links (design 5.1): no other width leaks.
+            ! readelf --dyn-syms -W "$so" | grep -E ' pcre2_[a-z_]*_(8|16)@'
+        - name: A program built with pkg-config's flags matches 32-bit units
+          runs: |
+            set -eux
+            cat > wide.c <<'EOF'
+            #define PCRE2_CODE_UNIT_WIDTH 32
+            #include <pcre2.h>
+            int main(void) {
+                static const PCRE2_UCHAR pat[] = {'b', '+', 0};
+                static const PCRE2_UCHAR sub[] = {0x100, 'b', 'b', 0};
+                int err; PCRE2_SIZE off; uint32_t n = 0;
+                if (pcre2_config(PCRE2_CONFIG_COMPILED_WIDTHS, &n) != 0 || n != 7) return 2;
+                pcre2_code *re = pcre2_compile(pat, PCRE2_ZERO_TERMINATED, 0, &err, &off, NULL);
+                if (re == NULL) return 3;
+                pcre2_match_data *md = pcre2_match_data_create_from_pattern(re, NULL);
+                if (pcre2_match(re, sub, 3, 0, 0, md, NULL) != 1) return 4;
+                PCRE2_SIZE *ov = pcre2_get_ovector_pointer(md);
+                if (ov[0] != 1 || ov[1] != 3) return 5;
+                pcre2_match_data_free(md);
+                pcre2_code_free(re);
+                return 0;
+            }
+            EOF
+            cc -Wall -Wextra -Werror $(pkg-config --cflags libpcre2-32) wide.c -o wide $(pkg-config --libs libpcre2-32)
+            readelf -d wide | grep 'Shared library: \[libpcre2-32.so.0\]' >/dev/null
+            readelf -V -W wide | grep 'Name: PCRE2_10.47' >/dev/null
+            ./wide
+
+  - name: cg-pcre2-libpcre2-posix-3
+    description: cg-pcre2's POSIX wrapper as libpcre2-posix.so.3, the file set of libpcre2-posix-3
+    # Swaps with libpcre2-posix-3 as cg-pcre2-libpcre2-8-0 does with
+    # libpcre2-8-0.
+    dependencies:
+      provider-priority: 200
+      provides:
+        - libpcre2-posix-3=0.${{package.version}}
+      replaces:
+        - libpcre2-posix-3
+      runtime:
+        # The wrapper calls the engine through libpcre2-8.so.0 (DT_NEEDED,
+        # design 4.8): pin it to this build's.
+        - cg-pcre2-libpcre2-8-0=${{package.full-version}}
+    pipeline:
+      - runs: |
+          mkdir -p "${{targets.subpkgdir}}/usr/lib"
+          mv "${{targets.destdir}}"/usr/lib/libpcre2-posix.so.3* "${{targets.subpkgdir}}/usr/lib/"
+    test:
+      environment:
+        contents:
+          packages:
+            - binutils
+            - build-base
+            - cg-pcre2-dev
+            - pkgconf
+      pipeline:
+        - uses: test/tw/ldd-check
+        - name: SONAME, version nodes, DT_NEEDED libpcre2-8.so.0
+          runs: |
+            set -eux
+            so=/usr/lib/libpcre2-posix.so.3
+            [ "$(readlink "$so")" = libpcre2-posix.so.3.0.9 ]
+            readelf -d "$so" | grep 'Library soname: \[libpcre2-posix.so.3\]' >/dev/null
+            readelf -d "$so" | grep 'Shared library: \[libpcre2-8.so.0\]' >/dev/null
+            for v in PCRE2_10.47 PCRE2_10.48 PCRE2_10.49; do
+              readelf -V -W "$so" | grep "Name: $v" >/dev/null
+            done
+            for f in regcomp regexec regerror regfree; do
+              readelf --dyn-syms -W "$so" | grep " pcre2_$f@@PCRE2_10.47$" >/dev/null
+            done
+            # Its engine calls bind to libpcre2-8.so.0's PCRE2_10.47 node.
+            readelf --dyn-syms -W "$so" | grep ' pcre2_compile_8@PCRE2_10.47 ' >/dev/null
+        - name: A program built with pkg-config's flags calls regcomp and regexec
+          runs: |
+            set -eux
+            cat > posix.c <<'EOF'
+            #include <pcre2posix.h>
+            #include <stdio.h>
+            int main(void) {
+                regex_t re;
+                regmatch_t m[2];
+                if (regcomp(&re, "b(c+)d", REG_EXTENDED) != 0) return 2;
+                if (re.re_nsub != 1) return 3;
+                int rc = regexec(&re, "abccde", 2, m, 0);
+                if (rc != 0) return 4;
+                printf("%d-%d %d-%d\n", (int)m[0].rm_so, (int)m[0].rm_eo,
+                       (int)m[1].rm_so, (int)m[1].rm_eo);
+                if (m[0].rm_so != 1 || m[0].rm_eo != 5) return 5;
+                if (m[1].rm_so != 2 || m[1].rm_eo != 4) return 6;
+                if (regexec(&re, "xyz", 0, NULL, 0) != REG_NOMATCH) return 7;
+                regfree(&re);
+                return 0;
+            }
+            EOF
+            cc -Wall -Wextra -Werror $(pkg-config --cflags libpcre2-posix) posix.c -o posix $(pkg-config --libs libpcre2-posix)
+            readelf -d posix | grep 'Shared library: \[libpcre2-posix.so.3\]' >/dev/null
+            readelf -V -W posix | grep 'Name: PCRE2_10.47' >/dev/null
+            ./posix
+
+  - name: cg-pcre2-dev
+    description: cg-pcre2 headers, link names, pkg-config files and pcre2-config, the file set of pcre2-dev without its static archives
+    # No static archives yet (#1621). Swaps with pcre2-dev as the
+    # libraries do. melange would version the pc: and cmd: names at this
+    # package's version (0.1.0); they carry the release the .pc files and
+    # pcre2-config report instead, as pcre2-dev's do. apk compares the
+    # provided versions before provider-priority, and pcre2-dev's 10.49-rN
+    # sorts above 10.49, so these names still resolve to Wolfi's pcre2-dev
+    # (and its libraries) unless cg-pcre2-dev is asked for by name.
+    options:
+      no-provides: true
+    dependencies:
+      provider-priority: 200
+      provides:
+        - pcre2-dev=0.${{package.version}}
+        - pc:libpcre2-8=${{vars.pcre2-version}}
+        - pc:libpcre2-16=${{vars.pcre2-version}}
+        - pc:libpcre2-32=${{vars.pcre2-version}}
+        - pc:libpcre2-posix=${{vars.pcre2-version}}
+        - cmd:pcre2-config=${{vars.pcre2-version}}
+      replaces:
+        - pcre2-dev
+      runtime:
+        - cg-pcre2-libpcre2-8-0=${{package.full-version}}
+        - cg-pcre2-libpcre2-16-0=${{package.full-version}}
+        - cg-pcre2-libpcre2-32-0=${{package.full-version}}
+        - cg-pcre2-libpcre2-posix-3=${{package.full-version}}
+    pipeline:
+      - uses: split/dev
+    test:
+      environment:
+        contents:
+          packages:
+            - binutils
+            - build-base
+            - pkgconf
+      pipeline:
+        - uses: test/tw/ldd-check
+          with:
+            packages: cg-pcre2-libpcre2-8-0 cg-pcre2-libpcre2-16-0 cg-pcre2-libpcre2-32-0 cg-pcre2-libpcre2-posix-3
+        - uses: test/pkgconf
+        - name: pkg-config and pcre2-config print what pcre2-dev's do
+          runs: |
+            set -eux
+            [ "$(readlink /usr/lib/libpcre2-8.so)" = libpcre2-8.so.0.16.1 ]
+            [ "$(pkg-config --modversion libpcre2-8)" = "${{vars.pcre2-version}}" ]
+            [ "$(pkg-config --libs --cflags libpcre2-8)" = "-lpcre2-8" ]
+            [ "$(pcre2-config --version)" = "${{vars.pcre2-version}}" ]
+            [ "$(pcre2-config --libs8)" = "-lpcre2-8" ]
+            [ "$(pcre2-config --prefix)" = /usr ]
+            [ -z "$(pcre2-config --cflags)" ]
+            [ "$(readlink /usr/lib/libpcre2-posix.so)" = libpcre2-posix.so.3.0.9 ]
+            [ "$(pkg-config --modversion libpcre2-posix)" = "${{vars.pcre2-version}}" ]
+            [ "$(pkg-config --libs --cflags libpcre2-posix)" = "-DPCRE2POSIX_SHARED -lpcre2-posix" ]
+            [ "$(pkg-config --static --libs --cflags libpcre2-posix)" = "-DPCRE2POSIX_SHARED -lpcre2-posix -lpcre2-8 -pthread -lpthread" ]
+            [ "$(pcre2-config --libs-posix)" = "-lpcre2-posix -lpcre2-8" ]
+            [ "$(pcre2-config --cflags-posix)" = "-DPCRE2POSIX_SHARED" ]
+            for w in 16 32; do
+              [ "$(readlink /usr/lib/libpcre2-$w.so)" = libpcre2-$w.so.0.16.1 ]
+              [ "$(pkg-config --modversion libpcre2-$w)" = "${{vars.pcre2-version}}" ]
+              [ "$(pkg-config --libs --cflags libpcre2-$w)" = "-lpcre2-$w" ]
+              [ "$(pkg-config --static --libs libpcre2-$w)" = "-lpcre2-$w -pthread -lpthread" ]
+              [ "$(pcre2-config --libs$w)" = "-lpcre2-$w" ]
+            done
+            # Negative: an unknown option prints the usage, on stderr. The
+            # usage is captured first: the test shell runs with pipefail, so
+            # piping the failing command into grep would fail the step.
+            [ -z "$(pcre2-config --libs64 2>/dev/null || true)" ]
+            usage=$(pcre2-config --libs64 2>&1 || true)
+            printf '%s\n' "$usage" | grep -q '^Usage: pcre2-config '
+            ! pcre2-config --libs64 2>/dev/null
+        - name: A program built with pkg-config's flags loads cg-pcre2
+          runs: |
+            set -eux
+            cat > version.c <<'EOF'
+            #define PCRE2_CODE_UNIT_WIDTH 8
+            #include <pcre2.h>
+            #include <stdio.h>
+            #include <string.h>
+            int main(void) {
+                char buf[64];
+                if (pcre2_config(PCRE2_CONFIG_VERSION, buf) <= 0) return 2;
+                printf("%s\n", buf);
+                return strstr(buf, "(cg)") ? 0 : 1;
+            }
+            EOF
+            cc -Wall -Wextra -Werror $(pkg-config --cflags libpcre2-8) version.c -o version $(pkg-config --libs libpcre2-8)
+            readelf -V -W version | grep 'Name: PCRE2_10.47' >/dev/null
+            ./version
+
+test:
+  environment:
+    contents:
+      packages:
+        - apk-tools
+        - binutils
+        - grep
+  pipeline:
+    - uses: test/tw/ldd-check
+      with:
+        packages: cg-pcre2-libpcre2-8-0
+    - name: Wolfi's grep runs on cg-pcre2's libpcre2-8.so.0
+      runs: |
+        set -eux
+        real=$(readlink -f /usr/lib/libpcre2-8.so.0)
+        [ "$(apk info -qW "$real")" = cg-pcre2-libpcre2-8-0 ]
+        v=$(grep -V)
+        case $v in *'(cg)'*) ;; *) echo "$v"; exit 1 ;; esac
+        [ "$(echo 'alpha 12-34' | grep -oP '\d+(?=-)')" = 12 ]
+
+update:
+  enabled: false
+  exclude-reason: draft; no release tags yet, and publishing is post-MVP (#68)

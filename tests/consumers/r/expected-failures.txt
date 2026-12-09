@@ -1,0 +1,6 @@
+# Test ids from run.sh (<script>.R for a whole script, <script>.R:<line>
+# for a perl = TRUE expression of reg-tests-1*.R) that fail today, one per
+# line, each with its reason. ci/consumers.sh fails on a failure not listed
+# here and prints a NOTICE for a listed one that passed: remove its line
+# then. A failure is a difference from the same run on Wolfi's libpcre2-8,
+# so nothing that fails there can be listed. None today.

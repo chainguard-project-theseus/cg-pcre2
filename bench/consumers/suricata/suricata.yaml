@@ -1,0 +1,41 @@
+%YAML 1.1
+---
+# bench/consumers/suricata/suricata.yaml: fast.log only, and memcaps large
+# enough that no flow of the capture is dropped.
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16]"
+    EXTERNAL_NET: "any"
+  port-groups:
+    HTTP_PORTS: "80"
+outputs:
+  - fast:
+      enabled: yes
+      filename: fast.log
+      append: no
+stats:
+  enabled: no
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          request-body-limit: 100kb
+          response-body-limit: 100kb
+flow:
+  memcap: 1gb
+  hash-size: 262144
+  prealloc: 10000
+stream:
+  memcap: 2gb
+  checksum-validation: yes
+  reassembly:
+    memcap: 4gb
+detect:
+  profile: medium

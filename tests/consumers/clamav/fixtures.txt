@@ -1,0 +1,42 @@
+# The clamscan differential (README.md): one fixture file per line,
+# <name> TAB <signatures from pcre.ldb it must trigger on Wolfi's libpcre2-8,
+# or -> TAB <content, printf %b>. run.sh writes each file, scans them all
+# with `clamscan --allmatch -d pcre.ldb` on the system libpcre2-8 and on
+# cg-pcre2, and reports diff/<name> for each file whose result differs.
+caseless.txt	CaseLess	x union ALL Select y\n
+caseless-neg.txt	-	union all from\n
+dotall.txt	DotAll	BEGIN\nline\nEND\n
+dotall-oneline.txt	DotAll NoDotAll	BEGIN x END\n
+multiline.txt	Multiline	a\nkey=123\nb\n
+multiline-neg.txt	-	a key=123 b\n
+extended.txt	Extended	eval ( base64_decode('aGk='));\n
+backref.txt	Backref	quote"abc"\n
+backref-neg.txt	-	quote"abc'\n
+lookahead.txt	Lookahead	password\n
+lookahead-neg.txt	-	passport\n
+lookbehind.txt	Lookbehind	run.exe now\n
+neglookbehind.txt	Lookbehind NegLookbehind	c:\\cmd.exe\n
+neglookbehind-neg.txt	Lookbehind	xcmd.exe\n
+named.txt	Named	id=1234&k=1234\n
+named-neg.txt	-	id=1234&k=1235\n
+atomic.txt	Atomic	the string aaab is here\n
+possessive.txt	Possessive	the string xxxy is here\n
+recursion.txt	Recursion	((a)(b))\n
+conditional.txt	Conditional	tag<abc>\n
+conditional-else.txt	Conditional	some tagabc here\n
+conditional-neg.txt	-	tag<abc\n
+hexbytes.bin	HexBytes	MZ\001\002\220\000rest of it\n
+global3.txt	Global	ip=1.2.3.4 ip=5.6.7.8 ip=9.9.9.9\n
+global2.txt	-	ip=1.2.3.4 ip=5.6.7.8\n
+anchored.gif	Anchored	GIF89a\001\000\001\000\n
+anchored-neg.txt	-	xGIF89a\n
+encompass.txt	Encompass	..head1\n
+encompass-neg.txt	-	........................................head1\n
+class.txt	Class	token=QUJDREVGR0hJSktMTU5PUA==\n
+alternation.txt	Alternation	GET http://evil.example.ru/gate.php\n
+alternation-neg.txt	-	GET http://example.com/gate.php\n
+wordboundary.txt	WordBoundary	a cat sat\n
+wordboundary-neg.txt	-	concatenate\n
+lazy.txt	Lazy	<script>\nalert(1)\n</SCRIPT>\n
+backtrack.txt	-	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac\n
+combo.txt	CaseLess Lookahead WordBoundary	password: union all select * -- the cat\n

@@ -1,0 +1,6 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+libsepol-dev  # sefcontext_compile links libsepol
+pkgconf       # libselinux's Makefile finds libpcre2-8 with pkg-config
+libpcre2-8-0  # the system libpcre2-8 the reference and cases 2 and 4 use
+bzip2         # unpacks the refpolicy tarball
+binutils      # readelf

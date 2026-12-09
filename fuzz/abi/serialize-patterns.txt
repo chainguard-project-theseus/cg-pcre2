@@ -1,0 +1,42 @@
+# Regexes in the style of a file_contexts spec, written for these seeds
+# (fuzz/abi/README.md, "The serialize target"). libselinux anchors each
+# spec as ^SPEC$ and compiles it with PCRE2_DOTALL; serialize-seeds.c does
+# the same. One per line; # starts a comment line.
+/
+/.*
+/bin(/.*)?
+/usr/bin/[^/]+
+/usr/s?bin/sshd
+/usr/lib(64)?/systemd/system(/.*)?
+/usr/lib/systemd/systemd-[^/]*
+/etc/(passwd|group|shadow|gshadow)[-+]?
+/etc/ssh/ssh_host_.*_key(\.pub)?
+/etc/rc\.d/init\.d/.*
+/var/run/[^/]*\.pid
+/var/log/.*\.log(\.[0-9]+)?(\.gz)?
+/var/lib/(mysql|pgsql)(/.*)?
+/var/spool/cron/[^/]+
+/home/[^/]+/\.ssh(/.*)?
+/home/[^/]+/\.cache(/.*)?
+/root/\.[^/]*rc
+/dev/tty[0-9]*
+/dev/(sd|vd|nvme)[a-z0-9]+(p[0-9]+)?
+/dev/pts(/.*)?
+/proc/[0-9]+/.*
+/sys/fs/cgroup(/.*)?
+/tmp/\.X11-unix(/.*)?
+/opt/[^/]+/bin/.*\.sh
+/srv/www(/.*)?/cgi-bin(/.*)?
+/usr/share/doc/.+\.(txt|md|html?)
+/usr/lib/python3\.[0-9]+/site-packages(/.*)?
+/lib/modules/[^/]+/kernel/.*\.ko(\.xz|\.zst)?
+/run/user/[0-9]+(/.*)?
+/var/cache/(apt|dnf|yum)(/.*)?
+/usr/local/(s)?bin/[^/]*
+/etc/selinux/([^/]*/)?contexts(/.*)?
+/media/[^/]*
+/mnt(/[^/]*)?
+/usr/(.*/)?lib(64)?/[^/]*\.so(\.[^/]*)*
+/var/www/html/.*\.(php[0-9]?|cgi)
+/nfs/[a-z]+/(?:[^/]+/){1,3}data
+/data/[[:alnum:]_-]+/\d{4}-\d{2}-\d{2}/.*

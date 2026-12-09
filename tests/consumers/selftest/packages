@@ -1,0 +1,4 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+grep          # GNU grep, linked against libpcre2-8
+libpcre2-8-0  # the system libpcre2-8, for the loaded-system negative test
+binutils      # readelf

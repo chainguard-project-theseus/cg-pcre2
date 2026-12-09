@@ -1,0 +1,15 @@
+# Exim filter lines for `exim -bf` on message.eml (README.md), one per
+# line: `ID<TAB>FILTER`. `matches` compiles its regex with pcre2_compile
+# and sets $1... from the captures. In a quoted filter string \\\\ is one
+# backslash in the regex and \\$ a dollar.
+filter-subject-captures	if $h_subject: matches "^\\\\[(\\\\w+)\\\\]\\\\s+(\\\\w+)\\\\s+(\\\\w+)\\\\s+(\\\\d+)\\$" then save /tmp/$1-$2-$3-$4 endif
+filter-from-caseless	if $h_from: matches "(?i)alice@EXAMPLE\\\\.ORG" then save /tmp/from-alice endif
+filter-from-nomatch	if $h_from: matches "^bob" then save /tmp/bad else save /tmp/not-bob endif
+filter-does-not-match	if $h_to: does not match "@other\\\\." then save /tmp/to-ok endif
+filter-message-id	if $h_message-id: matches "^<(\\\\d{8})(\\\\d+)\\\\.(\\\\d+)@([^>]+)>" then save /tmp/$1/$2/$3/$4 endif
+filter-body	if $message_body matches "(?s)secret word is (\\\\w+).*Order #(\\\\d+)" then save /tmp/word-$1-$2 endif
+filter-nested-captures	if $h_subject: matches "((\\\\w)(\\\\w+))\\\\s+(\\\\d)" then save /tmp/$1-$2-$3-$4 endif
+filter-received	if $h_received: matches "\\\\[(\\\\d+(?:\\\\.\\\\d+){3})\\\\]" then save /tmp/ip-$1 endif
+filter-utf	if $h_subject: matches "(*UTF)^\\\\[\\\\p{Lu}+\\\\]" then save /tmp/utf endif
+filter-lookaround	if $h_subject: matches "(?<=\\\\] )\\\\w+(?= watches)" then save /tmp/lookaround endif
+filter-error	if $h_subject: matches "(unclosed" then save /tmp/bad endif

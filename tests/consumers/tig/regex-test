@@ -1,0 +1,64 @@
+#!/bin/sh
+# tests/consumers/tig/regex-test: a tig test (test/tools/libtest.sh) that
+# run.sh copies into tig's tree as test/cg-pcre2/regex-test and runs once per
+# library, comparing what it leaves in test/tmp/cg-pcre2/regex-test/. It has
+# no assertions of its own: the system libpcre2-posix is the reference.
+#
+#   search.*   every case in $TIG_REGEX_CASES (cases.txt), searched with
+#              `:/` from the top of the main view of repo-one, then
+#              find-next: <id>.view and <id>.next.view are tig's
+#              save-view dumps, whose Position line is the selected
+#              commit. An invalid pattern leaves the position alone, and
+#              count.c logs regerror's message (file descriptor 9).
+#   colors.*   tigrc `color "/.../"` rules, compiled with regcomp when tig
+#              starts: the valid ones type the log view's lines
+#              (log.view), the invalid ones put regerror's message in the
+#              warning on stderr.
+
+. libtest.sh
+. libgit.sh
+
+export LINES=60
+export COLUMNS=120
+
+git_clone 'repo-one'
+
+# tig's script reads ^X as a control key, so a pattern with ^ is searched
+# through a key binding instead: `bind main <Fn> :/PATTERN` in the tigrc.
+steps=
+binds=
+fkey=0
+while IFS='	' read -r id icase pattern; do
+	case $id in '' | '#'*) continue ;; esac
+	case $pattern in
+	*^*)
+		fkey=$((fkey + 1))
+		[ "$fkey" -le 16 ] || die "regex-test: more than 16 patterns with ^"
+		binds="$binds
+bind main <F$fkey> :/$pattern"
+		search="<F$fkey>" ;;
+	*) search=":/$pattern" ;;
+	esac
+	steps="$steps
+:set ignore-case = $icase
+:0
+$search
+:save-view $id.view
+:find-next
+:save-view $id.next.view"
+done < "$TIG_REGEX_CASES"
+
+tigrc <<TIGRC
+color "/^    Commit [0-9]+ [AE]\$/" red default
+color "/^ [a-z]+ +[|] +[0-9]+ [+]+\$/" green default
+color "/(?i)^ +commit 1[0-9] c\$/" yellow default
+color "/(unclosed/" blue default
+color "/[z-a]/" blue default
+$binds
+TIGRC
+
+tig_script search "$steps"
+test_tig
+
+tig_script colors ':save-view log.view'
+test_tig log

@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/cg-pcre2-unicode",
+    "crates/cg-pcre2-syntax",
+    "crates/cg-pcre2",
+    "crates/cg-pcre2-capi",
+    "crates/cg-pcre2-testdata",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/chainguard-project-theseus/cg-pcre2"
+publish = false
+# The verified floor (CI's msrv check builds with it). The development
+# environment and CI's other checks use the Wolfi rust-1.99 stream.
+rust-version = "1.99"
+
+[workspace.dependencies]
+# Verus specifications and proofs (verus/README.md). Ghost code is erased
+# from ordinary builds; without default features vstd needs neither std
+# nor alloc. The Verus release must match this version exactly.
+vstd = { version = "=0.0.0-2026-11-01-0251", default-features = false }
+cg-pcre2-unicode = { path = "crates/cg-pcre2-unicode" }
+cg-pcre2-syntax = { path = "crates/cg-pcre2-syntax" }
+cg-pcre2 = { path = "crates/cg-pcre2" }
+
+# `unsafe_code` is not set here because cg-pcre2-capi needs it; every other
+# crate says `#![forbid(unsafe_code)]` at its root and ci/lint-unsafe.sh
+# checks that.
+[workspace.lints.rust]
+# Verus sets `verus_keep_ghost` while verifying, and Kani `kani` while it
+# checks the harnesses (verus/README.md); ci/fuzz.sh and ci/fuzz-diff.sh
+# build with `fuzzing`.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(verus_keep_ghost)", "cfg(kani)", "cfg(fuzzing)"] }
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+# CI runs clippy with -D warnings; these are on top of the default set.
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+panic = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+dbg_macro = "deny"
+
+[profile.dev]
+overflow-checks = true
+
+[profile.release]
+# Defense in depth for size arithmetic (design 6, cves.md INT): an overflow
+# panics, the C ABI layer catches it and returns PCRE2_ERROR_INTERNAL.
+overflow-checks = true
+debug-assertions = false
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+# Unwinding stays on: cg-pcre2-capi catches panics at every extern "C" entry
+# (design 5.3). Never set panic = "abort" here.
+panic = "unwind"

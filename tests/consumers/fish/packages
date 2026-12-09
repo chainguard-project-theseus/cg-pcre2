@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+pkgconf          # pcre2-sys finds libpcre2-8 and libpcre2-32 with pkg-config; without it, it builds its bundled copy
+libpcre2-32-0    # the system libpcre2-32 the baseline run uses
+gettext          # msgfmt: fish's default localize-messages feature builds its catalogs with it
+python3          # tests/test_driver.py and littlecheck.py
+binutils         # readelf
+posix-libc-utils # ldd
+diffutils        # `diff`, which four checks require
+git              # git.fish and the git prompt checks

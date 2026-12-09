@@ -1,0 +1,41 @@
+# The fuzz harness (design 8, ci/fuzz.sh). Its own workspace, so the main
+# workspace's `cargo test`/`clippy` never build libFuzzer. It builds with the
+# stable toolchain: ci/fuzz.sh adds the SanitizerCoverage flags cargo-fuzz
+# would (all stable `-C` options), so no nightly and no cargo-fuzz are needed.
+[package]
+name = "cg-pcre2-fuzz"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# `test-util`: the memoization switch (`vm::memo::set_mode`, `take_stats`)
+# the harness compares the matcher under.
+cg-pcre2 = { path = "../crates/cg-pcre2", features = ["test-util"] }
+cg-pcre2-testdata = { path = "../crates/cg-pcre2-testdata" }
+libfuzzer-sys = "0.4"
+
+# The fuzz target: libFuzzer provides `main`.
+[[bin]]
+name = "regex"
+path = "fuzz_targets/regex.rs"
+test = false
+doc = false
+
+# The 16/32-bit target (#216): Regex<u16> and Regex<u32>.
+[[bin]]
+name = "regex_wide"
+path = "fuzz_targets/regex_wide.rs"
+test = false
+doc = false
+
+[workspace]
+
+[profile.release]
+# Fuzzing wants the checks on: overflow is a finding, and debug_assert!s
+# (the engine's "every program verifies" among them) fire.
+overflow-checks = true
+debug-assertions = true
+debug = "line-tables-only"
+panic = "unwind"

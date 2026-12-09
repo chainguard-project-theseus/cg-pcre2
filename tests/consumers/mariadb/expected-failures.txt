@@ -1,0 +1,5 @@
+# Test ids from run.sh (mysql-test-run names) that fail today, one per
+# line, each with its reason. ci/consumers.sh fails on a failure not listed
+# here and prints a NOTICE for a listed one that passed: remove its line
+# then. run.sh runs the tests with Wolfi's libpcre2-8 first and prints
+# "baseline failures" (none today). None today.

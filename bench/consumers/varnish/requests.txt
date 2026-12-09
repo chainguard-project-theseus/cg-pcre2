@@ -1,0 +1,74 @@
+# bench/consumers/varnish/requests.txt: path, User-Agent, Cookie and
+# Accept-Language, tab-separated; a field of "-" sends no header.
+/	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	-	en-US,en;q=0.9
+/	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	zh-CN,zh;q=0.9
+/index.html?utm_source=news&utm_medium=email	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	pt-BR,pt;q=0.9
+/index.html?utm_source=news&utm_medium=email	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	SESS=c9f0f895fb98ab9159f51fd0297e236d	ja,en;q=0.5
+/api/v2/users/48213	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	fr-FR,fr;q=0.8
+/api/v2/users/48213	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	-	de-DE,de;q=0.9,en;q=0.5
+/api/v1/users/7/orders?limit=20&gclid=abc123	curl/8.10.1	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	en-US,en;q=0.9
+/api/v1/users/7/orders?limit=20&gclid=abc123	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	zh-CN,zh;q=0.9
+/api/v3/orders/3f2504e0-4f89-11d3-9a0c-0305e82c3301	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	pt-BR,pt;q=0.9
+/api/v3/orders/3f2504e0-4f89-11d3-9a0c-0305e82c3301	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	ja,en;q=0.5
+/api/v2/search?lang=en&q=red+shoes&fbclid=IwAR0	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	-	fr-FR,fr;q=0.8
+/api/v2/search?lang=en&q=red+shoes&fbclid=IwAR0	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	de-DE,de;q=0.9,en;q=0.5
+/api/v2/health	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	en-US,en;q=0.9
+/api/v2/health	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	SESS=c9f0f895fb98ab9159f51fd0297e236d	zh-CN,zh;q=0.9
+/products/garden-tools/hose-reel-2041.html	curl/8.10.1	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	pt-BR,pt;q=0.9
+/products/garden-tools/hose-reel-2041.html	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	-	ja,en;q=0.5
+/products/kitchen//	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	fr-FR,fr;q=0.8
+/products/kitchen//	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	de-DE,de;q=0.9,en;q=0.5
+/products/books/?utm_campaign=fall	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	en-US,en;q=0.9
+/products/books/?utm_campaign=fall	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	zh-CN,zh;q=0.9
+/blog/2026/10/regex-in-the-wild/	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	-	pt-BR,pt;q=0.9
+/blog/2026/10/regex-in-the-wild/	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	ja,en;q=0.5
+/news/2025/01/release-notes	curl/8.10.1	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	fr-FR,fr;q=0.8
+/news/2025/01/release-notes	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	SESS=c9f0f895fb98ab9159f51fd0297e236d	de-DE,de;q=0.9,en;q=0.5
+/blog/tag/performance?page=3	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	en-US,en;q=0.9
+/blog/tag/performance?page=3	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	-	zh-CN,zh;q=0.9
+/news/category/security/	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	pt-BR,pt;q=0.9
+/news/category/security/	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	ja,en;q=0.5
+/static/css/main.css?v=9f86d081	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	fr-FR,fr;q=0.8
+/static/css/main.css?v=9f86d081	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	de-DE,de;q=0.9,en;q=0.5
+/static/js/app.js	curl/8.10.1	-	en-US,en;q=0.9
+/static/js/app.js	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	zh-CN,zh;q=0.9
+/img/logo.png	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	pt-BR,pt;q=0.9
+/img/logo.png	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	SESS=c9f0f895fb98ab9159f51fd0297e236d	ja,en;q=0.5
+/img/hero.webp?utm_source=x	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	fr-FR,fr;q=0.8
+/img/hero.webp?utm_source=x	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	-	de-DE,de;q=0.9,en;q=0.5
+/fonts/inter.woff2	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	en-US,en;q=0.9
+/fonts/inter.woff2	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	zh-CN,zh;q=0.9
+/cart	curl/8.10.1	SESS=c9f0f895fb98ab9159f51fd0297e236d	pt-BR,pt;q=0.9
+/cart	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	ja,en;q=0.5
+/checkout/payment?mc_cid=55&mc_eid=66	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	-	fr-FR,fr;q=0.8
+/checkout/payment?mc_cid=55&mc_eid=66	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	de-DE,de;q=0.9,en;q=0.5
+/account/login	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	en-US,en;q=0.9
+/account/login	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	SESS=c9f0f895fb98ab9159f51fd0297e236d	zh-CN,zh;q=0.9
+/account/orders/1234	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	pt-BR,pt;q=0.9
+/account/orders/1234	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	-	ja,en;q=0.5
+/search?q=varnish+regsub&utm_term=cache	curl/8.10.1	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	fr-FR,fr;q=0.8
+/search?q=varnish+regsub&utm_term=cache	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	de-DE,de;q=0.9,en;q=0.5
+/search?page=2&q=pcre	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	en-US,en;q=0.9
+/search?page=2&q=pcre	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	zh-CN,zh;q=0.9
+/wp-login.php	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	-	pt-BR,pt;q=0.9
+/wp-login.php	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	ja,en;q=0.5
+/xmlrpc.php	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	fr-FR,fr;q=0.8
+/xmlrpc.php	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	SESS=c9f0f895fb98ab9159f51fd0297e236d	de-DE,de;q=0.9,en;q=0.5
+/sitemap-3.xml	curl/8.10.1	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	en-US,en;q=0.9
+/sitemap-3.xml	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	-	zh-CN,zh;q=0.9
+/robots.txt	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	pt-BR,pt;q=0.9
+/robots.txt	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	ja,en;q=0.5
+/de/produkte/gartenschlauch	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	fr-FR,fr;q=0.8
+/de/produkte/gartenschlauch	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	de-DE,de;q=0.9,en;q=0.5
+/fr//accueil/index.php	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	-	en-US,en;q=0.9
+/fr//accueil/index.php	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	zh-CN,zh;q=0.9
+/about-us	curl/8.10.1	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	pt-BR,pt;q=0.9
+/about-us	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	SESS=c9f0f895fb98ab9159f51fd0297e236d	ja,en;q=0.5
+/contact?ref=footer&utm_source=a&utm_medium=b&utm_campaign=c	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	fr-FR,fr;q=0.8
+/contact?ref=footer&utm_source=a&utm_medium=b&utm_campaign=c	Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148	-	de-DE,de;q=0.9,en;q=0.5
+/downloads/file.tar.gz	Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	en-US,en;q=0.9
+/downloads/file.tar.gz	Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1	_ga=GA1.2.1234567890.1700000000; _gid=GA1.2.987654321.1700000000	zh-CN,zh;q=0.9
+/products/books/novel-the-long-road-77.html?fbclid=xyz&gclid=abc	Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36	SESS=c9f0f895fb98ab9159f51fd0297e236d	pt-BR,pt;q=0.9
+/products/books/novel-the-long-road-77.html?fbclid=xyz&gclid=abc	Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)	SESS=8f14e45fceea167a5a36dedd4bea2543; _ga=GA1.2.55.66; has_js=1	ja,en;q=0.5
+/api/v1/users/abc	curl/8.10.1	-	fr-FR,fr;q=0.8
+/api/v1/users/abc	Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0	_fbp=fb.1.1700000000.42; __utma=1.2.3.4.5.6; cart=7	de-DE,de;q=0.9,en;q=0.5

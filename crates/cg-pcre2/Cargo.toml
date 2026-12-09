@@ -1,0 +1,66 @@
+[package]
+name = "cg-pcre2"
+description = "Memory-safe PCRE2-compatible regex engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cg-pcre2-syntax.workspace = true
+cg-pcre2-unicode.workspace = true
+# `alloc`: vstd's `Vec` specifications, which the proofs use.
+vstd = { workspace = true, features = ["alloc"] }
+# The linear-time engine (design 4.4, design 6 rule 1): vetted
+# dependencies, pinned exactly; review every update. cg-pcre2 builds the Hir
+# itself, so regex-syntax's parser and Unicode tables stay out.
+regex-automata = { version = "=0.4.18", default-features = false, features = ["std", "syntax", "meta", "nfa-pikevm", "nfa-backtrack", "hybrid", "dfa-onepass", "perf-inline", "perf-literal"] }
+regex-syntax = { version = "=0.8.11", default-features = false, features = ["std"] }
+# The driver's start-of-match scans (#184), as upstream's `memchr`: a vetted
+# dependency (design 6 rule 1, design 9) that regex-automata already pulls
+# in, pinned exactly to the version it resolves to; review every update.
+memchr = { version = "=2.8.3", default-features = false, features = ["std"] }
+# The driver's literal prefilters (#187): leftmost-first prefix sets with
+# the packed Teddy searcher, or the automaton where Teddy is unavailable.
+# Vetted (design 6 rule 1, design 9), already pulled in by regex-automata,
+# pinned exactly to the version it resolves to; review every update.
+aho-corasick = { version = "=1.1.5", default-features = false, features = ["std", "perf-literal"] }
+
+[dev-dependencies]
+# The linear engine's differential test reads upstream's testinput files.
+cg-pcre2-testdata = { path = "../cg-pcre2-testdata" }
+# This crate's own integration tests (tests/) use its test switches, which
+# only the `test-util` feature builds.
+cg-pcre2 = { path = ".", features = ["test-util"] }
+
+[features]
+# For tests only (cg-pcre2-capi's, this crate's own tests/ and the fuzz
+# harness enable it): `Regex::for_tests`, a program-less Regex for testing
+# the layers above the engine, and the test switches (`without_prefilter`,
+# `driver::without_boundary_skip`, `driver::run_traced`,
+# `vm::memo::set_mode` and `take_stats`), which a shipped build replaces
+# with their constant answers.
+test-util = []
+# The backtracking JIT makes its code on the second match call that asks,
+# as before #2347's make gate (`vm::bt::bt_ask`, docs/jit.md 3.7). Only for
+# the differential harnesses (ci/fuzz-diff.sh, ci/conformance-diff.sh),
+# whose few calls a pattern would otherwise rarely reach `MAKE_WORK`;
+# answers are the same either way. Never in a shipped build.
+bt-eager = []
+# The hardened limits profile (design 7): lower MATCH_LIMIT, DEPTH_LIMIT
+# and HEAP_LIMIT defaults in `cg_pcre2::defaults`, as upstream's configure
+# --with-*-limit options. pcre2_config reports them.
+hardened = []
+# x86-64 native code (docs/jit.md section 2.5): on x86-64, the linear and
+# backtracking encoders also place their code as x86-64 bytes, which the
+# C API maps with its `x86-jit` feature. Not a default of this crate, which
+# maps no code itself; the C API's default turns it on.
+x86-jit = []
+
+[package.metadata.verus]
+verify = true
+
+[lints]
+workspace = true

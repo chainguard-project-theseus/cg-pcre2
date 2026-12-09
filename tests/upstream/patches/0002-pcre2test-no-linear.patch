@@ -1,0 +1,22 @@
+pcre2test: hide CG_PCRE2_EXTRA_NO_LINEAR in /I output (cg-pcre2)
+
+Applied by ci/conformance.sh after 0001. With CG_PCRE2_NO_LINEAR set,
+cg-pcre2-shim.h compiles every pattern with CG_PCRE2_EXTRA_NO_LINEAR (ABI-013), so
+testinput15's limit tests run on the backtracking matcher. That bit is not
+libpcre2's, so "Extra options:" leaves it out.
+
+Regenerate with `diff -ruN` from 0001-patched to edited copies of
+tests/upstream/src (README.md).
+
+--- a/pcre2test_inc.h
++++ b/pcre2test_inc.h
+@@ -1546,6 +1546,9 @@
+       }
+     }
+ 
++  /* cg-pcre2: CG_PCRE2_NO_LINEAR adds cg-pcre2's own bit (cg-pcre2-shim.h, ABI-013);
++  libpcre2 has no such bit to show. */
++  extra_options &= ~CG_PCRE2_EXTRA_NO_LINEAR;
+   if (extra_options != 0)
+     show_compile_extra_options(clr_none, extra_options, "Extra options:", "\n");
+ 

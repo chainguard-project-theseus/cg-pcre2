@@ -1,0 +1,10 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils          # readelf
+libapr-dev        # httpd's APR
+apr-util-dev      # and APR-util
+pkgconf           # mod_auth_openidc's configure
+openssl-dev       # its crypto
+curl-dev          # its HTTP client
+jansson-dev       # its JSON
+cjose-dev         # its JOSE
+check-dev         # libcheck, for its unit tests

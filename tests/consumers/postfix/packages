@@ -1,0 +1,2 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+m4   # postconf's build generates its parameter tables with m4

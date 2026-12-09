@@ -1,0 +1,17 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+# OpenSCAP's required build dependencies, as in Wolfi's build; the
+# optional ones (rpm, dbus, ldap, python, ...) stay out.
+cmake
+libxml2-dev
+libxslt-dev
+xmlsec-dev
+xmlsec-openssl  # libxmlsec1-openssl.so (without it the link picks the static .a)
+openssl-dev
+libgcrypt-dev
+curl-dev
+libxml2-utils   # xmllint: the tests check results with it
+perl            # XML::XPath and the tests' xmldiff.pl
+perl-xml-parser # XML::XPath's parser
+bash            # the tests and the build tree's run wrapper are bash scripts
+diffutils
+binutils        # readelf

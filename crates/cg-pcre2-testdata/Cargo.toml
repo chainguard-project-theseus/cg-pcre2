@@ -1,0 +1,21 @@
+[package]
+name = "cg-pcre2-testdata"
+description = "Rust-side runner for upstream PCRE2 testinput files against the safe cg-pcre2 API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+rust-version.workspace = true
+
+[dependencies]
+cg-pcre2.workspace = true
+
+# Prints per-file counts on every `cargo test`; a libtest harness would
+# capture them.
+[[test]]
+name = "upstream"
+harness = false
+
+[lints]
+workspace = true

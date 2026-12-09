@@ -1,0 +1,11 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+cmake
+samurai          # ninja (/usr/bin/ninja), cmake's generator here, as in Wolfi's build
+bison            # the SQL parser
+ncurses-dev      # required by the client
+openssl-dev      # -DWITH_SSL=system
+zlib-dev         # -DWITH_ZLIB=system
+libaio-dev       # InnoDB's asynchronous I/O, as in Wolfi's build
+curl-dev         # checked for by configure
+perl             # mysql-test-run
+binutils         # readelf

@@ -1,0 +1,6 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+autoconf         # autoreconf: the git tag has no configure, as in Wolfi's build
+automake         # autoreconf
+ncurses-dev      # zsh's terminal library, as in Wolfi's build
+binutils         # readelf
+glibc-locale-en  # en_US.UTF-8: V07pcre.ztst's multibyte cases need a UTF-8 locale

@@ -1,0 +1,20 @@
+# Test ids from run.sh (textfilecontent54 test script names) that fail
+# today, one per line, each with its reason. ci/consumers.sh fails on a
+# failure not listed here and prints a NOTICE for a listed one that
+# passed: remove its line then.
+# A test whose script asserts its OVAL definitions' results carries both
+# answers, NAME:WANT>GOT (#1459): the results the script wants, which are
+# libpcre2's answer, and the ones oscap printed when run.sh ran the
+# failed test again on cg-pcre2, only when both runs were assertion
+# failures (exit value 1 to 127, not a signal). So a listed line pins the pair: another
+# answer from cg-pcre2 is an unlisted id, and a pinned line whose id does
+# not appear fails the instance. Pairs observed on x86_64 (the consumers
+# check runs there); expected to hold on arm64, WANT being the test's and
+# GOT cg-pcre2's, but no arm64 run backs that yet (#939).
+# Documented deviation. The test's pattern, (?:[^.]|\.\s)* between audit
+# rule literals, is regular, so cg-pcre2 runs it on the linear-time engine
+# (ABI-013): the match completes and the definition is true, where
+# libpcre2 trips the depth limit openscap sets (pcre2_set_depth_limit) and
+# oscap reports error -21. run.sh's baseline run on Wolfi's libpcre2-8
+# passes it.
+test_recursion_limit:error>true # wants error -21 from the depth limit (definition result error); the match completes and the definition is true (ABI-013)

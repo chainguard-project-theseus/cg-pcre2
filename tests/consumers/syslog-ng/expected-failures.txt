@@ -1,0 +1,4 @@
+# Failing ids from run.sh (a case id from cases.txt whose output differs
+# between the system libpcre2-8 and cg-pcre2), one per line, each with its
+# reason. ci/consumers.sh fails on a failure not listed here and prints a
+# NOTICE for a listed one that passed: remove its line then.

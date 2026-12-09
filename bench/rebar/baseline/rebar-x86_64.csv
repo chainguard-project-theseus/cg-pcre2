@@ -1,0 +1,184 @@
+name,model,rebar_version,engine,engine_version,err,haystack_len,iters,total,median,mad,mean,stddev,min,max
+curated/01-literal/sherlock-en,count,0.1.0,pcre2,10.49 2026-09-28,,899232,20721,4.56s,144.70us,1.42us,144.72us,3.13us,136.80us,310.68us
+curated/01-literal/sherlock-en,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,899232,45636,4.56s,65.51us,91.00ns,65.67us,1.18us,64.71us,165.34us
+curated/01-literal/sherlock-en,count,0.1.0,pcre2/jit,10.49 2026-09-28,,899232,62732,4.56s,47.66us,153.00ns,47.75us,739.00ns,46.84us,74.33us
+curated/01-literal/sherlock-en,count,0.1.0,rust/regex,1.12.4,,899232,102384,4.61s,29.07us,69.00ns,29.23us,861.00ns,28.77us,90.25us
+curated/01-literal/sherlock-casei-en,count,0.1.0,pcre2,10.49 2026-09-28,,899232,2874,4.51s,1.04ms,6.89us,1.04ms,11.05us,1.01ms,1.11ms
+curated/01-literal/sherlock-casei-en,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,899232,17656,4.56s,169.53us,267.00ns,169.85us,1.53us,168.43us,199.39us
+curated/01-literal/sherlock-casei-en,count,0.1.0,pcre2/jit,10.49 2026-09-28,,899232,47045,4.56s,63.53us,434.00ns,63.69us,1.30us,60.91us,109.55us
+curated/01-literal/sherlock-casei-en,count,0.1.0,rust/regex,1.12.4,,899232,30257,4.56s,97.56us,534.00ns,99.09us,6.10us,96.70us,207.71us
+curated/01-literal/sherlock-ru,count,0.1.0,pcre2,10.49 2026-09-28,,1570556,3,5.06s,1.00s,13.55us,1.01s,6.61ms,1.00s,1.02s
+curated/01-literal/sherlock-ru,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1570556,4,5.06s,839.89ms,210.66us,839.94ms,286.09us,839.61ms,840.36ms
+curated/01-literal/sherlock-ru,count,0.1.0,pcre2/jit,10.49 2026-09-28,,1570556,49854,4.56s,59.87us,186.00ns,60.11us,1.42us,59.12us,142.03us
+curated/01-literal/sherlock-ru,count,0.1.0,rust/regex,1.12.4,,1570556,56976,4.56s,52.41us,147.00ns,52.58us,1.06us,50.83us,102.83us
+curated/01-literal/sherlock-casei-ru,count,0.1.0,pcre2,10.49 2026-09-28,,1570556,3,5.21s,1.03s,263.84us,1.03s,2.55ms,1.03s,1.04s
+curated/01-literal/sherlock-casei-ru,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1570556,4,5.26s,872.90ms,38.91us,872.94ms,109.97us,872.84ms,873.12ms
+curated/01-literal/sherlock-casei-ru,count,0.1.0,pcre2/jit,10.49 2026-09-28,,1570556,28649,4.56s,102.46us,710.00ns,104.64us,4.15us,100.36us,142.75us
+curated/01-literal/sherlock-casei-ru,count,0.1.0,rust/regex,1.12.4,,1570556,13640,4.56s,219.33us,2.27us,219.89us,4.08us,213.43us,337.18us
+curated/01-literal/sherlock-zh,count,0.1.0,pcre2,10.49 2026-09-28,,813478,182,4.56s,16.52ms,54.92us,16.52ms,90.34us,16.28ms,16.76ms
+curated/01-literal/sherlock-zh,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,813478,159,4.56s,18.95ms,76.29us,18.96ms,116.66us,18.65ms,19.24ms
+curated/01-literal/sherlock-zh,count,0.1.0,pcre2/jit,10.49 2026-09-28,,813478,134523,4.61s,22.19us,18.00ns,22.23us,471.00ns,22.08us,53.52us
+curated/01-literal/sherlock-zh,count,0.1.0,rust/regex,1.12.4,,813478,134702,4.61s,22.12us,42.00ns,22.20us,648.00ns,21.84us,95.34us
+curated/02-literal-alternate/sherlock-en,count,0.1.0,pcre2,10.49 2026-09-28,,899232,2586,4.51s,1.16ms,6.60us,1.16ms,10.88us,1.12ms,1.22ms
+curated/02-literal-alternate/sherlock-en,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,899232,22131,4.56s,135.19us,175.00ns,135.49us,1.28us,134.42us,168.88us
+curated/02-literal-alternate/sherlock-en,count,0.1.0,pcre2/jit,10.49 2026-09-28,,899232,4517,4.51s,663.62us,2.32us,664.15us,3.62us,658.86us,700.14us
+curated/02-literal-alternate/sherlock-en,count,0.1.0,rust/regex,1.12.4,,899232,34491,4.56s,86.54us,133.00ns,86.90us,1.17us,86.18us,112.13us
+curated/02-literal-alternate/sherlock-casei-en,count,0.1.0,pcre2,10.49 2026-09-28,,899232,479,4.56s,6.26ms,23.41us,6.27ms,43.21us,6.15ms,6.43ms
+curated/02-literal-alternate/sherlock-casei-en,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,899232,6107,4.51s,474.94us,12.91us,491.20us,56.16us,446.85us,875.95us
+curated/02-literal-alternate/sherlock-casei-en,count,0.1.0,pcre2/jit,10.49 2026-09-28,,899232,1913,4.51s,1.56ms,6.29us,1.57ms,15.22us,1.54ms,1.64ms
+curated/02-literal-alternate/sherlock-casei-en,count,0.1.0,rust/regex,1.12.4,,899232,8235,4.56s,364.19us,4.91us,364.26us,8.09us,351.31us,470.25us
+curated/02-literal-alternate/sherlock-ru,count,0.1.0,pcre2,10.49 2026-09-28,,1570556,3,6.11s,1.21s,191.95us,1.22s,2.00ms,1.21s,1.22s
+curated/02-literal-alternate/sherlock-ru,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1570556,3,5.26s,1.04s,1.60us,1.04s,1.62ms,1.04s,1.05s
+curated/02-literal-alternate/sherlock-ru,count,0.1.0,pcre2/jit,10.49 2026-09-28,,1570556,1827,4.51s,1.64ms,5.46us,1.64ms,14.94us,1.62ms,1.88ms
+curated/02-literal-alternate/sherlock-ru,count,0.1.0,rust/regex,1.12.4,,1570556,10935,4.56s,273.63us,1.24us,274.29us,2.89us,269.54us,318.63us
+curated/02-literal-alternate/sherlock-casei-ru,count,0.1.0,pcre2,10.49 2026-09-28,,1570556,3,6.56s,1.31s,1.54ms,1.31s,3.66ms,1.30s,1.31s
+curated/02-literal-alternate/sherlock-casei-ru,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1570556,3,5.76s,1.14s,711.16us,1.14s,708.93us,1.14s,1.14s
+curated/02-literal-alternate/sherlock-casei-ru,count,0.1.0,pcre2/jit,10.49 2026-09-28,,1570556,410,4.56s,7.32ms,21.88us,7.32ms,36.05us,7.20ms,7.46ms
+curated/02-literal-alternate/sherlock-casei-ru,count,0.1.0,rust/regex,1.12.4,,1570556,2591,4.56s,1.16ms,5.03us,1.16ms,7.73us,1.14ms,1.21ms
+curated/02-literal-alternate/sherlock-zh,count,0.1.0,pcre2,10.49 2026-09-28,,813478,26,4.66s,116.08ms,1.12ms,116.11ms,1.56ms,112.49ms,119.42ms
+curated/02-literal-alternate/sherlock-zh,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,813478,23,4.61s,131.38ms,196.16us,131.31ms,330.11us,130.61ms,131.95ms
+curated/02-literal-alternate/sherlock-zh,count,0.1.0,pcre2/jit,10.49 2026-09-28,,813478,7937,4.56s,377.39us,710.00ns,377.93us,2.13us,374.99us,435.45us
+curated/02-literal-alternate/sherlock-zh,count,0.1.0,rust/regex,1.12.4,,813478,43327,4.56s,68.95us,56.00ns,69.17us,1.02us,68.72us,98.89us
+curated/03-date/ascii,count-spans,0.1.0,pcre2,10.49 2026-09-28,,268796,11,5.06s,296.48ms,866.09us,296.24ms,1.44ms,292.75ms,297.69ms
+curated/03-date/ascii,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,268796,78,4.56s,38.70ms,22.27us,38.70ms,51.92us,38.60ms,38.98ms
+curated/03-date/ascii,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,268796,211,4.56s,14.27ms,18.93us,14.27ms,36.59us,14.16ms,14.59ms
+curated/03-date/ascii,count-spans,0.1.0,rust/regex,1.12.4,,268796,1406,4.51s,2.14ms,14.20us,2.13ms,25.63us,2.06ms,2.20ms
+curated/03-date/unicode,count-spans,0.1.0,pcre2,10.49 2026-09-28,,268796,2,5.71s,1.90s,24.24us,1.90s,24.24us,1.90s,1.90s
+curated/03-date/unicode,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,268796,4,5.41s,894.77ms,41.56us,894.60ms,342.43us,894.01ms,894.83ms
+curated/03-date/unicode,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,268796,137,4.56s,22.03ms,12.09us,22.03ms,23.43us,21.97ms,22.16ms
+curated/03-date/unicode,count-spans,0.1.0,rust/regex,1.12.4,,268796,1390,4.56s,2.16ms,21.97us,2.16ms,29.78us,2.08ms,2.33ms
+curated/03-date/compile-ascii,compile,0.1.0,pcre2,10.49 2026-09-28,,,18595,4.56s,152.44us,823.00ns,152.76us,1.83us,147.66us,177.47us
+curated/03-date/compile-ascii,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,422,4.56s,6.12ms,19.72us,6.12ms,90.56us,6.04ms,7.86ms
+curated/03-date/compile-ascii,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,2737,4.51s,901.67us,4.05us,936.27us,100.67us,890.69us,1.71ms
+curated/03-date/compile-ascii,compile,0.1.0,rust/regex,1.12.4,,,1856,4.51s,1.52ms,12.33us,1.52ms,30.50us,1.48ms,1.70ms
+curated/03-date/compile-unicode,compile,0.1.0,pcre2,10.49 2026-09-28,,,14374,4.56s,199.49us,1.05us,199.83us,2.19us,194.87us,248.06us
+curated/03-date/compile-unicode,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,1126,4.51s,2.63ms,14.11us,2.63ms,23.47us,2.56ms,2.76ms
+curated/03-date/compile-unicode,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,2020,4.51s,1.29ms,8.23us,1.33ms,125.92us,1.27ms,2.25ms
+curated/03-date/compile-unicode,compile,0.1.0,rust/regex,1.12.4,,,452,4.56s,6.30ms,91.54us,6.37ms,435.95us,6.13ms,9.22ms
+curated/04-ruff-noqa/real,grep-captures,0.1.0,pcre2,10.49 2026-09-28,,32514634,10,4.66s,303.53ms,2.23ms,302.78ms,3.12ms,297.01ms,306.09ms
+curated/04-ruff-noqa/real,grep-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,32514634,34,4.66s,83.15ms,145.72us,88.45ms,12.01ms,82.98ms,121.46ms
+curated/04-ruff-noqa/real,grep-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,32514634,42,4.66s,72.07ms,160.11us,72.31ms,622.27us,71.54ms,73.94ms
+curated/04-ruff-noqa/real,grep-captures,0.1.0,rust/regex,1.12.4,,32514634,123,4.61s,24.48ms,35.99us,24.50ms,91.12us,24.35ms,25.16ms
+curated/04-ruff-noqa/tweaked,grep-captures,0.1.0,pcre2,10.49 2026-09-28,,32514634,95,4.61s,31.65ms,45.91us,31.65ms,82.31us,31.46ms,31.94ms
+curated/04-ruff-noqa/tweaked,grep-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,32514634,37,4.71s,82.39ms,43.01us,82.53ms,464.65us,82.30ms,84.39ms
+curated/04-ruff-noqa/tweaked,grep-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,32514634,95,4.61s,29.47ms,146.62us,31.87ms,5.75ms,29.03ms,48.82ms
+curated/04-ruff-noqa/tweaked,grep-captures,0.1.0,rust/regex,1.12.4,,32514634,115,4.61s,26.22ms,35.57us,26.24ms,73.89us,26.12ms,26.48ms
+curated/04-ruff-noqa/compile-real,compile,0.1.0,pcre2,10.49 2026-09-28,,,1000000,4.09s,1.53us,21.00ns,1.55us,255.00ns,1.43us,49.37us
+curated/04-ruff-noqa/compile-real,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,33402,4.56s,36.24us,462.00ns,36.52us,1.37us,34.37us,81.37us
+curated/04-ruff-noqa/compile-real,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,25707,4.56s,16.61us,199.00ns,16.66us,1.98us,15.61us,105.11us
+curated/04-ruff-noqa/compile-real,compile,0.1.0,rust/regex,1.12.4,,,46629,4.56s,59.41us,714.00ns,59.57us,1.49us,55.63us,95.38us
+curated/05-lexer-veryl/single,count-captures,0.1.0,pcre2,10.49 2026-09-28,,150600,42,4.61s,72.49ms,163.36us,72.55ms,330.26us,72.11ms,74.14ms
+curated/05-lexer-veryl/single,count-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,150600,97,4.56s,31.12ms,58.04us,31.13ms,92.79us,30.94ms,31.39ms
+curated/05-lexer-veryl/single,count-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,150600,214,4.56s,14.06ms,6.73us,14.06ms,13.86us,14.03ms,14.15ms
+curated/05-lexer-veryl/single,count-captures,0.1.0,rust/regex,1.12.4,,150600,158,4.56s,19.03ms,23.56us,19.03ms,35.99us,18.93ms,19.16ms
+curated/05-lexer-veryl/compile-single,compile,0.1.0,pcre2,10.49 2026-09-28,,,84226,4.61s,31.73us,202.00ns,31.84us,749.00ns,30.86us,48.63us
+curated/05-lexer-veryl/compile-single,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,4239,4.51s,531.66us,3.50us,532.35us,5.56us,516.75us,560.74us
+curated/05-lexer-veryl/compile-single,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,10614,4.56s,160.23us,1.30us,169.63us,42.35us,156.92us,878.27us
+curated/05-lexer-veryl/compile-single,compile,0.1.0,rust/regex,1.12.4,,,10204,4.56s,280.94us,1.79us,281.34us,3.22us,273.39us,344.87us
+curated/05-lexer-veryl/multi,count-spans,0.1.0,rust/regex,1.12.4,,150600,1264,4.51s,2.39ms,29.13us,2.37ms,40.25us,2.29ms,2.48ms
+curated/06-cloud-flare-redos/original,count-spans,0.1.0,pcre2,10.49 2026-09-28,,107,65667,4.56s,45.40us,151.00ns,45.63us,1.16us,43.90us,74.34us
+curated/06-cloud-flare-redos/original,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,107,984604,5.39s,2.99us,48.00ns,3.00us,209.00ns,2.77us,40.84us
+curated/06-cloud-flare-redos/original,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,107,1000000,5.09s,2.68us,9.00ns,2.69us,161.00ns,2.63us,24.98us
+curated/06-cloud-flare-redos/original,count-spans,0.1.0,rust/regex,1.12.4,,107,1000000,1.34s,228.00ns,1.00ns,229.00ns,60.00ns,224.00ns,27.20us
+curated/06-cloud-flare-redos/simplified-short,count-spans,0.1.0,pcre2,10.49 2026-09-28,,102,67067,4.56s,44.18us,126.00ns,44.68us,1.34us,42.72us,76.78us
+curated/06-cloud-flare-redos/simplified-short,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,102,1000000,1.94s,510.00ns,2.00ns,515.00ns,1.01us,503.00ns,1.01ms
+curated/06-cloud-flare-redos/simplified-short,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,102,1000000,5.04s,2.65us,8.00ns,2.65us,157.00ns,2.60us,22.94us
+curated/06-cloud-flare-redos/simplified-short,count-spans,0.1.0,rust/regex,1.12.4,,102,1000000,1.03s,73.00ns,1.00ns,73.00ns,33.00ns,68.00ns,12.28us
+curated/06-cloud-flare-redos/simplified-long,count-spans,0.1.0,pcre2,10.49 2026-09-28,,10001,8,4.86s,401.33ms,63.67us,401.32ms,96.30us,401.14ms,401.45ms
+curated/06-cloud-flare-redos/simplified-long,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,10001,95889,4.61s,31.17us,3.00ns,31.23us,560.00ns,31.16us,54.81us
+curated/06-cloud-flare-redos/simplified-long,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,10001,167,4.56s,17.97ms,3.10us,17.97ms,13.22us,17.96ms,18.07ms
+curated/06-cloud-flare-redos/simplified-long,count-spans,0.1.0,rust/regex,1.12.4,,10001,1000000,1.19s,141.00ns,1.00ns,142.00ns,55.00ns,136.00ns,12.80us
+curated/07-unicode-character-data/parse-line,grep-captures,0.1.0,pcre2,10.49 2026-09-28,,1913704,258,4.56s,11.65ms,46.58us,11.65ms,75.95us,11.39ms,11.84ms
+curated/07-unicode-character-data/parse-line,grep-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1913704,116,4.56s,25.87ms,22.72us,25.88ms,37.50us,25.81ms,26.00ms
+curated/07-unicode-character-data/parse-line,grep-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,1913704,729,4.56s,4.12ms,21.81us,4.12ms,32.94us,4.03ms,4.25ms
+curated/07-unicode-character-data/parse-line,grep-captures,0.1.0,rust/regex,1.12.4,,1913704,482,4.56s,6.23ms,12.16us,6.23ms,19.31us,6.15ms,6.32ms
+curated/07-unicode-character-data/compile,compile,0.1.0,pcre2,10.49 2026-09-28,,,904111,5.19s,2.81us,35.00ns,2.82us,211.00ns,2.64us,28.05us
+curated/07-unicode-character-data/compile,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,38822,4.56s,52.31us,425.00ns,52.50us,1.29us,50.18us,82.88us
+curated/07-unicode-character-data/compile,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,25346,4.56s,20.18us,152.00ns,20.35us,2.41us,19.50us,93.17us
+curated/07-unicode-character-data/compile,compile,0.1.0,rust/regex,1.12.4,,,81226,4.61s,29.92us,371.00ns,30.05us,1.01us,27.89us,74.85us
+curated/08-words/all-english,count-spans,0.1.0,pcre2,10.49 2026-09-28,,76401,2959,4.51s,1.02ms,5.69us,1.01ms,20.54us,0.97ms,1.92ms
+curated/08-words/all-english,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,76401,1577,4.51s,1.90ms,6.19us,1.90ms,8.95us,1.88ms,1.98ms
+curated/08-words/all-english,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,76401,5724,4.51s,523.84us,2.70us,524.11us,4.07us,513.90us,562.50us
+curated/08-words/all-english,count-spans,0.1.0,rust/regex,1.12.4,,76401,3888,4.51s,772.06us,10.51us,771.62us,15.01us,739.98us,849.15us
+curated/08-words/all-russian,count-spans,0.1.0,pcre2,10.49 2026-09-28,,123942,3,6.41s,1.28s,1.21ms,1.28s,1.47ms,1.28s,1.28s
+curated/08-words/all-russian,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,123942,4,5.86s,0.97s,488.23us,0.97s,731.59us,0.97s,0.97s
+curated/08-words/all-russian,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,123942,4687,4.51s,638.25us,2.95us,640.00us,6.60us,628.79us,706.52us
+curated/08-words/all-russian,count-spans,0.1.0,rust/regex,1.12.4,,123942,449,4.56s,6.69ms,13.60us,6.69ms,28.64us,6.61ms,6.84ms
+curated/08-words/long-english,count-spans,0.1.0,pcre2,10.49 2026-09-28,,76401,2450,4.51s,1.22ms,5.81us,1.22ms,22.17us,1.20ms,1.30ms
+curated/08-words/long-english,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,76401,25406,4.56s,117.82us,54.00ns,118.02us,1.06us,117.47us,140.77us
+curated/08-words/long-english,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,76401,8037,4.51s,373.22us,4.90us,373.25us,6.13us,363.23us,417.73us
+curated/08-words/long-english,count-spans,0.1.0,rust/regex,1.12.4,,76401,26593,4.56s,112.56us,43.00ns,112.75us,1.05us,112.41us,134.71us
+curated/08-words/long-russian,count-spans,0.1.0,pcre2,10.49 2026-09-28,,123942,116,4.56s,25.91ms,122.71us,25.93ms,164.56us,25.61ms,26.31ms
+curated/08-words/long-russian,count-spans,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,123942,134,4.56s,22.37ms,46.85us,22.40ms,130.96us,22.21ms,23.02ms
+curated/08-words/long-russian,count-spans,0.1.0,pcre2/jit,10.49 2026-09-28,,123942,4234,4.51s,708.03us,5.10us,708.49us,7.51us,694.36us,746.66us
+curated/08-words/long-russian,count-spans,0.1.0,rust/regex,1.12.4,,123942,805,4.56s,3.73ms,9.46us,3.73ms,15.90us,3.69ms,3.84ms
+curated/09-aws-keys/full,grep-captures,0.1.0,pcre2,10.49 2026-09-28,,32514634,70,4.61s,43.27ms,36.56us,43.28ms,89.39us,43.07ms,43.85ms
+curated/09-aws-keys/full,grep-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,32514634,40,4.66s,76.76ms,49.10us,76.75ms,58.42us,76.64ms,76.88ms
+curated/09-aws-keys/full,grep-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,32514634,84,4.61s,35.84ms,193.69us,35.83ms,245.41us,35.19ms,36.28ms
+curated/09-aws-keys/full,grep-captures,0.1.0,rust/regex,1.12.4,,32514634,145,4.61s,20.80ms,56.69us,20.80ms,73.56us,20.63ms,20.97ms
+curated/09-aws-keys/quick,grep,0.1.0,pcre2,10.49 2026-09-28,,32514634,100,4.61s,30.26ms,143.59us,30.22ms,183.98us,29.86ms,30.58ms
+curated/09-aws-keys/quick,grep,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,32514634,39,4.66s,77.74ms,24.02us,77.74ms,39.21us,77.67ms,77.85ms
+curated/09-aws-keys/quick,grep,0.1.0,pcre2/jit,10.49 2026-09-28,,32514634,70,4.61s,42.91ms,47.57us,42.91ms,72.87us,42.71ms,43.08ms
+curated/09-aws-keys/quick,grep,0.1.0,rust/regex,1.12.4,,32514634,144,4.61s,20.93ms,12.72us,20.93ms,23.15us,20.88ms,21.03ms
+curated/09-aws-keys/compile-full,compile,0.1.0,pcre2,10.49 2026-09-28,,,582236,5.03s,4.56us,64.00ns,4.58us,322.00ns,4.30us,32.79us
+curated/09-aws-keys/compile-full,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,16294,4.56s,69.93us,762.00ns,70.24us,1.71us,66.72us,90.19us
+curated/09-aws-keys/compile-full,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,22379,4.56s,33.04us,95.00ns,33.34us,2.71us,32.55us,107.70us
+curated/09-aws-keys/compile-full,compile,0.1.0,rust/regex,1.12.4,,,24444,4.56s,98.83us,686.00ns,99.00us,1.54us,94.95us,129.83us
+curated/09-aws-keys/compile-quick,compile,0.1.0,pcre2,10.49 2026-09-28,,,1000000,3.44s,1.07us,14.00ns,1.08us,126.00ns,1.01us,24.93us
+curated/09-aws-keys/compile-quick,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,93855,4.61s,10.36us,123.00ns,10.44us,670.00ns,9.74us,49.28us
+curated/09-aws-keys/compile-quick,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,28013,4.56s,12.40us,54.00ns,12.57us,2.14us,12.01us,86.92us
+curated/09-aws-keys/compile-quick,compile,0.1.0,rust/regex,1.12.4,,,144929,4.66s,14.73us,220.00ns,14.81us,675.00ns,13.53us,46.67us
+curated/10-bounded-repeat/letters-en,count,0.1.0,pcre2,10.49 2026-09-28,,151522,1258,4.51s,2.37ms,20.30us,2.39ms,38.85us,2.33ms,2.51ms
+curated/10-bounded-repeat/letters-en,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,151522,6624,4.51s,452.27us,853.00ns,452.88us,2.60us,448.93us,502.82us
+curated/10-bounded-repeat/letters-en,count,0.1.0,pcre2/jit,10.49 2026-09-28,,151522,4865,4.51s,612.77us,2.35us,616.67us,9.95us,603.49us,688.59us
+curated/10-bounded-repeat/letters-en,count,0.1.0,rust/regex,1.12.4,,151522,12133,4.56s,246.82us,468.00ns,247.21us,1.62us,245.35us,276.09us
+curated/10-bounded-repeat/letters-ru,count,0.1.0,pcre2,10.49 2026-09-28,,248919,4,4.86s,808.03ms,1.65ms,808.64ms,2.52ms,806.07ms,812.43ms
+curated/10-bounded-repeat/letters-ru,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,248919,5,5.21s,648.17ms,66.83us,648.34ms,341.96us,648.10ms,649.01ms
+curated/10-bounded-repeat/letters-ru,count,0.1.0,pcre2/jit,10.49 2026-09-28,,248919,2606,4.51s,1.15ms,3.05us,1.15ms,5.75us,1.14ms,1.20ms
+curated/10-bounded-repeat/letters-ru,count,0.1.0,rust/regex,1.12.4,,248919,6618,4.56s,452.65us,527.00ns,453.24us,2.17us,449.88us,491.59us
+curated/10-bounded-repeat/context,count,0.1.0,pcre2,10.49 2026-09-28,,7384531,29,4.71s,106.75ms,315.14us,106.75ms,513.28us,105.69ms,107.99ms
+curated/10-bounded-repeat/context,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,7384531,32,4.61s,95.06ms,91.56us,95.07ms,114.23us,94.87ms,95.29ms
+curated/10-bounded-repeat/context,count,0.1.0,pcre2/jit,10.49 2026-09-28,,7384531,125,4.56s,24.07ms,168.04us,24.02ms,267.21us,23.19ms,24.52ms
+curated/10-bounded-repeat/context,count,0.1.0,rust/regex,1.12.4,,7384531,36,4.61s,84.59ms,203.72us,84.32ms,528.28us,83.43ms,84.92ms
+curated/10-bounded-repeat/capitals,count,0.1.0,pcre2,10.49 2026-09-28,,7384531,209,4.56s,14.39ms,34.33us,14.40ms,51.93us,14.29ms,14.59ms
+curated/10-bounded-repeat/capitals,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,7384531,284,4.56s,10.59ms,4.40us,10.60ms,14.51us,10.58ms,10.69ms
+curated/10-bounded-repeat/capitals,count,0.1.0,pcre2/jit,10.49 2026-09-28,,7384531,564,4.56s,5.32ms,13.74us,5.32ms,25.88us,5.24ms,5.46ms
+curated/10-bounded-repeat/capitals,count,0.1.0,rust/regex,1.12.4,,7384531,284,4.56s,10.59ms,2.92us,10.59ms,12.89us,10.58ms,10.68ms
+curated/10-bounded-repeat/compile-context,compile,0.1.0,pcre2,10.49 2026-09-28,,,1000000,4.14s,1.25us,12.00ns,1.25us,131.00ns,1.19us,21.13us
+curated/10-bounded-repeat/compile-context,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,30204,4.56s,23.71us,284.00ns,23.84us,877.00ns,22.42us,46.26us
+curated/10-bounded-repeat/compile-context,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,372940,4.82s,6.06us,85.00ns,6.32us,9.24us,5.85us,645.48us
+curated/10-bounded-repeat/compile-context,compile,0.1.0,rust/regex,1.12.4,,,37397,4.56s,61.28us,611.00ns,61.49us,1.44us,58.35us,91.48us
+curated/10-bounded-repeat/compile-capitals,compile,0.1.0,pcre2,10.49 2026-09-28,,,83337,4.61s,35.45us,85.00ns,35.54us,682.00ns,33.71us,70.62us
+curated/10-bounded-repeat/compile-capitals,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,27736,4.56s,15.88us,205.00ns,16.19us,1.44us,15.20us,56.84us
+curated/10-bounded-repeat/compile-capitals,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,20108,4.56s,50.58us,108.00ns,51.09us,4.10us,49.98us,140.19us
+curated/10-bounded-repeat/compile-capitals,compile,0.1.0,rust/regex,1.12.4,,,37947,4.56s,62.16us,809.00ns,62.37us,1.48us,58.88us,91.84us
+curated/11-unstructured-to-json/extract,grep-captures,0.1.0,pcre2,10.49 2026-09-28,,23952,16908,4.56s,176.20us,283.00ns,177.37us,3.36us,173.36us,203.52us
+curated/11-unstructured-to-json/extract,grep-captures,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,23952,9179,4.56s,322.51us,1.09us,326.78us,18.10us,311.39us,687.53us
+curated/11-unstructured-to-json/extract,grep-captures,0.1.0,pcre2/jit,10.49 2026-09-28,,23952,132448,4.67s,19.95us,484.00ns,22.58us,4.79us,18.05us,85.94us
+curated/11-unstructured-to-json/extract,grep-captures,0.1.0,rust/regex,1.12.4,,23952,11613,4.56s,256.66us,1.73us,258.27us,3.86us,246.37us,309.20us
+curated/11-unstructured-to-json/compile,compile,0.1.0,pcre2,10.49 2026-09-28,,,1000000,4.99s,1.74us,25.00ns,1.75us,201.00ns,1.63us,81.21us
+curated/11-unstructured-to-json/compile,compile,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,,54431,4.56s,32.36us,459.00ns,32.56us,1.35us,30.19us,112.47us
+curated/11-unstructured-to-json/compile,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,26924,4.56s,15.80us,83.00ns,15.98us,2.06us,15.40us,142.03us
+curated/11-unstructured-to-json/compile,compile,0.1.0,rust/regex,1.12.4,,,101851,4.57s,20.37us,416.00ns,20.61us,1.51us,18.23us,59.83us
+curated/12-dictionary/single,count,0.1.0,rust/regex,1.12.4,,61436,29167,4.56s,102.56us,70.00ns,102.80us,1.20us,102.15us,150.75us
+curated/12-dictionary/multi,count,0.1.0,rust/regex,1.12.4,,61436,8047,4.56s,372.91us,4.37us,372.75us,6.70us,354.20us,409.99us
+curated/12-dictionary/compile-single,compile,0.1.0,rust/regex,1.12.4,,,330,4.56s,8.89ms,109.14us,8.92ms,173.83us,8.48ms,9.48ms
+curated/12-dictionary/compile-multi,compile,0.1.0,rust/regex,1.12.4,,,186,4.56s,15.43ms,153.21us,15.47ms,202.12us,15.10ms,15.93ms
+curated/13-noseyparker/single,count,0.1.0,pcre2/jit,10.49 2026-09-28,,32514634,2,8.51s,2.82s,847.07us,2.82s,847.07us,2.81s,2.82s
+curated/13-noseyparker/single,count,0.1.0,rust/regex,1.12.4,,32514634,10,4.76s,313.51ms,6.03ms,312.72ms,6.58ms,304.96ms,319.66ms
+curated/13-noseyparker/multi,count,0.1.0,rust/regex,1.12.4,,32514634,8,4.61s,384.76ms,578.60us,378.44ms,8.55ms,367.20ms,385.35ms
+curated/13-noseyparker/compile-single,compile,0.1.0,pcre2/jit,10.49 2026-09-28,,,3323,4.51s,737.19us,4.99us,752.11us,61.24us,718.03us,1.16ms
+curated/13-noseyparker/compile-single,compile,0.1.0,rust/regex,1.12.4,,,1126,4.51s,2.36ms,39.01us,2.42ms,86.32us,2.29ms,2.59ms
+curated/13-noseyparker/compile-multi,compile,0.1.0,rust/regex,1.12.4,,,959,4.51s,2.82ms,41.22us,2.86ms,74.11us,2.74ms,3.04ms
+curated/14-quadratic/1x,count,0.1.0,pcre2,10.49 2026-09-28,,100,54814,4.56s,54.16us,157.00ns,54.67us,1.39us,52.83us,82.04us
+curated/14-quadratic/1x,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,100,174904,4.66s,17.05us,61.00ns,17.10us,527.00ns,16.77us,46.89us
+curated/14-quadratic/1x,count,0.1.0,pcre2/jit,10.49 2026-09-28,,100,412152,4.87s,7.19us,99.00ns,7.23us,376.00ns,6.74us,43.48us
+curated/14-quadratic/1x,count,0.1.0,rust/regex,1.12.4,,100,447307,4.92s,6.64us,9.00ns,6.66us,261.00ns,6.59us,44.14us
+curated/14-quadratic/2x,count,0.1.0,pcre2,10.49 2026-09-28,,200,14322,4.56s,208.32us,207.00ns,209.41us,3.09us,205.61us,256.68us
+curated/14-quadratic/2x,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,200,62136,4.56s,48.13us,106.00ns,48.23us,749.00ns,47.66us,77.34us
+curated/14-quadratic/2x,count,0.1.0,pcre2/jit,10.49 2026-09-28,,200,136589,4.61s,21.83us,245.00ns,21.91us,747.00ns,20.98us,49.46us
+curated/14-quadratic/2x,count,0.1.0,rust/regex,1.12.4,,200,108400,4.61s,27.57us,16.00ns,27.62us,508.00ns,27.47us,48.38us
+curated/14-quadratic/10x,count,0.1.0,pcre2,10.49 2026-09-28,,1000,603,4.51s,4.97ms,5.26us,4.98ms,11.56us,4.96ms,5.08ms
+curated/14-quadratic/10x,count,0.1.0,cg-pcre2,10.49 2026-09-28 (cg-pcre2 0.1.0),,1000,3691,4.51s,811.69us,628.00ns,812.81us,2.90us,809.43us,848.97us
+curated/14-quadratic/10x,count,0.1.0,pcre2/jit,10.49 2026-09-28,,1000,7568,4.51s,395.78us,2.10us,396.35us,3.83us,391.88us,537.82us
+curated/14-quadratic/10x,count,0.1.0,rust/regex,1.12.4,,1000,4226,4.51s,708.77us,66.00ns,709.84us,2.71us,708.36us,747.68us

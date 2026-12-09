@@ -1,0 +1,65 @@
+# bench/consumers/apache2/rules.txt: the apache2 workload's mod_rewrite
+# rules, in order (the first rule that matches, with its conditions, wins).
+# Fields are tab-separated:
+#   RewriteCond	TESTSTRING	REGEX[	FLAGS]   (applies to the next rule)
+#   RewriteRule	REGEX[	FLAGS]
+# apache2.sh numbers the rules: rule N answers "route=N", and a URL no rule
+# matches gets "route=none". Rule patterns start with ^/ or match anywhere,
+# so that dropping the leading / gives the same rule in an .htaccess file.
+RewriteCond	%{QUERY_STRING}	(?:union[^&]*select|<script|\.\./|%00|base64_decode\()	NC
+RewriteRule	^
+RewriteCond	%{QUERY_STRING}	(?:^|&)utm_(?:source|medium|campaign)=([^&]+)
+RewriteRule	^/landing/([\w-]+)/?$
+RewriteRule	^/healthz$
+RewriteRule	^/readyz$
+RewriteRule	^/metrics$
+RewriteRule	^/api/v1/users$
+RewriteRule	^/api/v1/users/(\d+)$
+RewriteRule	^/api/v1/users/(\d+)/posts$
+RewriteRule	^/api/v1/users/(\d+)/posts/(\d+)$
+RewriteRule	^/api/v1/users/(?<uid>\d+)/settings$
+RewriteRule	^/api/v1/orders/(\d+)$
+RewriteRule	^/api/v1/orders/(\d+)/items/(\d+)$
+RewriteRule	^/api/v1/orders/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
+RewriteRule	^/api/v2/(users|accounts)/(\d+)$
+RewriteCond	%{QUERY_STRING}	(?:^|&)q=([^&]+)
+RewriteCond	%{QUERY_STRING}	(?:^|&)page=(\d+)(?:&|$)
+RewriteRule	^/api/v2/search$
+RewriteRule	^/api/v2/search$
+RewriteRule	^/api/v2/search/(?<index>[a-z]+)$
+RewriteRule	^/api/(v1|v2)/items/(\d+)/reviews$
+RewriteRule	^/api/(v1|v2)/tags/([\w-]+)$
+RewriteRule	^/graphql/?$
+RewriteRule	^/auth/(login|logout|refresh)$
+RewriteCond	%{QUERY_STRING}	(?:^|&)code=[\w-]{8,}(?:&|$)
+RewriteCond	%{QUERY_STRING}	(?:^|&)state=[\w-]+(?:&|$)
+RewriteRule	^/auth/oauth2/(?<provider>google|github|gitlab)/callback$
+RewriteRule	^/admin(/.*)?$
+RewriteRule	^/blog/(\d{4})/(\d{2})/([\w-]+)/?$
+RewriteRule	^/blog/tag/([\w-]+)/?$
+RewriteRule	^/blog/?$
+RewriteRule	^/docs/v(\d+)\.(\d+)/(.+)$
+RewriteRule	^/docs/latest/(.+)$
+RewriteCond	%{QUERY_STRING}	!(?:^|&)mirror=
+RewriteRule	^/download/([\w.-]+)-(\d+\.\d+\.\d+)\.(tar\.gz|zip)$
+RewriteRule	^/files/(?<bucket>[a-z0-9-]+)/(?<key>.+)$
+RewriteRule	^/u/([a-zA-Z0-9_]{3,20})$
+RewriteRule	^/p/([A-Za-z0-9]{6,10})$
+RewriteRule	^/shop/products/([a-z0-9-]+)-(\d+)\.html$	NC
+RewriteRule	^/shop/category/([a-z-]+)(?:/page/(\d+))?$	NC
+RewriteRule	^/shop/cart$
+RewriteRule	^/shop/checkout/(shipping|payment|review)$
+RewriteRule	^/ws/(chat|notifications)$
+RewriteRule	^/events/(\d+)/(tickets|attendees)$
+RewriteRule	^/reports/(daily|weekly|monthly)/(\d{4}-\d{2}-\d{2})\.(csv|pdf)$
+RewriteRule	^/i18n/([a-z]{2})(?:-([A-Z]{2}))?/messages\.json$
+RewriteRule	^/sitemap(-\d+)?\.xml$
+RewriteRule	^/robots\.txt$
+RewriteRule	^/favicon\.ico$
+RewriteRule	(?:^|/)\.(?:git|env|svn|htaccess)
+RewriteRule	^/wp-(?:admin|login|content)
+RewriteRule	\.(?:php|asp|aspx|jsp|cgi)$	NC
+RewriteRule	\.(?:css|js)$	NC
+RewriteRule	\.(?:png|jpe?g|gif|webp|svg)$	NC
+RewriteRule	^/legacy/(.*)$
+RewriteRule	^/(?:[a-z]{2}/)?(?:about|contact|careers)(?:/|$)

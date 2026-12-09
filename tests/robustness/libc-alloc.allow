@@ -1,0 +1,22 @@
+# tests/robustness/libc-alloc.allow: the allocations that may still abort
+# when libc's allocator fails (#1658; libc-alloc.sh says how each abort
+# is keyed). TODO(#1658): cite ABI-048, the entry that documents the box,
+# tls and crate kinds, once it lands. One row per KIND WHERE:
+#   box    a Box::new or Arc::new of one object in the file WHERE
+#   tls    a thread-local's destructor registration (glibc ends the
+#          process) on a first call through the file WHERE
+#   crate  an allocation inside the third-party crate WHERE
+#   vec    a vector or slice in the file WHERE: none may stay
+# A row no abort matches fails the test: remove it. A new row needs a
+# reason in the issue (TODO(#1658): in ABI-048).
+box crates/cg-pcre2-capi/src/code.rs
+box crates/cg-pcre2-syntax/src/ir/lower.rs
+box crates/cg-pcre2-syntax/src/parse/groups.rs
+box crates/cg-pcre2-syntax/src/parse/mod.rs
+box crates/cg-pcre2-syntax/src/parse/verbs.rs
+box crates/cg-pcre2/src/dfa/mod.rs
+box crates/cg-pcre2/src/engine.rs
+crate memchr
+tls crates/cg-pcre2-capi/src/code.rs
+tls crates/cg-pcre2-capi/src/matching.rs
+# Vectors and slices #1658 makes fallible; each fix removes its rows.

@@ -1,0 +1,8 @@
+# Test ids from run.sh (the pytest node id of an autotest test, or
+# regexp-diff:<sqlite|dialect>:<line of regexp-cases.txt>) that fail
+# today, one per line, each with its reason. ci/consumers.sh fails on a
+# failure not listed here and prints a NOTICE for a listed one that
+# passed: remove its line then. run.sh runs autotest on Wolfi's libpcre2-8
+# first and prints its failures as the baseline (none today); a
+# differential case fails only when cg-pcre2's result differs from that run's.
+# None today.

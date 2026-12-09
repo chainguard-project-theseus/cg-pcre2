@@ -1,0 +1,10 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+gfortran         # R's Fortran sources (BLAS, LAPACK, stats)
+zlib-dev         # configure requires zlib, bzip2, xz (liblzma) and libcurl
+bzip2-dev
+xz-dev
+curl-dev
+tzdata           # configure checks date-time conversions in 2020
+glibc-iconv      # configure requires iconv with UTF-8, latin1 and UCS-*
+binutils         # readelf
+glibc-locale-posix  # C.UTF-8, for utf8-regex.R and PCRE.R

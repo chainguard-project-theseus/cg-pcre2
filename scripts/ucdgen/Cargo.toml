@@ -1,0 +1,9 @@
+[package]
+name = "cg-pcre2-ucdgen"
+description = "Generates cg-pcre2-unicode's property tables from the pinned UCD files"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Not part of the cg-pcre2 workspace: a tool run from scripts/ucdgen.
+[workspace]

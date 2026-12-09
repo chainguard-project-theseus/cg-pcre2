@@ -1,0 +1,39 @@
+# Pattern corpora sources (README.md). One file per line:
+#
+#   name  url  sha256  licence  extractor
+#
+# ci/corpora.sh fetches every url of a source into target/corpora/cache/
+# (re-verifying the SHA-256 on each use), runs the source's extractor and
+# writes target/corpora/testinput-<name>. All lines of a source name the
+# same extractor, a script in this directory. Lines of one source must have
+# distinct URL basenames. suricata runs only with --with-suricata (README.md).
+
+crs https://github.com/coreruleset/coreruleset/releases/download/v4.30.0/coreruleset-4.30.0-minimal.tar.gz 3d678a41fd5aade34760127fef5dd64fd7a77848913fc0f70dde0cf467c94427 Apache-2.0 crs.sh
+
+suricata https://rules.emergingthreats.net/open/suricata-7.0.3/emerging.rules.tar.gz f14e45ab0a3af8c2af5a1d20ee7a828d5e698e444e89757ffa15080a15185379 BSD-3-Clause/GPL-2.0 suricata.sh
+
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/RouteCompilerTest.php 69ac5ca170fe338120242b6059fe29e6275e216ac2a4eb205793135b26ee5eca MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Requirement/Requirement.php bbf204d034eddfb3c913fee2a76a9db76a4311d84673f0239ff9d6b1cac6133f MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher0.php 28026d17d40cf7e576d5e57ac52b5ac715cd79fa720633bb1dd4d005637e7789 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher1.php d2ae44a6b67953f0d37da1f1c67d9e11c5070693b6669bb9a533534e51e6f083 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher2.php c8d452bafe39365bdba05a24461956557559ad331bceceb39480b960413039fc MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher3.php 980963c92114f6bd33deb0d94c736f780a73e4cb8a6c5429eb84ef375725b16d MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher4.php cc94fee5b6daff0c8c2c68e3d34d886bee37036705f97c8c580732871da7edca MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher5.php 9f0819886a2e696a0fefa5e40bbc2605f872a6ceed81a74f74a2ab7f147fec95 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher6.php d63f903c5ea37e64d78f899dc3d6c68cfb31844b7d1d742c53122af80dbb16de MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher7.php d63f903c5ea37e64d78f899dc3d6c68cfb31844b7d1d742c53122af80dbb16de MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher8.php ebaac3cbb320c0586f1045466dfaaf99cc85252ac47a363095ff881a355c703e MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher9.php 6c57b21e08788924d1c37d12b4ff60c30559961f45e6be2264ca50e242f75791 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher10.php 36c985fe0a2eacaab9aad410b5bf99cf27458ddad34017407b2a76f2f35c7416 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher11.php 65670f3404d4e659fee7d506c9bdf20f13a4679b6f8b423d0472f544b6a4269b MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher12.php 04b872f059375fe3c0bb091be4ead888392f1750f897bff41823fbc48ae9156f MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher13.php 3169c5e8afa434748c80cc9b26dcff485c8ba5b606dc0a121914545c94c57d41 MIT routing.sh
+routing https://raw.githubusercontent.com/symfony/symfony/b766a1e59ba8c9e02bfd250ae1b6cb92ca9fc603/src/Symfony/Component/Routing/Tests/Fixtures/dumper/compiled_url_matcher14.php ed46a97c6b8690fc4f426be3d98d1f67d6312b0094b3b9745f25858bf26cbb34 MIT routing.sh
+routing https://raw.githubusercontent.com/laravel/framework/c42f9abd4a3d2f9a3cd6be109255ddce8092ceb8/src/Illuminate/Routing/CreatesRegularExpressionRouteConstraints.php e21d382380275a09a156c7dbf3dc9359289816ab56b1d85679ef1bcfe05b347f MIT routing.sh
+routing https://raw.githubusercontent.com/laravel/framework/c42f9abd4a3d2f9a3cd6be109255ddce8092ceb8/tests/Routing/RoutingRouteTest.php 81209f4d819f6479b1ed142ee5ea35a3c6e1e5641ccbec7a2a8a9d873ff4914b MIT routing.sh
+
+nginx https://github.com/nginx/nginx-tests/archive/866000fb7049a3e44ae69f7bd41db1d8400686e9.tar.gz cbb9e1dc877c5d9b61eaa61f9c6351a2b9251ce7ec423628339c1d32b3c728ef BSD-2-Clause nginx.sh
+nginx https://raw.githubusercontent.com/kubernetes/ingress-nginx/0a5901f3c64f11e92e487799b8da3f00cca37515/internal/ingress/controller/template/template_test.go 9c2610955adb88058dfc3806df6e18ed544d80b4542d1e2f9422f9386dd0c4c9 Apache-2.0 nginx.sh
+nginx https://raw.githubusercontent.com/kubernetes/ingress-nginx/0a5901f3c64f11e92e487799b8da3f00cca37515/test/e2e/annotations/rewrite.go 17aaac7645fe71a9d4d9602788c0aee2c66f5fdae36b1b5f57ddc4258df759e5 Apache-2.0 nginx.sh
+
+rebar https://github.com/BurntSushi/rebar/archive/463d00f31887e84c38467805b9e3122c314b9521.tar.gz 58b0d48297657a67908fd41518a7178bfec0036d13192935613e46058ef72569 Unlicense/MIT rebar.sh

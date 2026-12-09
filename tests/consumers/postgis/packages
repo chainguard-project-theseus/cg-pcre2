@@ -1,0 +1,2 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+binutils   # readelf

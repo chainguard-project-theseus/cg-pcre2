@@ -1,0 +1,9 @@
+# bench/consumers/exceptions.txt: the consumer benchmark cases allowed
+# below the bar (scorecard.sh, README.md "Consumer benchmark
+# scorecard").
+#
+#   WORKLOAD CASE ARCH|* #ISSUE REASON...
+#
+# A case may be listed only while it is at 0.90x or better of libpcre2
+# and the issue is open. Remove the line when the case passes (the scorecard
+# reports a stale exception) or the issue closes.

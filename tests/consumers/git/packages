@@ -1,0 +1,9 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+zlib-dev              # git's only hard build dependency
+perl                  # git's test library (chain linter, helpers)
+gettext               # msgfmt and gettext.sh: the GETTEXT test prerequisite
+glibc-locales         # is_IS locale sources and charmaps for localedef
+localedef             # builds the is_IS locales (GETTEXT_LOCALE, GETTEXT_ISO_LOCALE)
+posix-libc-utils-bin  # locale(1): test-lib looks for is_IS with `locale -a`
+xz                    # unpacks the git-*.tar.xz release
+bash                  # git's tests run under bash (Wolfi's sh is busybox ash)

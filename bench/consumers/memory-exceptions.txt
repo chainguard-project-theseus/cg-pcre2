@@ -1,0 +1,10 @@
+# bench/consumers/memory-exceptions.txt: the consumer benchmark cases
+# allowed above the peak memory bar (scorecard.sh, README.md "Peak
+# memory").
+#
+#   WORKLOAD CASE ARCH|* #ISSUE REASON...
+#
+# A case may be listed only while its issue is open and says why cg-pcre2
+# keeps more memory there and what would bring it down. Remove the line
+# when the case is within the bar (the scorecard reports a stale
+# exception) or the issue closes.

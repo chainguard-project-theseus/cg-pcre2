@@ -1,0 +1,6 @@
+# The nwildlsearch file of expand.txt's lookup-wild-* cases: a key that
+# starts with ^ is a regex. A key with a colon is quoted, and a quoted
+# key's backslashes are doubled.
+^mail(\d+)\.example\.com$:      mailhost
+"^(?:www|web)\\.(.*)\\.net$":   web host
+*.example.org:                  wildcard

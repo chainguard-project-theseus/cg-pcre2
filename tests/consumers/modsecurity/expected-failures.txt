@@ -1,0 +1,68 @@
+# Test ids from run.sh that fail today, one per line, each with its reason.
+# ci/consumers.sh fails on a failure not listed here and prints a NOTICE
+# for a listed one that passed: remove its line then. run.sh runs every
+# test on Wolfi's libpcre2-8 first and prints its failures as the baseline
+# (none); a crs/ id is a CRS rule whose detections differ from that
+# baseline, and run.sh's log lists the stages behind it, each "lost" or
+# "gained" on cg-pcre2. The crs-nolimit/ run (no SecPcreMatchLimit) has no
+# differences: every line below is about the match limit.
+#
+# A crs/ id carries both answers, crs/RULE:SYSTEM>CG-PCRE2:CRC: the
+# number of stages that logged the rule only on the system library, then
+# only on cg-pcre2, and the CRC-32 of those stages' names (crs.py
+# compare), so each line pins which stages differ and how (#1452, as
+# rspamd's, #1416): anything else is an unlisted id, and a pinned line
+# whose id does not appear fails the instance. The pairs are those seen
+# on x86_64; libpcre2's JIT runs these regexes and its match limit counts
+# can differ by architecture, so on arm64 a pair seen only there is
+# unexpected, and a listed pair not seen there fails, until the list
+# states the architecture. A regression/ id carries both answers too,
+# regression/FILE:N:WANT>GOT (#1459): the cksum CRC of regression_tests'
+# reason (which check failed and what the test expects, the answer
+# libpcre2 gives) and of the debug and error logs cg-pcre2's run wrote
+# (colours removed, the transaction's timestamp ids written as T), when
+# any case of the title FAILs; a crash or timeout is :CRASH, no result
+# :NONE and a non-zero exit with no FAIL line :EXITrc, never paired. These
+# pairs were observed on x86_64; expected to hold on arm64, WANT being the
+# test's and GOT cg-pcre2's, but no arm64 run backs that yet (#939).
+#
+# Documented deviation ABI-013. These tests set SecPcreMatchLimit 2 and
+# want MATCH_LIMIT from `(w+)+$` on "wwww...owwww". The pattern is
+# regular, so cg-pcre2 runs it on the linear-time engine, which charges one
+# call per subject position and answers (no match) under any limit of 1
+# or more. The ids are regression_tests' numbers for the test titles.
+regression/operator-rx:4:506519860>3265486780        # "@rx with PCRE error": MSC_PCRE_ERROR stays unset (ABI-013)
+regression/operator-rx:5:3580292166>2654048308       # "@rx with PCRE match limits exceeded" (2 cases): no MSC_PCRE_LIMITS_EXCEEDED (ABI-013)
+regression/operator-rxGlobal:3:585150705>3752294460  # "@rxGlobal with PCRE match limits exceeded": no 409 (ABI-013)
+#
+# Documented deviation ABI-013, with ModSecurity's recommended
+# SecPcreMatchLimit 1000. libpcre2 trips the limit on these rules'
+# backtracking-heavy regexes for some test payloads and misses the
+# detection; each regex runs on cg-pcre2's linear-time engine (checked with
+# cg_pcre2::linear::runs_linear, DOTALL|MULTILINE as libmodsecurity
+# compiles), which answers and detects.
+crs/932230:0>2:12287653     # gained (ABI-013)
+crs/932231:0>2:12287653     # gained (ABI-013)
+crs/932232:0>2:12287653     # gained (ABI-013)
+crs/932235:0>3:f3e70f69     # gained (ABI-013)
+crs/932238:0>2:12287653     # gained (ABI-013)
+crs/932250:0>2:12287653     # gained (ABI-013)
+crs/933211:0>2:12287653     # gained (ABI-013)
+crs/942180:0>1:47a09e63     # gained (ABI-013)
+crs/942190:0>2:12287653     # gained (ABI-013)
+crs/942370:0>1:1e4fff2e     # gained (ABI-013)
+crs/942430:0>4:f0e5df10     # gained (ABI-013)
+crs/942480:0>6:4d01e74c     # gained (ABI-013)
+crs/942521:0>2:7ca94426     # gained (ABI-013)
+# Rule 932236 is gained in stage 932380-9 (ABI-013) and lost in
+# 942521-16 and 942522-8, whose ARGS value is the same 2,484-byte text.
+# Its pattern has about 4,200 NFA states, so from 2,367 bytes on its
+# worst case passes the whole-subject bound and the call runs on the
+# backtracking matcher (ABI-013's other direction), which reaches
+# match_limit 1000 at ABI-004's counts, as libpcre2's interpreter does;
+# libpcre2's JIT, which libmodsecurity uses, matches within it.
+crs/932236:2>1:b1b0fcb1     # gained in 932380-9 (ABI-013); lost in 942521-16 and 942522-8, the 2,484-byte value runs on the backtracking matcher (ABI-013, ABI-004)
+# Rule 200005 ("ModSecurity internal error flagged") fires when a regex
+# hit the limit. In stage 932239-7, libpcre2 trips match_limit 1000 and
+# cg-pcre2 does not, so the flag is lost on cg-pcre2 (ABI-013, ABI-004).
+crs/200005:1>0:58371be7     # lost (ABI-013, ABI-004)

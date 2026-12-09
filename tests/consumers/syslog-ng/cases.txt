@@ -1,0 +1,82 @@
+# The differential cases run.sh runs: ID<TAB>STATEMENTS[<TAB>TEMPLATE].
+# STATEMENTS go into the log path between the stdin source (one message
+# per line of messages.txt, flags(no-parse)) and the file destination,
+# whose template is TEMPLATE (default: $MSG). Regexes are single-quoted
+# syslog-ng strings, which take no escapes. Every case runs on the system
+# libpcre2-8 and on cg-pcre2: `syslog-ng --syntax-only` (its output and exit
+# status) and then the real pipeline (its output file, output and exit
+# status) must be the same.
+#
+# filter match() and message(): type(pcre) is the default.
+match-literal	filter { match('error' value('MESSAGE')); };
+match-anchored	filter { match('^ERROR' value('MESSAGE')); };
+match-icase	filter { match('^error' value('MESSAGE') flags(ignore-case)); };
+message-inline-icase	filter { message('(?i)connection\s+refused'); };
+match-word	filter { match('\bfoo\b' value('MESSAGE')); };
+match-ip	filter { match('\b\d{1,3}(\.\d{1,3}){3}\b' value('MESSAGE')); };
+match-alternation	filter { match('accepted|failed' value('MESSAGE') flags(icase)); };
+match-lookaround	filter { match('(?<=user=)\w+(?=@example\.org)' value('MESSAGE')); };
+match-backref	filter { match('(abc)\1' value('MESSAGE')); };
+match-possessive	filter { match('^a++b$' value('MESSAGE')); };
+match-catastrophic	filter { match('^(a+)+$' value('MESSAGE')); };
+match-not	filter { not match('[[:alpha:]]' value('MESSAGE')); };
+match-disable-jit	filter { match('\d+$' value('MESSAGE') flags(disable-jit)); };
+match-substring	filter { match('World' value('MESSAGE') type(string) flags(substring)); };
+# store-matches: $0..$9 and named groups become name-value pairs.
+store-numbered	filter { match('(\w+)=(\d+)' value('MESSAGE') flags(store-matches)); };	$0|$1|$2|$MSG
+store-named	filter { match('user=(?<user>[^@]+)@(?<domain>\S+) action=(?<action>\w+)' value('MESSAGE') flags(store-matches)); };	${user}|${domain}|${action}
+store-dupnames	filter { match('(?<w>sshd)\[\d+\]|(?<w>cron)\[\d+\]' value('MESSAGE') flags(store-matches dupnames)); };	${w}|$0
+store-unset-group	filter { match('(a)|(b)' value('MESSAGE') flags(store-matches)); };	[$1][$2]$MSG
+store-utf8	filter { match('(\p{Lu})(\p{Ll}+)' value('MESSAGE') flags(store-matches utf8)); };	$1|$2
+# UTF-8 (flags(utf8) sets PCRE2_UTF).
+utf8-greek	filter { match('^\p{Greek}+' value('MESSAGE') flags(utf8)); };
+utf8-icase-greek	filter { match('ΕΛΛΗΝΙΚΆ' value('MESSAGE') flags(utf8 ignore-case)); };
+utf8-icase-cyrillic	filter { match('КИРИЛЛИЦА' value('MESSAGE') flags(utf8 icase)); };
+utf8-icase-sharp-s	filter { match('STRAßE' value('MESSAGE') flags(utf8 icase)); };
+utf8-icase-cafe	filter { match('café' value('MESSAGE') flags(utf8 icase)); };
+bytes-icase-cafe	filter { match('café' value('MESSAGE') flags(icase)); };
+utf8-dot	filter { match('caf.$' value('MESSAGE') flags(utf8)); };
+bytes-dot	filter { match('caf.$' value('MESSAGE')); };
+utf8-han	filter { match('\p{Han}{3}' value('MESSAGE') flags(utf8)); };
+utf8-emoji	filter { match('\x{1F600}' value('MESSAGE') flags(utf8)); };
+utf8-ucp-word	filter { match('(*UCP)^\w+$' value('MESSAGE') flags(utf8)); };
+# flags(newline) ORs PCRE2_NEWLINE_ANYCRLF (5, a pcre2_set_newline value)
+# into the compile options, which sets PCRE2_ALLOW_EMPTY_CLASS and
+# PCRE2_AUTO_CALLOUT instead (lib/logmatcher.c): the two newline cases
+# behave alike, and run auto callouts with no callout function.
+newline-anycrlf	rewrite { set("${MSG}\r\n" value('X')); }; filter { match('done$' value('X') flags(newline)); };	$MSG
+newline-lf	rewrite { set("${MSG}\r\n" value('X')); }; filter { match('done$' value('X')); };	$MSG
+newline-empty-class	filter { match('x[]' value('MESSAGE') flags(newline)); };
+empty-class	filter { match('x[]' value('MESSAGE')); };
+# rewrite subst(): $0..$9 in the replacement, global, empty matches.
+subst-first	rewrite { subst('o', '0', value('MESSAGE')); };
+subst-global	rewrite { subst('o', '0', value('MESSAGE') flags(global)); };
+subst-groups	rewrite { subst('(\w+)=(\d+)', '$2:$1', value('MESSAGE') flags(global)); };
+subst-empty	rewrite { subst('', '-', value('MESSAGE') flags(global)); };
+subst-star	rewrite { subst('a*', 'X', value('MESSAGE') flags(global)); };
+subst-boundary	rewrite { subst('\b', '|', value('MESSAGE') flags(global)); };
+subst-lookahead	rewrite { subst('(?=c)', '^', value('MESSAGE') flags(global)); };
+subst-icase	rewrite { subst('error', 'E', value('MESSAGE') flags(global icase)); };
+subst-utf8-icase	rewrite { subst('é', 'e', value('MESSAGE') flags(global utf8 icase)); };
+subst-utf8-class	rewrite { subst('[^\x00-\x7f]', '?', value('MESSAGE') flags(global utf8)); };
+subst-bytes-class	rewrite { subst('[^\x00-\x7f]', '?', value('MESSAGE') flags(global)); };
+subst-trim	rewrite { subst('^\s+|\s+$', '', value('MESSAGE') flags(global)); };
+subst-csv	rewrite { subst(',', ';', value('MESSAGE') flags(global)); };
+subst-digits	rewrite { subst('[[:digit:]]+', '#', value('MESSAGE') flags(global)); };
+# regexp-parser(): named groups into prefixed name-value pairs.
+parser-prog	parser { regexp-parser(patterns('^(?<prog>[a-z]+)\[(?<pid>\d+)\]: (?<rest>.*)$') prefix('.r.')); };	${.r.prog}|${.r.pid}|${.r.rest}
+parser-multi	parser { regexp-parser(patterns('^(?<lvl>error|ERROR|Error): (?<what>.*)', 'user=(?<who>\w+)')); };	${lvl}|${what}|${who}
+parser-utf8	parser { regexp-parser(patterns('(?<word>\p{Cyrillic}+)') flags(utf8)); };	${word}
+# if/elif/else on match().
+if-else	if (match('^[A-Z]' value('MESSAGE'))) { rewrite { set('upper' value('K')); }; } elif (match('^\d' value('MESSAGE'))) { rewrite { set('digit' value('K')); }; } else { rewrite { set('other' value('K')); }; };	${K} $MSG
+# Invalid regexes: syslog-ng reports pcre2_get_error_message text. Not in
+# regexp-parser(): syslog-ng 4.12.0 crashes on an invalid pattern there,
+# on libpcre2 too.
+bad-paren	filter { match('(' value('MESSAGE')); };
+bad-class	rewrite { subst('[a', 'x', value('MESSAGE')); };
+bad-dupname	filter { match('(?<n>a)(?<n>b)' value('MESSAGE') flags(store-matches)); };
+bad-property	filter { match('\p{Foo}' value('MESSAGE') flags(utf8)); };
+bad-range	filter { match('a{2,1}' value('MESSAGE')); };
+bad-lookbehind	filter { match('(?<=a+)b' value('MESSAGE')); };
+bad-escape	filter { match('\' value('MESSAGE')); };
+bad-utf8-escape	filter { match('\x{110000}' value('MESSAGE') flags(utf8)); };

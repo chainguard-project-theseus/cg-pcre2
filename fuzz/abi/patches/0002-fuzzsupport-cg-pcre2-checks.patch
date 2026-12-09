@@ -1,0 +1,30 @@
+pcre2_fuzzsupport.c: cg-pcre2's start and end of input checks (cg-pcre2)
+
+Applied by ci/fuzz-abi.sh after 0001. LLVMFuzzerInitialize calls
+p3_init(), which refuses to run unless the loaded library reports
+"(cg)" in PCRE2_CONFIG_VERSION; the end of each input calls
+p3_end_input(), which requires every block the tracking general context
+handed out to be freed (fuzz/abi/cg-pcre2-abi.h).
+
+Regenerate with `diff -ruN` from 0001-patched to edited copies
+(fuzz/abi/README.md).
+
+diff -ruN a/pcre2_fuzzsupport.c b/pcre2_fuzzsupport.c
+--- a/pcre2_fuzzsupport.c	2026-10-24 09:19:58
++++ b/pcre2_fuzzsupport.c	2026-10-24 09:19:58
+@@ -313,6 +313,7 @@
+ 
+ (void)argc;  /* Avoid "unused parameter" warnings */
+ (void)argv;
++p3_init();   /* cg-pcre2: refuse a library that is not cg-pcre2's */
+ return 0;
+ }
+ 
+@@ -760,6 +761,7 @@
+ free(newwdata);
+ if (match_context != NULL) pcre2_match_context_free(match_context);
+ if (compile_context != NULL) pcre2_compile_context_free(compile_context);
++p3_end_input();  /* cg-pcre2: every general context block freed */
+ return 0;
+ }
+ 

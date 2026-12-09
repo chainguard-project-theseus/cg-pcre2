@@ -1,0 +1,10 @@
+# Test ids from run.sh (Suricata unit test names) that fail today, one per
+# line, each with its reason. ci/consumers.sh fails on a failure not listed
+# here and prints a NOTICE for a listed one that passed: remove its line
+# then. run.sh runs the suite on Wolfi's libpcre2-8 first and prints its
+# failures as the baseline. Ids only (#1452): the one listed fails on
+# both libraries, so it is no answer difference.
+#
+# Fails with the real libpcre2 too: the baseline run on Wolfi's libpcre2-8
+# fails it the same way. A logging-module test that compiles no regex.
+SCLogTestInit02

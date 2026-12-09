@@ -1,0 +1,10 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+binutils          # readelf
+pkgconf           # configure finds libpcre2-8 with pkg-config, as Wolfi's build does
+glibc-locale-en   # en_US.UTF-8: the UTF-8 pcre-* tests require it
+coreutils         # the test suite's helpers (timeout, env -u, ...), as in Wolfi's build
+perl              # the perl-based tests (filename-lineno.pl, ...)
+gzip              # pcre-jitstack runs `gzip -d pcrejit.txt` (busybox gzip wants the .gz)
+glibc-locales     # ja_JP locale sources and the EUC-JP charmap for localedef
+localedef         # builds ja_JP.EUC-JP: euc-mb checks that -P rejects it
+posix-libc-utils-bin  # locale(1), to see whether ja_JP.EUC-JP is already there

@@ -1,0 +1,8 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+rizin            # the prebuilt rizin and rz-test; librz_util links libpcre2-8, -16 and -32
+rizin-dev        # headers and pkg-config files for the unit tests (phase 2)
+libpcre2-16-0    # the system libpcre2-16 the baseline run uses
+libpcre2-32-0    # the system libpcre2-32 the baseline run uses
+jq               # reads rz-test's JSON results
+pkgconf          # pkg-config for the unit tests
+binutils         # readelf

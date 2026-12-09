@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=@prefix@
+exec_prefix=${prefix}
+libdir=@libdir@
+includedir=@includedir@
+
+Name: libpcre2-8
+Description: cg-pcre2 - memory-safe PCRE2 10.49 compatible regular expressions C library with 8 bit character support
+Version: @version@
+License: Apache-2.0 AND BSD-3-Clause WITH PCRE2-exception AND Unicode-3.0
+Libs: -L${libdir} -lpcre2-8
+Libs.private: -pthread -lpthread
+Cflags: -I${includedir}

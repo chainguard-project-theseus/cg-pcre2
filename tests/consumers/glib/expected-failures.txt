@@ -1,0 +1,22 @@
+# Test ids from run.sh (GTest paths) that fail today, one per line, each
+# with its reason. ci/consumers.sh fails on a failure not listed here and
+# prints a NOTICE for a listed one that passed: remove its line then. None
+# of these fail with Wolfi's libpcre2-8: run.sh runs every case on it first
+# and prints "baseline failures" (empty).
+#
+# A case that fails a g_assert_error carries both answers,
+# PATH:WANT>CODE:CRC (#1459): the error code the case wants, which is
+# libpcre2's answer, then the code GLib reported on cg-pcre2 and the cksum
+# CRC of its message (cg-pcre2's error text and offset; the assertion
+# text has no address or path in it). So a listed line pins the pair:
+# another answer from cg-pcre2 is an unlisted id, and a pinned line whose
+# id does not appear fails the instance. A case that fails any other way
+# is its bare path. Pairs observed on x86_64 (the consumers check runs
+# there); expected to hold on arm64, WANT being the test's and GOT
+# cg-pcre2's, but no arm64 run backs that yet (#939).
+#
+# new-fail/70 expects G_REGEX_ERROR_SINGLE_BYTE_IN_LOOKBEHIND (libpcre2
+# error 136) for "(?<=\C)X" under UTF-8. cg-pcre2 refuses \C in UTF-8 mode
+# with error 185 instead, and GLib does not set NEVER_BACKSLASH_C: ABI-031
+# in docs/abi-changes.md. GLib reports it as G_REGEX_ERROR_COMPILE (4).
+/regex/new-fail/70:136>4:1789695438

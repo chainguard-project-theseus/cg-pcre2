@@ -1,0 +1,18 @@
+# Failing ids from run.sh (grep.<id>:SYSTEM>CG-PCRE2 for a pattern in
+# patterns.txt whose journalctl output differs between the system
+# libpcre2-8 and cg-pcre2, dlsym.<name> for a name the probe did not
+# resolve from cg-pcre2's library), one per line, each with its reason.
+# ci/consumers.sh fails on a failure not listed here and prints a NOTICE
+# for a listed one that passed: remove its line then.
+#
+# A grep id carries both answers, each output's cksum CRC (its "exit N"
+# line included), so each line pins the pair (#1452, as rspamd's, #1416):
+# cg-pcre2 printing anything else is an unlisted id, and a pinned line
+# whose id does not appear fails the instance. journalctl does not use
+# libpcre2's JIT, so the pairs are the same on both architectures and the
+# list needs no per-architecture line. A new Wolfi systemd that
+# words its output differently changes the pair too: check run.sh's diff
+# in the log, then list the new one.
+#
+# Documented deviations.
+grep.catastrophic:867243281>86076706  # ^(a+)+$ on 64 a's and a b: libpcre2 stops at its match limit and journalctl prints "Pattern matching failed: match limit exceeded" (exit 1); cg-pcre2 runs the regular pattern on its linear-time engine and finds no match, "-- No entries --" (exit 1) (ABI-013)

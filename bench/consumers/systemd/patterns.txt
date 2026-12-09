@@ -1,0 +1,7 @@
+# bench/consumers/systemd/patterns.txt: the systemd workload's cases, one per
+# line: NAME, a tab, then the pattern, run as `journalctl --grep=PATTERN`
+# over the generated journal. journalctl matches caselessly when the
+# pattern has no upper-case letter (its smart case).
+literal	Connection refused
+caseless-alternation	failed|error|timeout
+classes	invalid user \w+ from [\d.]+ port \d{4,5}\b

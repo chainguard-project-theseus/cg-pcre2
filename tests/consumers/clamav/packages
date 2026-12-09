@@ -1,0 +1,11 @@
+# Wolfi packages run.sh needs beyond the harness's (README.md).
+binutils          # readelf
+cmake
+openssl-3.6-dev   # OpenSSL 3: the vendored openssl-sys crate refuses OpenSSL 4
+zlib-dev
+bzip2-dev
+libxml2-dev
+json-c-dev
+ncurses-dev       # clamdtop, part of the applications build
+check-dev         # libcheck, for check_clamav
+py3-pytest        # ctest's feature tests (python3 -m pytest)

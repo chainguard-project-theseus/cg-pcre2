@@ -1,0 +1,5 @@
+# Wolfi packages run.sh needs beyond the check's environment (README.md).
+meson    # lighttpd's build (and meson test)
+samurai  # ninja, for meson
+pkgconf  # meson finds libpcre2-8 with pkg-config
+perl     # the tests/ suite (request.t, core-condition.t, ...)
