@@ -19,6 +19,16 @@ and heap limits through one budget that charges match calls and matcher
 memory.
 [SECURITY.md](SECURITY.md) describes the threat model.
 
+## About Chainguard Project Theseus
+
+cg-pcre2 is part of [Chainguard Project Theseus](https://github.com/chainguard-project-theseus), an
+effort to rebuild the core components of open source and eliminate entire
+classes of bugs. Each Guarded Component replaces a core open source
+component and is built so a whole class of bugs isn't possible in it.
+
+**Status:** experimental. Try it in a test environment, and file an issue
+in [chainguard-project-theseus/feedback](https://github.com/chainguard-project-theseus/feedback/issues) if something breaks or behaves differently from PCRE2.
+
 ## Where it stands
 
 **cg-pcre2 0.1.0** is the first release. It ships the four libraries
@@ -136,13 +146,14 @@ We don't accept pull requests from external contributors. If you and your
 organization would seriously like to get involved, email
 dlorenc@chainguard.dev.
 
-Use of the cg-pcre2 and Chainguard names is governed by Chainguard's
-trademark policy.
+## Trademark
 
-## Licence
+Chainguard and cg-pcre2 are trademarks of Chainguard, Inc., governed by Chainguard's Trademark Use Policy. PCRE2, Unicode, Rust, Linux, GNU, glibc, Git, GLib, nginx, PHP, Apache httpd, HAProxy, ModSecurity, OWASP CRS, Suricata, systemd, SELinux, Qt, fish and all other names used here belong to their owners; no affiliation or endorsement is implied.
+
+## License
 
 cg-pcre2 is licensed under Apache-2.0 ([LICENSE](LICENSE)). The headers, error
-texts and symbol map come from PCRE2 under its BSD licence
+texts and symbol map come from PCRE2 under its BSD license
 ([NOTICE](NOTICE)). The Unicode tables in `cg-pcre2-unicode`, compiled into
 the library, are generated from the Unicode Character Database under the
 Unicode License v3 ([NOTICE](NOTICE)).

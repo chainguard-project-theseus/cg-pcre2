@@ -1087,7 +1087,7 @@ match, depth and heap limits trip as they do for any other pattern. libpcre2
 rejects the bit (PCRE2_ERROR_BADOPTION at compile). */
 #define CG_PCRE2_EXTRA_NO_LINEAR  0x40000000u
 
-/* cg-pcre2's own version, e.g. "0.1.0". PCRE2_CONFIG_VERSION reports the
+/* cg-pcre2's own version, e.g. "0.1.1". PCRE2_CONFIG_VERSION reports the
 tracked PCRE2 release followed by "(cg)": "10.49 2026-09-28 (cg)". */
 PCRE2_EXP_DECL const char *PCRE2_CALL_CONVENTION cg_pcre2_version(void);
 

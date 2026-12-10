@@ -37,7 +37,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "cg-pcre2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aho-corasick",
  "cg-pcre2-syntax",
@@ -59,7 +59,7 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2-syntax"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cg-pcre2-unicode",
  "vstd",
@@ -67,14 +67,14 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2-testdata"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cg-pcre2",
 ]
 
 [[package]]
 name = "cg-pcre2-unicode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "vstd",
 ]

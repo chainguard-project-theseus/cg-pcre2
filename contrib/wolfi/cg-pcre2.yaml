@@ -39,7 +39,7 @@
 #     --signing-key melange.rsa --out-dir packages
 package:
   name: cg-pcre2
-  version: "0.1.0"
+  version: "0.1.1"
   epoch: 0
   description: A memory-safe Rust reimplementation of PCRE2, ABI-compatible with libpcre2-8
   copyright:
@@ -84,10 +84,10 @@ pipeline:
     if: ${{options.local-source.enabled}} == 'false'
     with:
       repository: https://github.com/chainguard-project-theseus/cg-pcre2
-      tag: v${{package.version}}
-      # There is no release tag yet: this is the main commit the definition
-      # was written against. The Wolfi PR that carries this file (#68) sets
-      # the tag's commit.
+      tag: ${{package.version}}
+      # Placeholder: the main commit this definition was written against,
+      # not the tag's. The Wolfi PR that carries this file (#68) sets the
+      # commit the tag points at.
       expected-commit: b9238fa42e9461f45a94a99c4ba632632719c325
 
   - name: Check the tree matches the package version and the tracked release
@@ -351,7 +351,7 @@ subpackages:
     description: cg-pcre2 headers, link names, pkg-config files and pcre2-config, the file set of pcre2-dev without its static archives
     # No static archives yet (#1621). Swaps with pcre2-dev as the
     # libraries do. melange would version the pc: and cmd: names at this
-    # package's version (0.1.0); they carry the release the .pc files and
+    # package's version (0.1.1); they carry the release the .pc files and
     # pcre2-config report instead, as pcre2-dev's do. apk compares the
     # provided versions before provider-priority, and pcre2-dev's 10.49-rN
     # sorts above 10.49, so these names still resolve to Wolfi's pcre2-dev

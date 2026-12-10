@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aho-corasick",
  "cg-pcre2",
@@ -28,7 +28,7 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2-capi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cg-pcre2",
  "cg-pcre2-testdata",
@@ -37,7 +37,7 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2-syntax"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cg-pcre2-unicode",
  "vstd",
@@ -45,14 +45,14 @@ dependencies = [
 
 [[package]]
 name = "cg-pcre2-testdata"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cg-pcre2",
 ]
 
 [[package]]
 name = "cg-pcre2-unicode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "vstd",
 ]
